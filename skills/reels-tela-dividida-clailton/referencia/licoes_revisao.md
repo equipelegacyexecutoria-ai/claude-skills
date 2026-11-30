@@ -96,3 +96,20 @@ Formato: `- **Regra curta** (vídeo, data, nota original resumida) → o que faz
   com início 0; o `trocar_cta.py --musica` usa o mesmo wav. Modelo: `_trabalho/Reels_Clailton_TD_Fim_Do_Mundo/trilha_duas.wav`.
 - **CTA antiga (digitada) não vale mais** ("aqui está a cta antiga") → depois da trilha, troque pela CTA "me segue"
   (`reels-novela-clailton/scripts/trocar_cta.py`), como nas novelas.
+
+## Pegada "tela dividida com legenda da novela" (Os 3 Tipos de Pessoas, v3, 30/11/2026)
+
+- **Referência do Igor: instagram.com/p/DgK8c4hBzoo** ("faça a edição nessa pegada") → TODO B-roll em `dividida`
+  (nenhuma imagem em tela cheia), abre com imagem em cima, Clailton em tela cheia no resto, legenda da NOVELA
+  (linhas pequenas + palavra-chave grande, âncora tipo "NÍVEL 1"/"TIPO 1") em vez da legenda de 1 linha/tarja.
+  Na imagem: bloco colado em cima da emenda (base ~y 746) e âncora parada acima dele; no Clailton: âncora e bloco no
+  peito, abaixo do queixo. Bloco que atravessa a troca imagem/Clailton muda de lugar junto com a troca. Modelo
+  pronto: `_trabalho/Reels_Clailton_NV_VSM_Os_3_Tipos_De_Pessoas_Que_Vencem/td_v3/legenda_td_novela.py` (roda
+  depois do `legenda_td.py` e sobrescreve o legenda.ass) + `medir_queixo.py` / `checar_rosto.py` na mesma pasta.
+- **Legenda no rosto no Clailton em tela cheia** (nota 00:09.3, "algumas legendas estão ficando no rosto") → o queixo
+  calculado pelo enquadramento erra (ele se inclina para a frente; o fechado é mais justo do que o retângulo diz).
+  Meça o queixo NO VÍDEO renderizado (YuNet, percentil 90 por plano), legenda/âncora ≥ 40 px abaixo, e confira com
+  o detector depois do render. Frase curta num fechado muito justo (rosto enchendo a tela): troque para `ABERTO`.
+- **Bruto com rotação só no metadado (display matrix -90)**: o `enquadrar_td.py` lê 3840x2160 mas o ffmpeg entrega o
+  quadro já girado; o rosto "não é achado" e o enquadramento sai lixo ("bruto fechado 115%"). Use o arquivo
+  `_deitado` (sem metadado: a rotação automática acha 90°) trocando `arquivo` no `transcricao.json` antes do montar.

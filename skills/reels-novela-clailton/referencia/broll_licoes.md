@@ -142,3 +142,18 @@ B-rolls de qualquer reel com o Clailton (NV, ES, TD). Toda nota nova de B-roll e
   caixa bem enquadrada da Amazon" (caixas genéricas não servem: caixa com o sorriso ocupando a cena, Pexels 6868104
   t=3); "tu colocou uma imagem noturna" em "das 7 às 10 da manhã" (fala de manhã = cena de dia, com sol; confira a
   hora do dia na folha). Música: "deve começar aqui já" (1 s) = trilha desde o começo da fala, não só no 1º B-roll.
+
+## Notas de 30/11/2026 (correções VSM Medo v2, VSM Motivação v2, ES Esse Vídeo v2)
+- VSM Faça o que te dá medo v2 [00:09.9]: "o enquadramento desse aqui ficou ruim e o ideal é colocar dois vídeos e só
+  finalizar onde vou mencionar" + [00:11.8] "sair o vídeo somente no corte depois que ele falar primeiro a se apresentar"
+  → enumeração de pergunta + ordem ("Tem medo de falar em público? Seja o primeiro a se apresentar") = 2 cenas
+  (homem tenso nos bastidores antes de subir ao palco; homem que se levanta na reunião para falar) e o B-roll só sai na
+  emenda logo depois da última palavra da ideia.
+- VSM Motivação v2 [00:09.9]: "aqui nessas partes colocar imagens de eventos para ilustrar as falas dele" → fala que
+  descreve palestra motivacional (música alta, dinâmica, gargalhadas, abraçar a pessoa do lado) pede cenas reais de
+  evento/plateia, uma por item, não cena de filme (o abraço do Clube da Luta saiu).
+- ES Esse Vídeo v2 [00:34.9]: "dessa parte aqui pra frente ilustrar com vídeos" → ES também recebe B-roll quando pedido:
+  vertical em tela cheia (Pexels orientation=portrait), película, legenda por cima; frases-chave ditas para a câmera
+  ("eu vou te dizer agora, você importa pra caramba", "eu acredito em você") ficaram com o Clailton.
+- Busca no Pexels por curl passou a cair no desafio do Cloudflare (30/11/2026); a busca pelo navegador embutido
+  (fetch da página de busca dentro de pexels.com) funcionou; o download direto /download/video/<id>/ segue funcionando.
