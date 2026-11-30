@@ -111,6 +111,7 @@ B-rolls de qualquer reel com o Clailton (NV, ES, TD). Toda nota nova de B-roll e
 - Enquadramento ainda aparece (Mais Fé 0:33, Cuidado ao Salvar 0:05): conferir sujeito inteiro e centrado na faixa.
 
 ## Outras notas do mesmo lote (não são de imagem)
+- Música reprovada para sempre: **September (Sparky Deathcap)** (30/11/2026, pedido do Clailton, mesmo sendo favorita: saiu do Spotclai e foi para `_Reprovadas`).
 - Música reprovada para sempre: **Sparks (Evan Jacobson)** (30/11/2026, pedido do Clailton: saiu do Spotclai e foi para `~/Music/Spotclai/_Reprovadas`).
 - Música reprovada para sempre: **Hidden Between Heartbeats (ORGAVSM)** ("está horrível, nunca mais use ela").
   Saiu da biblioteca (movida para `~/Music/Spotclai/_reprovadas`, fora do `_catalogo.csv`).
