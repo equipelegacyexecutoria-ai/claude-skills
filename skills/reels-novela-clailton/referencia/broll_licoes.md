@@ -166,3 +166,11 @@ aceita `y=NNNN` no cabeçalho (`esquerda y=640 | ...`, centro vertical só dela,
 faixa: topo da imagem (~640, céu/fundo) ou peito (~1300). Entre y 1110 e 1500 nada passa de x 887 (coluna de botões do Reels).
 Quando a tela começa antes do B-roll, faça o B-roll entrar na emenda antes da tela e sair só quando a tela troca
 (senão a legenda alta fica 2-3 quadros na cabeça do Clailton).
+
+## Notas de 01/12/2026 (correções CTA Live, Jogo da Vida v1)
+- "O B-roll está com barras pretas, corrija" (Lobo de Wall Street, acervo WOLF-03 t=39, montagem "Visuals" 1920x1080 com
+  tarja 140 px em cima e embaixo): recorte a tarja antes do `broll_prep.py` (`cropdetect` → `crop=1920:800:0:140`) e
+  ajuste o cx para o sujeito que anda pelo quadro (cx 0.66 nesse take).
+- "O texto deste B-roll precisa estar no topo" (vela apagando em "sem aviso"): quando o objeto da cena está no meio/baixo
+  da faixa, a legenda daquele bloco sobe para o topo da faixa (wrapper de `layout_bloco`, ex.:
+  `C:\Render\_trabalho\Reels_Clailton_NV_Bem_Vindo_Ao_Jogo_Da_Vida\v2_live\leg_v2.py`).
