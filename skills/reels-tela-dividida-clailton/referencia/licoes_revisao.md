@@ -130,3 +130,20 @@ Formato: `- **Regra curta** (vídeo, data, nota original resumida) → o que faz
 - B-roll trocado por nota: "tentam absurdamente" = skatista que tenta a manobra e cai; "para cedo demais" = a
   ilustração clássica do minerador que desiste perto dos diamantes; "repetir a mesma coisa mil vezes" = hamster na
   rodinha. Forrest parando e Feitiço do Tempo (despertador) foram reprovados como "sem conexão".
+
+## Não Assista + Síndrome de Alice v2 (CTA live, 01/12/2026)
+- **"As legendas estão tapando a boca dele"** (legenda a 1175 px no fechado cai na boca/queixo) → `leg_y` 1370 e
+  `leg_larg` 660 na `timeline.json` (o `legenda_td.py` lê; `y` numa tela muda só ela). Em B-roll com rosto na altura
+  da legenda (pai com o filho no ombro), `y` 1440 só nessas telas. Confira legenda x boca nos planos fechados.
+- **"Aqui o B-roll já pode sair"**: a regra da lasca (`MIN_LASCA`) esticou a imagem por cima da frase seguinte ("chega
+  no trabalho") até a próxima emenda. A imagem sai na emenda ANTES da frase nova, mesmo que sobre < 1 s de Clailton.
+- **"Esse corte ficou estranho, descarte ele"**: a `dividida` terminou 0,23 s depois de uma emenda (dois cortes
+  seguidos, com o Clailton cabisbaixo no começo da tomada). A imagem termina na emenda; a cabeça baixa antes da fala
+  sai do segmento (tirar quadros do começo no `corte.json` e deslocar `palavras_corte.json`).
+- **"B-roll fora de enquadramento"** (Forrest parando cortado na borda e sem cabeça na faixa) → `recorte_manual.py`
+  com o cx no personagem. **"Escolha um B-roll que caiba no enquadramento"**: para tela cheia, Pexels vertical
+  (`?orientation=portrait`) já vem 9:16 inteiro.
+- **"Cortou antes de terminar a frase"** ("movimen-"): o `src_out` ficou antes do fim da voz (−17 dB no corte) →
+  estender o segmento até a voz cair (< −40 dB).
+- **Música "quase não dá pra ouvir e não é constante"** (Solas Slowed, com quedas) → medir a faixa no trecho usado
+  (ebur128 de 3 s: variação p10-p90 ≤ 3 dB e sem queda > 3 dB) antes de escolher.
