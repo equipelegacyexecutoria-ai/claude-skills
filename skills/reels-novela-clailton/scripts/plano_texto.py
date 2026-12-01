@@ -9,7 +9,7 @@ Formato do legenda.txt:
     escada   | QUE MAIS VAI @3 / *MUDAR A TUA VIDA @6
     centro   | ***RENÚNCIA @260
     ancora   | P @27-35
-- layout: centro | esquerda | escada | direita
+- layout: centro | esquerda | escada | direita (opcional " y=1450": centro vertical só dessa tela)
 - linhas separadas por " / "; cada linha termina com @índice da palavra falada que a dispara
 - destaque: * = d1, ** = d2, *** = d3 no começo da linha
 - ancora: texto @de-ate (título fixo enquanto as telas de baixo trocam)
@@ -37,6 +37,10 @@ def ler_plano(path: Path) -> dict:
             raise ValueError(f"legenda.txt linha {n}: falta '|': {ln}")
         cab, resto = [x.strip() for x in ln.split("|", 1)]
         cab = cab.lower()
+        y_bloco = None                          # "esquerda y=1450": centro vertical só desta tela (texto na cara
+        m_y = re.search(r"\s+y=(\d+)$", cab)  # de alguém no B-roll, nota da Sala 01/12/2026)
+        if m_y:
+            y_bloco, cab = float(m_y.group(1)), cab[:m_y.start()].strip()
         if cab == "correcao":
             correcoes.append(resto)
             continue
@@ -57,7 +61,7 @@ def ler_plano(path: Path) -> dict:
             if m.group(1):
                 ln_d["destaque"] = NIVEL[min(3, len(m.group(1)))]
             linhas.append(ln_d)
-        blocos.append({"layout": cab, "linhas": linhas})
+        blocos.append({"layout": cab, "linhas": linhas, **({"y": y_bloco} if y_bloco else {})})
     return {"blocos": blocos, "ancoras": ancoras, "correcoes": correcoes}
 
 

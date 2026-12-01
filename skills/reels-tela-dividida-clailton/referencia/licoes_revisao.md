@@ -113,3 +113,20 @@ Formato: `- **Regra curta** (vídeo, data, nota original resumida) → o que faz
 - **Bruto com rotação só no metadado (display matrix -90)**: o `enquadrar_td.py` lê 3840x2160 mas o ffmpeg entrega o
   quadro já girado; o rosto "não é achado" e o enquadramento sai lixo ("bruto fechado 115%"). Use o arquivo
   `_deitado` (sem metadado: a rotação automática acha 90°) trocando `arquivo` no `transcricao.json` antes do montar.
+
+## Números grandes e alinhamento (Fórmula Ridiculamente Simples v2, 01/12/2026)
+
+- **NUMERO só cobre o número** (notas "faltou a palavra TEORIAS / PROTÓTIPOS / DE ACERTO / PODE ERRAR") → a legenda some
+  enquanto o NUMERO está na tela; `NUMERO @51-53 "3.000"` escondeu "teorias". Faça o NUMERO só nos índices do número
+  (`@51-52`) e deixe a palavra seguinte na legenda. "100 pode errar 99" = dois NUMEROs (`@277-277 "100"`, `@280-280 "99"`).
+- **O WhisperX erra o tempo de número falado** ("3.000 demora a aparecer", "os números precisam aparecer antes": até
+  1,4 s de atraso; "5 .127", "0 ,02%", "50 %" alinhados num ponto só) → antes do plano, confira cada número e a palavra
+  depois dele pela energia do áudio (`audio_corte16k.wav`) e por faster-whisper com word_timestamps na janela; corrija
+  `inicio`/`fim` em `palavras_corte.json`. "Aproximadamente" antes do número também ganha legenda própria.
+- **NUMERO em plano fechado cai na boca** ("texto na cara do Clailton") → `ABERTO` no trecho do NUMERO.
+- **Bruto fechado + fechado 1,25x corta a cabeça** ("enquadramento ruim" em 2 planos seguidos) → `ABERTO` nesses planos.
+- **Corte do `apertar.json` comeu o fim da palavra** ("cortou antes dele terminar a frase": "um por cen-") → tire o
+  silêncio forçado que começa antes do fim real da voz e remonte com `montar_corte.py --manter-palavras`.
+- B-roll trocado por nota: "tentam absurdamente" = skatista que tenta a manobra e cai; "para cedo demais" = a
+  ilustração clássica do minerador que desiste perto dos diamantes; "repetir a mesma coisa mil vezes" = hamster na
+  rodinha. Forrest parando e Feitiço do Tempo (despertador) foram reprovados como "sem conexão".

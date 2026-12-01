@@ -272,6 +272,7 @@ def montar(plano: dict, palavras: list[dict], fim_fala: float | None = None):
         for k in range(1, len(linhas)):
             linhas[k].t_in = max(linhas[k].t_in, linhas[k - 1].t_in + 2 / FPS)
         blocos.append(Bloco(bi, linhas, b.get("layout"), linhas[0].t_in))
+        blocos[-1].y = b.get("y")
         if len(blocos) > 1 and blocos[-1].t_in <= blocos[-2].t_in:
             raise ValueError(f"bloco {bi+1} começa antes (ou junto) do bloco {bi}: confira os índices 'de'")
     for k, b in enumerate(blocos):
@@ -402,6 +403,8 @@ def layout_bloco(b: Bloco, queixo: float | None) -> list[str]:
     alt = sum(ln.cap for ln in b.linhas) + sum(vaos)
     if b.sob_ancora:
         topo = Y_ANCORA + F.cap_px(F.fs_para_cap(CAP_ANCORA)) + GAP + 6
+    elif getattr(b, "y", None):               # y=NNNN na tela: posição escolhida à mão (só área segura 250-1500)
+        topo = min(max(b.y - alt / 2, 250.0), 1500.0 - alt)
     else:
         topo = Y_CENTRO - alt / 2
         topo = max(topo, TOPO_MIN)
