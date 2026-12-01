@@ -159,3 +159,10 @@ B-rolls de qualquer reel com o Clailton (NV, ES, TD). Toda nota nova de B-roll e
   ("eu vou te dizer agora, você importa pra caramba", "eu acredito em você") ficaram com o Clailton.
 - Busca no Pexels por curl passou a cair no desafio do Cloudflare (30/11/2026); a busca pelo navegador embutido
   (fetch da página de busca dentro de pexels.com) funcionou; o download direto /download/video/<id>/ segue funcionando.
+
+## Legenda em cima de rosto no B-roll (CTA live v2, 01/12/2026)
+Notas "o texto ficou na cara do homem no B-roll", "texto em cima das pessoas, deixe no topo": no `legenda.txt` a tela
+aceita `y=NNNN` no cabeçalho (`esquerda y=640 | ...`, centro vertical só dela, preso em 250-1500). Rosto no meio da
+faixa: topo da imagem (~640, céu/fundo) ou peito (~1300). Entre y 1110 e 1500 nada passa de x 887 (coluna de botões do Reels).
+Quando a tela começa antes do B-roll, faça o B-roll entrar na emenda antes da tela e sair só quando a tela troca
+(senão a legenda alta fica 2-3 quadros na cabeça do Clailton).
