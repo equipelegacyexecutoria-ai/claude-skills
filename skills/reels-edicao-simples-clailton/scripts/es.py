@@ -35,6 +35,10 @@ from td_comum import rect_plano  # noqa: E402
 # posição da legenda medida na referência (instagram.com/p/DdHziJUhn0N): centro do bloco a ~52,5%
 # da altura (peito), nunca em cima do queixo
 Y_CENTRO, TOPO_MIN, BASE_MAX = 1100.0, 700.0, 1480.0   # 28/09/2026: usuário pediu "um pouco mais baixa" (era 1010)
+# selfie/rosto grande (01/12/2026, ADS do lançamento: "a legenda fica em vários momentos em cima do rosto"):
+# ES_LEGENDA="y_centro,topo_min,base_max" fixa a faixa da legenda (ex.: "1370,1260,1480" = no peito, abaixo do queixo)
+if os.environ.get("ES_LEGENDA"):
+    Y_CENTRO, TOPO_MIN, BASE_MAX = (float(x) for x in os.environ["ES_LEGENDA"].split(","))
 # BASE_MAX 1480 (20/10/2026, "texto muito na parte inferior, centralize"): abaixo de 1480 é a área do nome/legenda
 # do Instagram (regra global de área segura); era 1680 e a legenda descia até o pé do vídeo
 QUEIXO_FATOR = 0.62        # queixo ~ centro da caixa do rosto + 0,62 x largura (caixa do YuNet ~1,25 x mais alta)
