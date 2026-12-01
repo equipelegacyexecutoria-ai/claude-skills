@@ -160,3 +160,15 @@ Sem a pasta de trabalho da versão anterior (ela ficou em outro PC): refaça do 
   quadros RGBA (cronômetro Legacy com ponteiro correndo, arco enchendo, sombra v3, entra/sai com escala) e o
   `tique_taque.wav` sintetizado; overlay com `setpts=PTS+<quadro>/(30000/1001)/TB` entre a palavra e o corte seguinte
   (mínimo 1 s). Topo do Reels: nada acima de y 250 (o relógio ficou em y 269–463).
+
+## Selfie com rosto grande (ADS do lançamento, 01/12/2026)
+
+Celular na mão, rosto ocupando ~45% da largura e queixo abaixo de y 1400: a legenda caía em cima da boca/queixo
+(nota do usuário: "fica em vários momentos em cima do rosto"). Correção aprovada: aproximar o bruto 1,2x alinhado
+por baixo, para o rosto subir (`ffmpeg -vf "scale=1296:2304:flags=lanczos,crop=1080:1920:108:384" -crf 12`), trocar
+`fonte` no `corte.json` pelo arquivo novo, apagar `olhos_cache.json`, rodar `enquadrar_td.py` e `finalizar`. O topo da
+cabeça fica perto de y 250 (ok). `ES_LEGENDA="y,topo,base"` também existe, mas sozinho não resolve: abaixo de 1480 é
+área do Instagram.
+Montagem de selfie em tomada única: `montar_corte.py --ritmo-natural --sem-aparar` (o aparar comeu "as contas" e
+"em 2027" no ADS 01). Repetição que o Whisper esconde ("Aí você vê os amigos... aí você vê os amigos"): conferir
+trechos com fala sem palavra no `palavras_corte` ouvindo com o medium.
