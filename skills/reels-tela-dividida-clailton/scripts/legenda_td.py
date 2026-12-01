@@ -145,7 +145,10 @@ def main() -> None:
             # imagem em cima, Clailton embaixo: legenda na emenda (o rosto fica embaixo)
             ev += linha(t["texto"], LEG_CAP * 1.18, W / 2, EMENDA + 4, n0, n1, 10)
         else:
-            ev += linha(t["texto"], LEG_CAP, W / 2, LEG_Y, n0, n1, 10)
+            # "leg_y"/"leg_larg" na timeline (ou "y" na tela): legenda mais baixa quando tapa a boca (correção
+            # "as legendas estão tapando a boca dele", Não Assista v2, 01/12/2026)
+            ev += linha(t["texto"], LEG_CAP, W / 2, t.get("y", tl.get("leg_y", LEG_Y)), n0, n1, 10,
+                        larg_max=tl.get("leg_larg", LEG_MAX_LARG))
     for nu in tl["numeros"]:
         ev += linha(nu["texto"].upper(), NUMERO_CAP, W / 2, NUMERO_Y, nu["f0"], nu["f1"], 30, larg_max=W - 140)
     fim = F_FALA / FPS
