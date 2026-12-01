@@ -130,6 +130,20 @@ o leilão encarece (Brainstorm); migração gradual de 15% → 25% → ~50% da v
   fechar a página. Botão "Começar minha trilha Plano 2027" virou "Começar a viver sem medo" (08/10).
   Trilhas renomeadas sem a palavra "mentalidade".
 
+### Resultado dos anúncios (Gerenciador de Anúncios, 01/10 a 29/11, lido em 01/12/2026)
+
+Conta Legacy Educação (746137414111847, portfólio Grupo Arca). Campanha **125 - [ACADEMY] - [CAD] - [CBO] -
+Black Legacy**: 729 cadastros (Lead_ie) a R$ 56,91, uns R$ 41,5 mil no total. Gasto por anúncio é estimado
+(custo por resultado x resultados).
+- **1275 "Enquanto todo mundo vende, a gente quer te ajudar"** (vídeo, Clailton): 699 cadastros a R$ 53,14,
+  alcance 158.919, ~R$ 37 mil. Sozinho fez 96% dos cadastros da campanha. É o "criativo 1275" citado nos cards.
+- 1274 "Por que ele cresce e você não": 15 a R$ 174,37 · 1282 (versão IA do 1275): 7 a R$ 81,13 ·
+  1272 "Faturou o ano todo, cadê o dinheiro": 4 a R$ 137,60 · 1270 "Empresas em recuperação judicial": 2 a
+  R$ 165,31 · 1284 (estático IA) "Sua empresa fatura mas cadê o dinheiro": 2 a R$ 76,21 · 1273 "Você já
+  tentou de tudo": 0.
+- Fora dessa campanha: **1277 [BLACK LEGADO] "Empresas em recuperação judicial"** (ângulo MEDO, leva para a
+  sessão do Legado): 17 leads no site a R$ 167,85, já desativado.
+
 ## Gerador de Plano 2027 (dentro do Academy)
 
 - Decidido em 08/10: botão fixo "Monte seu plano para 2027" no Academy, formulário que gera um PDF. A régua
