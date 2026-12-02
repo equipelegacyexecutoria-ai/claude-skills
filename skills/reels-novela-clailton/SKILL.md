@@ -225,6 +225,11 @@ decupagem (~5 min) e legenda (~5 min). `T = <projeto>\_trabalho\<slug>`.
    Código 0 = aprovado, 3 = reprovado (não entregue assim). Repetição **intencional** que a
    revisão manteve (anáfora "continue... continue") vai em `T\repeticoes_ok.txt`, uma palavra
    por linha: a conferência lista, mas não reprova.
+5a. **CTA do lançamento (regra do usuário, 02/12/2026: "ISSO VALE PARA TODOS OS REELS: A CTA DEVE SER A DO LANÇAMENTO E NÃO PARA SEGUIR")**:
+   enquanto durar o lançamento (live de 16/12/2026), todo reel termina com a CTA genérica da live
+   (`Reels Editados\CTA Live 16-12 - 04 Motivacao e uma enganacao (generica).mp4`) no lugar do "me segue": corte 1 quadro antes da
+   CTA digitada do SEM MUSICA e `C:\Render\_trabalho\_cta_legacy\finalizar_live.py <sem musica> 04 <corte> <musica> <saida> --ini <s>`
+   (atalho: `C:\Render\_trabalho\_lote_dez02_mix\fechar_live.sh <SLUG> <musica> <ini>`). Pule o 5b enquanto valer.
 5b. **CTA "me segue"** (regra do usuário, 12/11/2026; vale para todo NV que não é NV_CTA): depois da música
    (`trilha.py`), troque a CTA digitada pela nova:
    `P S\trocar_cta.py "<final com música>.mp4" "<saida>.mp4" [--musica "<faixa da trilha>"]`.
