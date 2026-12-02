@@ -174,3 +174,4 @@ Quando a tela começa antes do B-roll, faça o B-roll entrar na emenda antes da 
 - "O texto deste B-roll precisa estar no topo" (vela apagando em "sem aviso"): quando o objeto da cena está no meio/baixo
   da faixa, a legenda daquele bloco sobe para o topo da faixa (wrapper de `layout_bloco`, ex.:
   `C:\Render\_trabalho\Reels_Clailton_NV_Bem_Vindo_Ao_Jogo_Da_Vida\v2_live\leg_v2.py`).
+- 02/12/2026, Desistir Rápido é um Superpoder v1 [00:52.4]: "esse B-roll aparece tempo demais e parece estático" (casal olhando o celular, Pexels 7424451, 3,7 s) → cena parada e longa reprova mesmo sendo literal: até ~2,5 s e com ação visível (trocado por Encontros e Desencontros, Charlotte entediada enquanto falam sem parar em volta dela).
