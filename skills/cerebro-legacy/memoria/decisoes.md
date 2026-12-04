@@ -75,6 +75,6 @@
 - **04/12/2026 — Live 16/12: a aula magna copia a aula inaugural da Vinci (pedido do Igor).** Na Vinci (aula 23/11,
   carrinho até 27/11) o D+2 anunciou como bônus uma aula inaugural no dia seguinte "só para quem estiver dentro", e no
   D+3 o grupo virou "Aula Inaugural, 19h. Exclusivo alunos" com a mensagem "quem entrar até as 19h já assiste"; fechou
-  no D+4. Proposta para o Clailton: anúncio na sex 18/12, aula magna no sáb 19/12, fechamento dom 20/12 às 23h59
-  (datas e horário ainda a confirmar). Feed da antecipação também segue a Vinci: posts de conteúdo com a chamada no
+  no D+4. Proposta para o Clailton: anúncio na sex 18/12, aula magna no sáb 19/12 (horário em aberto), só para quem comprou, fechamento dom 20/12 às 23h59
+  Feed da antecipação também segue a Vinci: posts de conteúdo com a chamada no
   último slide, palavra para comentar e ManyChat.
