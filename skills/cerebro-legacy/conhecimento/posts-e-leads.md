@@ -409,5 +409,5 @@ leads (4,7/dia ≈ 145/mês, de onde vem o 150); 01–15/11 com o viral dos cava
 Ritmo necessário: jan 8,1/dia (~56/semana, +67% sobre dez); fev 11,4/dia (~80/semana, +41% por dia sobre jan). Com ~50% de MQL:
 jan ~125 MQL, fev ~160. Com 23 leads a cada 100 cliques na bio: jan ~1.100 cliques (~250/semana = recorde de 09–15/11),
 fev ~1.400 (~350/semana, acima de qualquer semana). Os dois meses ficam acima do melhor mês até aqui (set, 212).
-Março: o Igor pediu para incluir sem dar número; sugestão do Claude = **400** (mesmo crescimento de fev, +25%): 12,9/dia, ~90/semana,
-~200 MQL, ~1.740 cliques na bio (~390/semana). Dezembro saiu da projeção (fica só como base).
+Março/2027 = **350** (Igor, 04/12): 11,3/dia (um pouco abaixo de fev por dia, mês de 31 dias), ~79/semana, ~175 MQL,
+~1.520 cliques na bio (~345/semana). Dezembro saiu da projeção (fica só como base).
