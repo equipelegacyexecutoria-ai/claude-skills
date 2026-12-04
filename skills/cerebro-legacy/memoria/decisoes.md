@@ -63,3 +63,12 @@
   Roda no ambiente de nuvem **"Pautas Com Internet"** (`env_01QK79MFZn2AYrGn2jPrtQWN`, rede liberada; o "Default" bloqueia
   sites de notícia) com o modelo Opus 5.5. 1º teste com internet (28/10): 4 cards (CBS 11,3% nota 9; Santander × Bradesco 8;
   BC 20,3 mi endividados de risco 7; comércio de SP corta investimento 6).
+- **04/12/2026 — Antecipação da live do Clailton (16/12): o grupo fica no grupo (decisão do Igor).** As mensagens dos
+  grupos do WhatsApp não mandam a pessoa para o Instagram (nada de "vê o reel"). Tudo o que for contado vai dentro do
+  próprio grupo (texto, vídeo ou áudio do Clailton). Regra de copy que vale junto: quem assiste é o herói e o Clailton é
+  o guia (ver `voz-do-clailton/references/guia-de-voz.md`).
+- **04/12/2026 — Ideia guardada para outros conteúdos: reels de história do Clailton em "gancho, história, chamada".**
+  Um reel novo por momento da vida dele (picolé e a Catedral aos 18; a empresa que quebrou; o que faltava; a família; um
+  plano escrito num ano difícil), sempre abrindo pela situação de quem assiste. Saiu da antecipação da live, mas serve
+  para o perfil dele depois. Roteiros-base no "Guia para o Clailton: live de 16/12"
+  (https://claude.ai/artifact/4PNKC8XvusUXpmEd5qmUkL), parte 1.
