@@ -72,3 +72,9 @@
   plano escrito num ano difícil), sempre abrindo pela situação de quem assiste. Saiu da antecipação da live, mas serve
   para o perfil dele depois. Roteiros-base no "Guia para o Clailton: live de 16/12"
   (https://claude.ai/artifact/4PNKC8XvusUXpmEd5qmUkL), parte 1.
+- **04/12/2026 — Live 16/12: a aula magna copia a aula inaugural da Vinci (pedido do Igor).** Na Vinci (aula 23/11,
+  carrinho até 27/11) o D+2 anunciou como bônus uma aula inaugural no dia seguinte "só para quem estiver dentro", e no
+  D+3 o grupo virou "Aula Inaugural, 19h. Exclusivo alunos" com a mensagem "quem entrar até as 19h já assiste"; fechou
+  no D+4. Proposta para o Clailton: anúncio na sex 18/12, aula magna no sáb 19/12, fechamento dom 20/12 às 23h59
+  (datas e horário ainda a confirmar). Feed da antecipação também segue a Vinci: posts de conteúdo com a chamada no
+  último slide, palavra para comentar e ManyChat.
