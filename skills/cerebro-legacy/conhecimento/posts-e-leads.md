@@ -401,7 +401,7 @@ Pergunta do Igor: análise dos posts da Legacy da semana passada. Banco do Cére
 - Horários: 12h estático mediana 3.309 (melhor); 15h 1.882; 18h 1.562; extras 19h30/20h30 (19–21/11) 1.915; 09h30 ~900 (6 posts, pior de novo).
   Nicho com pergunta "🤔" (restaurante, construtor, oficina, fábrica): mediana ~1.500; exceção a carne do restaurante, que trazia número concreto.
 
-## Metas de leads orgânicos dez/2026 a fev/2027 (Igor, 04/12/2026)
+## Metas de leads orgânicos jan a mar/2027 (Igor, 04/12/2026)
 Igor: dezembro deve fechar em ~150 leads orgânicos; projeção de **janeiro/2027 = 250** e **fevereiro/2027 = 320**.
 Base (banco do Cérebro, origem legacy, 04/12): ago 94 · set 212 · out 193 (+13 Quiz) · nov 197 (104 MQL); 16–30/11 sem viral = 71
 leads (4,7/dia ≈ 145/mês, de onde vem o 150); 01–15/11 com o viral dos cavalos = 126 (8,4/dia). Dez 01–04: 57 leads, 19 MQL
@@ -409,3 +409,5 @@ leads (4,7/dia ≈ 145/mês, de onde vem o 150); 01–15/11 com o viral dos cava
 Ritmo necessário: jan 8,1/dia (~56/semana, +67% sobre dez); fev 11,4/dia (~80/semana, +41% por dia sobre jan). Com ~50% de MQL:
 jan ~125 MQL, fev ~160. Com 23 leads a cada 100 cliques na bio: jan ~1.100 cliques (~250/semana = recorde de 09–15/11),
 fev ~1.400 (~350/semana, acima de qualquer semana). Os dois meses ficam acima do melhor mês até aqui (set, 212).
+Março: o Igor pediu para incluir sem dar número; sugestão do Claude = **400** (mesmo crescimento de fev, +25%): 12,9/dia, ~90/semana,
+~200 MQL, ~1.740 cliques na bio (~390/semana). Dezembro saiu da projeção (fica só como base).
