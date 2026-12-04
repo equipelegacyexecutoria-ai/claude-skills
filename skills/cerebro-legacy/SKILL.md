@@ -63,6 +63,10 @@ escrever o relatório sobre o assunto:
   (venda, MQL, lead, encaminhamento, alcance, engajamento, seguidores), identidade x posicionamento, grade de posts,
   stories sem link, caixinha, collab, Black Friday, e o que aplicar no Clailton. Leia antes de discutir meta ou métrica
   do perfil do Clailton, posicionamento ou grade de conteúdo. Números são fala dele, sem comprovação.
+- `conhecimento/lancamento-live-dezembro-2026.md` — **lançamento da live do Clailton de 16/12/2026** (sugestão do Igor,
+  ainda a apresentar ao time): cronograma de 06/12 a janeiro, antecipação nos grupos dia a dia, carrinho, aula magna só
+  para alunos no modelo da aula inaugural da Vinci, e as pendências (horários, oferta, verba). Leia antes de falar da
+  live de dezembro, carrinho, aula magna ou grupos de WhatsApp da live.
 
 Os dois primeiros terminam com "Informação que não bate": avise o Igor quando a resposta depender de algo dali.
 Quando uma reunião ou card novo mudar esses assuntos, atualize o arquivo e a data do topo (na nuvem,

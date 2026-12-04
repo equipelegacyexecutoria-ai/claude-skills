@@ -1,0 +1,63 @@
+# Lançamento da live do Clailton (dezembro/2026)
+
+**Tudo aqui é sugestão do Igor, ainda a apresentar ao time (nada aprovado).** Atualizado em 04/12/2026, conversa do Igor
+com o Claude (PC NOT-LIVE-LAIR). Card no Notion: "ESTRATÉGIA DE
+ANTECIPAÇÃO: GRUPO, E-MAIL, DISPARO ETC." (424c9747efab813bb0afeb156f23fd6b), quadro DEMANDAS | LANÇAMENTO CLAILTON.
+Referência copiada: lançamento The Vinci Code da Vinci/Tay Dantas (aula 23/11, carrinho até 27/11, aula inaugural 26/11).
+
+## Cronograma geral
+
+| Período | Fase | Situação |
+| --- | --- | --- |
+| 06 a 14/12 | Feed com a chamada da live no último slide dos posts (modelo Vinci) | Sugestão |
+| 09 a 16/12 | Antecipação nos grupos: 17 mensagens (6 são histórias do Clailton, em aberto), 3 lembretes no privado, nome do grupo com contagem | Sugestão |
+| 16/12, 19h | Live (pico 1), abre o carrinho | Data fechada; abrir o carrinho é sugestão |
+| 16 a 20/12 | Carrinho aberto (5 dias, como a Vinci) | Sugestão |
+| Sex 18/12 | Anúncio da aula magna como bônus, só para quem estiver dentro | Sugestão |
+| Sáb 19/12 | Aula magna, só para quem comprou ("quem entrar até o horário já assiste") | Sugestão, **horário em aberto** |
+| Dom 20/12, 23h59 | Fechamento do carrinho | Sugestão |
+| 28 a 30/12 | Última janela (gravação da aula magna para quem entrar) | Em aberto |
+| Janeiro | Começa a mentoria | Fechado |
+
+## Antecipação nos grupos (dia, hora, objetivo)
+
+Só no grupo, sem levar para o Instagram. Sem mensagem fixada. A pessoa é o herói, o Clailton é o guia.
+
+| Dia | Hora | Mensagem | Objetivo |
+| --- | --- | --- | --- |
+| Qua 09 | 9h | História do Clailton | Identificação |
+| Qua 09 | 19h | "Daqui a 7 dias, nesse horário" | Marcar dia e hora |
+| Qui 10 | 9h | História do Clailton | Identificação |
+| Qui 10 | 19h | Teste da lista de 2026 | Perceber que está sem plano |
+| Sex 11 | 9h | História do Clailton | Identificação |
+| Sex 11 | 19h | O que você leva da live | Ganho concreto |
+| Sáb 12 | 10h | História do Clailton | Identificação |
+| Dom 13 | 18h | História do Clailton (a confirmar) | Identificação |
+| Seg 14 | 9h | A live não fica gravada | Compromisso de assistir ao vivo |
+| Seg 14 | 19h | História do Clailton | Identificação |
+| Ter 15 | 10h | É amanhã, com resumo da live | Lembrar e situar quem chegou |
+| Ter 15 | 19h | Daqui a 24h | Reservar a agenda |
+| Qua 16 | 9h | É hoje (Brasília, Portugal, Angola) | Confirmar a hora |
+| Qua 16 | 18h | Falta 1 hora | Preparar |
+| Qua 16 | 18h50 | Link | Acesso |
+| Qua 16 | 19h | Começou | Puxar quem não entrou |
+| Qua 16 | 19h20 | Para quem chegou atrasado | Resgatar |
+
+Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): ter 15 às 19h, qua 16 às 18h e às 19h05.
+
+## Pendências
+
+**Horários a definir**
+- Aula magna (sáb 19/12)
+- Anúncio da aula magna (sex 18/12)
+- Mensagens do carrinho nos grupos (17 a 20/12)
+- Resgate dos cadastros perdidos no privado (12/12 e 15/12)
+- Janela de 28 a 30/12, se existir
+
+**Outras decisões**
+- Histórias do Clailton: esperando ele mandar exemplos da própria vida
+- O que é o "LegacyPlan" do caderno do Igor (produto ou documento de planejamento)
+- Convidar ou não a base da Black que se cadastrou e não comprou (~5 mil)
+- Verba total de anúncios e divisão captação/remarketing
+- Oferta: produto, preço, condição e se tem garantia
+- As 3 entregas da live, link de inscrição e link da live
