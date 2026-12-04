@@ -69,6 +69,11 @@ Não meter metáfora nova onde a copy não tinha imagem: isso muda a estrutura.
 - Humor de tio, sem ironia ácida: "use sem moderação", "pedir ajuda aos universitários".
 - Confiança de quem já viu muita empresa: "eu conheço muito empresário que...", "já vi caso de...". Sem se gabar de dinheiro.
 - Contra atalho e contra místico: "não existe sucesso sem esforço", "é biológico" (sem o "não é X, é Y", vetado nas copys).
+- **O herói é quem lê, o Clailton é o guia** (regra do Igor, 04/12/2026). Toda história dele (picolé, Catedral, empresa
+  quebrada, família) serve para a pessoa se reconhecer ("eu passei por algo parecido", "eu quero chegar lá") e nunca para
+  exaltar o Clailton. Ele é o mentor que já fez o caminho e tem o método; quem vai percorrer o caminho é a pessoa.
+  Na prática: abrir pela situação de quem lê, usar a história dele como prova de que o caminho existe, fechar no próximo
+  passo da pessoa (a live, a ação). Vale para reel, anúncio, mensagem de grupo, e-mail e roteiro de live.
 
 ## 5. O que não é ele
 
