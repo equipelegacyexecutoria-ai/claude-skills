@@ -61,3 +61,14 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
 - Verba total de anúncios e divisão captação/remarketing
 - Oferta: produto, preço, condição e se tem garantia
 - As 3 entregas da live, link de inscrição e link da live
+
+## Captação e fechamento do dia (desde 30/11/2026)
+
+- Planilha "Lançamento - Clailton" (Google Sheets `1Foxh9jA57AZWMxY_5ZvPW_zEojvuKbB86LLORwU6Po4`): aba Leads (orgânico),
+  Leads FB (tráfego) e Controle (premissas e funil; B9/B10 = contagem real dos grupos e data, preenchidas à mão).
+- Grupos de WhatsApp "LIVE 16/12 - Clailton Luiz #0xx" (#001 lotado em 1.000; entradas novas em #007 e #009 em 06/12).
+- Fechamento do dia (pedido do Igor): cadastros orgânico x tráfego, quantos desses entraram no grupo, taxa de entrada,
+  total de pessoas nos grupos e projeção até 16/12 pela média do acumulado desde 30/11 18h (não pelo ritmo de um dia),
+  sempre comparado com o dia anterior (- + %).
+- Números: 03/12 434 cadastros; 04/12 295 (237 no grupo); 05/12 315 (184 org, 131 tráfego; 271 no grupo, 87%).
+  Grupos: 1.416 em 05/12 9h; 1.800 em 06/12 16h20. Projeção em 06/12: ~4.900 nos grupos e ~5.400 cadastros.
