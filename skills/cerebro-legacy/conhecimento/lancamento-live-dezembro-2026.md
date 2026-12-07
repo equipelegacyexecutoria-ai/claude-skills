@@ -125,3 +125,11 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
 - Histórias sugeridas nos grupos: qua 09 picolé, sex 11 empresa quebrada/penhora, dom 13 "dentro de casa sem estar presente", ter 15 livro da biblioteca. Cases (qui 10, sáb 12, seg 14) esperando depoimento.
 - Grupos (edição do Igor na página, 07/12, substitui "9h + 18h todo dia"): de qua 09 a dom 13, uma mensagem por dia às 9h (história ou case); seg 14 e ter 15, pesquisa às 9h e história/case às 18h.
 - Mensagens de carrinho (Igor, 07/12): ficam em aberto (quantidade, horários e conteúdo a definir); saiu a sugestão de 2 ou 3 por dia. Igor tirou do deck os slides de antecipação macro, histórias, cases e "um dia história, um dia case".
+
+## Primeira mensagem nos grupos (Igor, 07/12/2026)
+
+- Sai **ter 08/12** (antes do calendário de qua 09): boas-vindas em texto, assinada pelo Clailton, apontando para um
+  **áudio do Clailton** logo em seguida, que antecipa os assuntos da live e as mudanças possíveis para quem assistir.
+- Texto sugerido pelo Claude: data, hora (Brasília, Portugal, Angola), "dá o play aqui embaixo", gratuita, não fica
+  gravada, link só no grupo. Roteiro do áudio ainda não escrito. Lembrete: quem entra no grupo depois não vê
+  mensagens antigas.
