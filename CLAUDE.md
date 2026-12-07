@@ -53,6 +53,8 @@ Regra do usuário (29/10/2026, depois de repetir o erro em estático e reels do 
 qualquer post, baixar o arquivo **que está agora** em MATERIAL FINALIZADO do card (ou a última versão do vídeo
 indicada no card/Drive) e agendar esse, nunca uma cópia local ou versão gerada antes. Conferir olhando a imagem
 baixada antes de subir na mLabs.
+Regra do usuário (07/12/2026): **nunca agendar nem reagendar** (mLabs ou qualquer outro lugar) sem ele pedir.
+Quando o agendamento existente estiver com outra versão, só avisar; não oferecer a troca como próximo passo.
 
 ## Motion/anúncio com virada: duas músicas
 
