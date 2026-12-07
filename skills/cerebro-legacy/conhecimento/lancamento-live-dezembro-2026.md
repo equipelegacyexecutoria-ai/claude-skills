@@ -148,3 +148,8 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
   até a aula magna 12x R$ 247; depois da aula magna, perpétuo, 12x R$ 297 (versão VSL da página).
 - Pesquisa nos grupos: card "PESQUISA NOS GRUPOS" (https://app.notion.com/p/42fc9747efab81abbd38edbfb8e46eb7), briefing do Igor: pedir carreira,
   idade, cidade, estado civil e filhos, para entender o público e direcionar conteúdos. Resultado em PDF.
+- Cards criados em 07/12 no quadro DEMANDAS | LANÇAMENTO CLAILTON (todos "A fazer", sem responsável; prazos sugeridos pelo
+  Claude): coletar depoimentos e definir entregáveis (URGENTE, 11/12); página de vendas v1 live 12x197 + Tour Legacy (15/12),
+  v2 carrinho 12x247 (16/12), v3 VSL perpétuo 12x297 (19/12), as três "dependem de" depoimentos e entregáveis; página de
+  obrigado com vídeo convidando para o evento (15/12); ADS É hoje e ADS Estamos ao vivo (15/12), ADS remarketing aula magna
+  (18/12), ADS perpétuo (19/12).
