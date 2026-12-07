@@ -13,8 +13,8 @@ Referência copiada: lançamento The Vinci Code da Vinci/Tay Dantas (aula 23/11,
 | 09 a 16/12 | Antecipação nos grupos: 17 mensagens (6 são histórias do Clailton, em aberto), 3 lembretes no privado, nome do grupo com contagem | Sugestão |
 | 16/12, 19h | Live (pico 1), abre o carrinho | Data fechada; abrir o carrinho é sugestão |
 | 16 a 20/12 | Carrinho aberto (5 dias, como a Vinci) | Sugestão |
-| Sex 18/12 | Anúncio da aula magna como bônus, só para quem estiver dentro | Sugestão |
-| Sáb 19/12 | Aula magna, só para quem comprou ("quem entrar até o horário já assiste") | Sugestão, **horário em aberto** |
+| Sex 18/12 | Anúncio da aula magna para o grupo inteiro | Sugestão |
+| Sáb 19/12 | Aula magna **aberta** (decisão do Igor, 07/12): apresenta o projeto aos novos alunos e, para quem ainda não comprou, cria desejo; nova oportunidade de entrar no final. Diferente da Vinci, que fez a aula inaugural só para alunos | Sugestão, **horário em aberto** |
 | Dom 20/12, 23h59 | Fechamento do carrinho | Sugestão |
 | 28 a 30/12 | Última janela (gravação da aula magna para quem entrar) | Em aberto |
 | Janeiro | Começa a mentoria | Fechado |

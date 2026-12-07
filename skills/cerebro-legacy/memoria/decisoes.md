@@ -78,3 +78,6 @@
   no D+4. Proposta para o Clailton: anúncio na sex 18/12, aula magna no sáb 19/12 (horário em aberto), só para quem comprou, fechamento dom 20/12 às 23h59.
   Feed da antecipação também segue a Vinci: posts de conteúdo com a chamada no
   último slide, palavra para comentar e ManyChat.
+- **07/12/2026 — Aula magna da live 16/12 é aberta (corrige a entrada de 04/12).** Não copia a exclusividade da Vinci:
+  vai para o grupo inteiro, apresenta o projeto aos novos alunos e cria desejo em quem ainda não comprou, com nova
+  oportunidade de entrar no final. Data sugerida sáb 19/12, horário em aberto.
