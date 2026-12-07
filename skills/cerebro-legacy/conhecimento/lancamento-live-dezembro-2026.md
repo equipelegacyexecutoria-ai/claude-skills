@@ -72,3 +72,6 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
   sempre comparado com o dia anterior (- + %).
 - Números: 03/12 434 cadastros; 04/12 295 (237 no grupo); 05/12 315 (184 org, 131 tráfego; 271 no grupo, 87%).
   Grupos: 1.416 em 05/12 9h; 1.800 em 06/12 16h20. Projeção em 06/12: ~4.900 nos grupos e ~5.400 cadastros.
+- 06/12: 356 cadastros (172 org, 184 tráfego; 290 no grupo, 84%). Grupos: 1.970 em 07/12 9h (#001 1.000, #007 669,
+  #009 469). Projeção em 07/12: ~4.800 nos grupos e ~5.400 cadastros. Dica: ao abrir o WhatsApp Web, esperar ~30 s antes
+  de contar (na 1ª leitura de 07/12, 171 participantes ainda estavam sem número e a conta saiu baixa).
