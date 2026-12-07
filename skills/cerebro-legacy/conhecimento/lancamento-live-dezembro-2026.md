@@ -94,3 +94,14 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
   Horários a definir.
 - Igor tirou da apresentação os slides "Privado e nome do grupo" e "O que falta" (07/12); o privado no slide do dia da
   live ficou marcado "A VALIDAR".
+
+## Formato novo dos grupos e dia da live em todos os canais (Igor, 07/12/2026, sugestão)
+
+- Grupos de qua 09 a ter 15: **9h história do Clailton ou case** e **18h conteúdo + lembrete da live** com a contagem
+  (faltam 7 ... é amanhã). Substitui os horários 10h/19h da tabela acima. Seg 14 às 9h fica a pesquisa; ter 15 às 9h
+  história ou case a definir; conteúdo das 18h de sáb 12 e dom 13 a definir.
+- Dia da live (qua 16): os momentos do grupo (9h é hoje, 18h falta 1 hora, 18h50 link, 19h começou, 19h20 chegou
+  atrasado) aparecem também nos stories e no feed. Feed: estático "É hoje, 19h" às 9h, post "Falta 1 hora" e post
+  "Começou" (sem link clicável, manda para a bio). Privado continua "a validar".
+- Apresentação reorganizada: uma página por calendário (grupos, stories, feed), slide do dia da live por canal, slide
+  pós-live (carrinho e aula magna com os pontos a definir) e slide de pendências antes da live.
