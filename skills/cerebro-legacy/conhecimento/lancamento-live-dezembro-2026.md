@@ -105,3 +105,6 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
   "Começou" (sem link clicável, manda para a bio). Privado continua "a validar".
 - Apresentação reorganizada: uma página por calendário (grupos, stories, feed), slide do dia da live por canal, slide
   pós-live (carrinho e aula magna com os pontos a definir) e slide de pendências antes da live.
+- Feed revisado pelo Igor (07/12): sem posts normais na antecipação. De 09 a 15/12, um **estático de contagem por dia**
+  (Faltam 7 ... É amanhã), igual ao lembrete das 18h nos grupos; **reels na seg 14** chamando para a live. Carrosséis com
+  CTA mantidos em 09, 11 e 13 (a confirmar se ficam).
