@@ -108,3 +108,5 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
 - Feed revisado pelo Igor (07/12): sem posts normais na antecipação. De 09 a 15/12, um **estático de contagem por dia**
   (Faltam 7 ... É amanhã), igual ao lembrete das 18h nos grupos; **reels na seg 14** chamando para a live. Carrosséis com
   CTA mantidos em 09, 11 e 13 (a confirmar se ficam).
+- Pesquisa (Igor, 07/12, substitui "só seg 14"): sai a 1ª vez no **domingo 13 à noite** e é reforçada uma vez por dia até a
+  live (seg 14 às 9h, ter 15 e qua 16 à tarde, horários a definir). Falta definir o benefício para quem responder.
