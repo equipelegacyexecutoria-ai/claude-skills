@@ -22,7 +22,7 @@ Referência copiada: lançamento The Vinci Code da Vinci/Tay Dantas (aula 23/11,
 ## Antecipação nos grupos (dia, hora, objetivo)
 
 Só no grupo, sem levar para o Instagram. Sem mensagem fixada. A pessoa é o herói, o Clailton é o guia.
-Manhãs alternam história do Clailton e case (Igor, 07/12): cada um ilustra algo que a live vai entregar, mostrando a
+Manhãs alternam história do Clailton e case (Igor, 07/12; cases qui 10 e sáb 12): cada um ilustra algo que a live vai entregar, mostrando a
 transformação que quem estiver na live pode ter. Apresentação: https://claude.ai/artifact/EVJcnPGS222F6iL9izdA2e
 
 | Dia | Hora | Mensagem | Objetivo |
@@ -35,9 +35,8 @@ transformação que quem estiver na live pode ter. Apresentação: https://claud
 | Sex 11 | 19h | O que você leva da live | Ganho concreto |
 | Sáb 12 | 10h | Case de quem aplicou o método | Mostrar a transformação |
 | Dom 13 | 18h | História do Clailton (a confirmar) | Identificação |
-| Seg 14 | 9h | A live não fica gravada | Compromisso de assistir ao vivo |
-| Seg 14 | 12h | Pesquisa (dores, frustrações, objetivos, o que quer da live) | Coletar dados; o Clailton usa na live |
-| Seg 14 | 19h | Case de quem aplicou o método | Mostrar a transformação |
+| Seg 14 | 9h | Pesquisa (dores, frustrações, objetivos, o que quer da live) | Coletar dados; o Clailton usa na live |
+| Seg 14 | 12h | A live não fica gravada | Compromisso de assistir ao vivo |
 | Ter 15 | 10h | É amanhã, com resumo da live | Lembrar e situar quem chegou |
 | Ter 15 | 19h | Daqui a 24h | Reservar a agenda |
 | Qua 16 | 9h | É hoje (Brasília, Portugal, Angola) | Confirmar a hora |
@@ -47,7 +46,8 @@ transformação que quem estiver na live pode ter. Apresentação: https://claud
 | Qua 16 | 19h20 | Para quem chegou atrasado | Resgatar |
 
 Pesquisa no grupo (Igor, 07/12): segunda 14/12, 3 dias antes da live, nunca como primeira mensagem. Lógica dele: primeiro dar
-(3 histórias e 2 cases), depois pedir. O Claude tinha sugerido terça 08/12; o Igor preferiu assim. Horário 12h é sugestão.
+(3 histórias e 2 cases), depois pedir. O Claude tinha sugerido terça 08/12; o Igor preferiu assim. Igor pôs às 9h e anotou: definir um benefício para quem responder.
+Na mesma edição (07/12) ele tirou o case de seg 14 às 19h: cases só qui 10 e sáb 12.
 As respostas precisam ser resumidas na terça 15/12 para o Clailton citar na live.
 
 Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): ter 15 às 19h, qua 16 às 18h e às 19h05.
@@ -82,3 +82,15 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
 - 06/12: 356 cadastros (172 org, 184 tráfego; 290 no grupo, 84%). Grupos: 1.970 em 07/12 9h (#001 1.000, #007 669,
   #009 469). Projeção em 07/12: ~4.800 nos grupos e ~5.400 cadastros. Dica: ao abrir o WhatsApp Web, esperar ~30 s antes
   de contar (na 1ª leitura de 07/12, 171 participantes ainda estavam sem número e a conta saiu baixa).
+
+## Stories e feed na antecipação (07/12/2026, sugestão)
+
+- Stories seguem o card "Cadência dos stories de 30/11 a 16/12" (quadro DEMANDAS | LANÇAMENTO CLAILTON,
+  424c9747efab8137b9a3f43178087f2b): dias pares de sequência (rotina, história, chamada) e ímpares de caixinha
+  (7 respostas sobre organizar a vida). Igor acrescentou em 07/12: **qua 09/12, aviso "faltam 7 dias"** nos stories.
+- Feed (ideia do Igor, 07/12): além dos posts normais, carrosséis com CTA "faltam X dias" no último slide e estáticos de
+  contagem. Sugestão na apresentação: carrosséis qua 09, sex 11, dom 13 (faltam 7, 5, 3) com palavra para comentar e
+  receber o link (modelo Vinci); estáticos seg 14, ter 15, qua 16 ("Faltam 2 dias", "É amanhã", "É hoje, 19h").
+  Horários a definir.
+- Igor tirou da apresentação os slides "Privado e nome do grupo" e "O que falta" (07/12); o privado no slide do dia da
+  live ficou marcado "A VALIDAR".
