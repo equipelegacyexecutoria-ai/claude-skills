@@ -36,6 +36,7 @@ transformação que quem estiver na live pode ter. Apresentação: https://claud
 | Sáb 12 | 10h | Case de quem aplicou o método | Mostrar a transformação |
 | Dom 13 | 18h | História do Clailton (a confirmar) | Identificação |
 | Seg 14 | 9h | A live não fica gravada | Compromisso de assistir ao vivo |
+| Seg 14 | 12h | Pesquisa (dores, frustrações, objetivos, o que quer da live) | Coletar dados; o Clailton usa na live |
 | Seg 14 | 19h | Case de quem aplicou o método | Mostrar a transformação |
 | Ter 15 | 10h | É amanhã, com resumo da live | Lembrar e situar quem chegou |
 | Ter 15 | 19h | Daqui a 24h | Reservar a agenda |
@@ -44,6 +45,10 @@ transformação que quem estiver na live pode ter. Apresentação: https://claud
 | Qua 16 | 18h50 | Link | Acesso |
 | Qua 16 | 19h | Começou | Puxar quem não entrou |
 | Qua 16 | 19h20 | Para quem chegou atrasado | Resgatar |
+
+Pesquisa no grupo (Igor, 07/12): segunda 14/12, 3 dias antes da live, nunca como primeira mensagem. Lógica dele: primeiro dar
+(3 histórias e 2 cases), depois pedir. O Claude tinha sugerido terça 08/12; o Igor preferiu assim. Horário 12h é sugestão.
+As respostas precisam ser resumidas na terça 15/12 para o Clailton citar na live.
 
 Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): ter 15 às 19h, qua 16 às 18h e às 19h05.
 
