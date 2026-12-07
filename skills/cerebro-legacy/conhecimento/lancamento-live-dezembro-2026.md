@@ -135,3 +135,11 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
   mensagens antigas.
 - Card "ANTECIPAÇÃO GRUPO" (quadro DEMANDAS | LANÇAMENTO CLAILTON, Fazendo, Igor): https://app.notion.com/p/42fc9747efab81619fbaf90e880b3693
   Guarda as mensagens dos grupos na ordem de envio; por enquanto só a de ter 08/12, as outras entram conforme forem fechadas.
+
+## Caderno do Igor: o que construir na semana de 07/12 (foto, leitura do Claude, a confirmar)
+
+- "Caminhe comigo" (nome da oferta?) → página de vendas → página de obrigado (com vídeo; palavra ilegível).
+- Página de vendas precisa de depoimentos (a coletar) e da lista de entregáveis. Ainda faltam todos os dois.
+- 3 versões da página: 1) live, 19?x12 (provável 197) + Tour Legacy; 2) carrinho aberto, 247x12; 3) VSL, 297x12.
+- Pesquisa nos grupos → PDF (provável: resumo das respostas em PDF).
+- Anúncios: "É hoje", "Estamos ao vivo", remarketing da aula magna e anúncio perpétuo.
