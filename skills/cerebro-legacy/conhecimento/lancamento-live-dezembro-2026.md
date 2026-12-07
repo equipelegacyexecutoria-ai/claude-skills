@@ -143,3 +143,8 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
 - 3 versões da página: 1) live, 19?x12 (provável 197) + Tour Legacy; 2) carrinho aberto, 247x12; 3) VSL, 297x12.
 - Pesquisa nos grupos → PDF (provável: resumo das respostas em PDF).
 - Anúncios: "É hoje", "Estamos ao vivo", remarketing da aula magna e anúncio perpétuo.
+- Confirmado pelo Igor (07/12): o vídeo da página de obrigado convida para o evento.
+- **Preço do "Caminhe comigo" (Igor, 07/12), sempre em 12 parcelas:** na live 12x R$ 197; da meia-noite (fim do dia 16)
+  até a aula magna 12x R$ 247; depois da aula magna, perpétuo, 12x R$ 297 (versão VSL da página).
+- Pesquisa nos grupos: card "PESQUISA NOS GRUPOS" (https://app.notion.com/p/42fc9747efab81abbd38edbfb8e46eb7), briefing do Igor: pedir carreira,
+  idade, cidade, estado civil e filhos, para entender o público e direcionar conteúdos. Resultado em PDF.
