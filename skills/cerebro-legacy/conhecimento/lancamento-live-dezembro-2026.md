@@ -22,19 +22,21 @@ Referência copiada: lançamento The Vinci Code da Vinci/Tay Dantas (aula 23/11,
 ## Antecipação nos grupos (dia, hora, objetivo)
 
 Só no grupo, sem levar para o Instagram. Sem mensagem fixada. A pessoa é o herói, o Clailton é o guia.
+Manhãs alternam história do Clailton e case (Igor, 07/12): cada um ilustra algo que a live vai entregar, mostrando a
+transformação que quem estiver na live pode ter. Apresentação: https://claude.ai/artifact/EVJcnPGS222F6iL9izdA2e
 
 | Dia | Hora | Mensagem | Objetivo |
 | --- | --- | --- | --- |
 | Qua 09 | 9h | História do Clailton | Identificação |
 | Qua 09 | 19h | "Daqui a 7 dias, nesse horário" | Marcar dia e hora |
-| Qui 10 | 9h | História do Clailton | Identificação |
+| Qui 10 | 9h | Case de quem aplicou o método | Mostrar a transformação |
 | Qui 10 | 19h | Teste da lista de 2026 | Perceber que está sem plano |
 | Sex 11 | 9h | História do Clailton | Identificação |
 | Sex 11 | 19h | O que você leva da live | Ganho concreto |
-| Sáb 12 | 10h | História do Clailton | Identificação |
+| Sáb 12 | 10h | Case de quem aplicou o método | Mostrar a transformação |
 | Dom 13 | 18h | História do Clailton (a confirmar) | Identificação |
 | Seg 14 | 9h | A live não fica gravada | Compromisso de assistir ao vivo |
-| Seg 14 | 19h | História do Clailton | Identificação |
+| Seg 14 | 19h | Case de quem aplicou o método | Mostrar a transformação |
 | Ter 15 | 10h | É amanhã, com resumo da live | Lembrar e situar quem chegou |
 | Ter 15 | 19h | Daqui a 24h | Reservar a agenda |
 | Qua 16 | 9h | É hoje (Brasília, Portugal, Angola) | Confirmar a hora |
@@ -55,7 +57,7 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
 - Janela de 28 a 30/12, se existir
 
 **Outras decisões**
-- Histórias do Clailton: esperando ele mandar exemplos da própria vida
+- 3 histórias e 3 cases: esperando os exemplos do Clailton e os depoimentos
 - O que é o "LegacyPlan" do caderno do Igor (produto ou documento de planejamento)
 - Convidar ou não a base da Black que se cadastrou e não comprou (~5 mil)
 - Verba total de anúncios e divisão captação/remarketing
