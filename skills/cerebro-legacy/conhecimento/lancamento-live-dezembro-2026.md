@@ -110,3 +110,17 @@ Privado (conta Suporte Clailton Luiz; modelos aprovados pela Meta até 10/12): t
   CTA mantidos em 09, 11 e 13 (a confirmar se ficam).
 - Pesquisa (Igor, 07/12, substitui "só seg 14"): sai a 1ª vez no **domingo 13 à noite** e é reforçada uma vez por dia até a
   live (seg 14 às 9h, ter 15 e qua 16 à tarde, horários a definir). Falta definir o benefício para quem responder.
+
+## Captação até 06/12 e deck refeito (07/12/2026)
+
+Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23h59), apresentada no deck https://claude.ai/artifact/EVJcnPGS222F6iL9izdA2e.
+- 2.142 cadastros (1.174 orgânico, 55%; 968 tráfego, 45%); 2.066 pessoas diferentes.
+- 1.890 pessoas no grupo; 83% dos cadastrados entraram (orgânico 85%, tráfego 82%; TikTok o menor, 72%).
+- Orgânico: bio 555, boas-vindas 365, TikTok 116, stories 65. Tráfego: aberto 469, seguidores 440.
+- Custo por cadastro no tráfego R$ 4,40; R$ 5,59 por pessoa no grupo.
+- Projeção para 16/12 (média do período x 10 dias): cerca de 5.600 cadastros e 4.900 no grupo.
+- Ordem nova do deck (pedido do Igor): resultados, decisões (oferta e data da aula magna), antecipação macro, histórias e cases, anexo com os calendários.
+- Aula magna: opções no deck, sáb 19/12 (sugestão atual) ou seg 21/12. Oferta e data ainda sem decisão.
+- Pesquisa: vale o que o Igor deixou na página em 07/12, seg 14 às 9h e reforço ter 15 às 9h (sem domingo à noite). Substitui a nota anterior de "domingo 13 à noite".
+- Histórias sugeridas nos grupos: qua 09 picolé, sex 11 empresa quebrada/penhora, dom 13 "dentro de casa sem estar presente", ter 15 livro da biblioteca. Cases (qui 10, sáb 12, seg 14) esperando depoimento.
+- Grupos (edição do Igor na página, 07/12, substitui "9h + 18h todo dia"): de qua 09 a dom 13, uma mensagem por dia às 9h (história ou case); seg 14 e ter 15, pesquisa às 9h e história/case às 18h.
