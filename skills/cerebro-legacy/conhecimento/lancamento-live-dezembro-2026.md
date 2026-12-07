@@ -128,8 +128,10 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
 
 ## Primeira mensagem nos grupos (Igor, 07/12/2026)
 
-- Sai **ter 08/12** (antes do calendário de qua 09): boas-vindas em texto, assinada pelo Clailton, apontando para um
+- Sai **ter 08/12 às 19h** (antes do calendário de qua 09): boas-vindas em texto, assinada pelo Clailton, apontando para um
   **áudio do Clailton** logo em seguida, que antecipa os assuntos da live e as mudanças possíveis para quem assistir.
 - Texto sugerido pelo Claude: data, hora (Brasília, Portugal, Angola), "dá o play aqui embaixo", gratuita, não fica
   gravada, link só no grupo. Roteiro do áudio ainda não escrito. Lembrete: quem entra no grupo depois não vê
   mensagens antigas.
+- Card "ANTECIPAÇÃO GRUPO" (quadro DEMANDAS | LANÇAMENTO CLAILTON, Fazendo, Igor): https://app.notion.com/p/42fc9747efab81619fbaf90e880b3693
+  Guarda as mensagens dos grupos na ordem de envio; por enquanto só a de ter 08/12, as outras entram conforme forem fechadas.
