@@ -218,3 +218,25 @@ Fonte: resumo automático do Plaud enviado pelo Igor (o Plaud escreve "Cláudio"
   pronto"), Congresso RS (congressors.com.br, lote que vira), P.A.R. Wendell Carvalho (par.wendellcarvalho.com.br, antiga).
 - Padrão: parcela em destaque com âncora antes; garantia colada no preço; escassez com data concreta; ordem hero com prova >
   dor > jornada de 12 meses > quem conduz > depoimentos com nome > o que inclui com valor > preço > garantia > FAQ > dois caminhos.
+
+## Estrutura das 2 páginas de referência escolhidas pelo Igor (análise dobra a dobra, 08/12/2026)
+Igor escolheu como base a Mil Milionários (Febracis) e o Manual de Donos. Esqueleto comum, na ordem:
+1. Hero: selo de contexto (campanha/data), headline com promessa e convite de identidade ("Você quer ser um dos mil?"),
+   1 parágrafo de formato (12 meses, quem conduz), foto grande do expert, CTA, 3 chips de prova ou formato.
+2. Urgência logo abaixo: faixa rolante "sem próximas turmas" (Febracis) ou bônus com data "assine até 18/12" (Manual).
+3. O que você recebe: itens numerados, nome + 1 frase de resultado (Febracis 7 cards; Manual 4 frentes + 2 pilares).
+4. Mostrar o produto por dentro: mockup do app, agenda real com datas e nomes, ritmo semanal, amostra grátis para baixar.
+5. Quem conduz: bio com fato numérico (Febracis "especialista em FAZER/GERIR/MULTIPLICAR").
+6. Prova da história: linha do tempo do patrimônio 1998-2026 atravessando crises (Febracis); comparativo curso x guru x nós (Manual).
+7. Depoimentos: vídeo com título de resultado ("De R$ 1,8 mi para R$ 20 mi") e prints crus de WhatsApp/DM.
+8. Oferta: "Quanto valeria...?" > tabela item a item com valor riscado > soma "mais de R$ 22 mil" > parcela gigante e à vista
+   pequeno > "investimento, não desconto" > condição de aluno > CTA > prazo. Manual: "cerca de R$ 13 por dia".
+9. Garantia: Febracis só no FAQ (7 dias); Manual tem dobra própria assinada pelo Rony (1 ano + 7 dias, tom anti-guru).
+10. FAQ honesto: diz o que NÃO inclui (sem acompanhamento individual, não promete rendimento, sem outra turma confirmada).
+11. Fecho: dobra escura repete a headline do hero + "dois caminhos" + prazo + CTA; Manual tem barra fixa com preço e botão WhatsApp.
+Regras: cada dobra tem uma função e um título que é frase completa; fundo claro/escuro alterna a cada dobra; preço só a ~70%
+da página; número concreto em toda dobra. A Febracis é quase o molde do Caminhe comigo (IA Cérebro do Paulo = IA do Clailton,
+app Vertuz = app do diário de bordo, encontro mensal = live semanal).
+- 08/12: informações da reunião de 07/12 colocadas nos cards existentes (entregáveis, depoimentos, pesquisa, página v1,
+  ANTECIPAÇÃO GRUPO); Igor pediu para NÃO criar cards novos para roteiro da live, PDF, checkout, suporte, benefício e reunião 09/12.
+  Descrição do card ADS remarketing corrigida para aula magna seg 21/12.
