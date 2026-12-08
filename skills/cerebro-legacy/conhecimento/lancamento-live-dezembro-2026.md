@@ -153,3 +153,11 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
   v2 carrinho 12x247 (16/12), v3 VSL perpétuo 12x297 (19/12), as três "dependem de" depoimentos e entregáveis; página de
   obrigado com vídeo convidando para o evento (15/12); ADS É hoje e ADS Estamos ao vivo (15/12), ADS remarketing aula magna
   (18/12), ADS perpétuo (19/12).
+
+## Cadastros até 08/12/2026, 10h30 (planilha "Lançamento - Clailton")
+- Total 2.597: orgânico 1.373 (aba Leads) e tráfego 1.224 (aba Leads FB).
+- Por dia (orgânico + tráfego): 30/11 42+0; 01/12 196+77; 02/12 238+194; 03/12 210+225; 04/12 138+157; 05/12 184+131; 06/12 172+184; 07/12 137+187; 08/12 até 10h30 56+69.
+- Orgânico por origem: bio 615, boas-vindas 467, TikTok 132, outros 92 (sem UTM, Facebook, wpp), stories 67.
+- Tráfego: público aberto ([ADV]) 595, seguidores ([ENG]) 556, sem identificação 73.
+- Sinal: a bio caiu (129 em 03/12, 56 em 06/12, 36 em 07/12) e stories com link estão em zero desde 06/12; o boas-vindas segura o orgânico (101 em 06/12, 77 em 07/12). Domingo e segunda o tráfego passou o orgânico.
+- Slide 3 do deck de resultados atualizado com esses números: https://claude.ai/artifact/EVJcnPGS222F6iL9izdA2e#slide-3
