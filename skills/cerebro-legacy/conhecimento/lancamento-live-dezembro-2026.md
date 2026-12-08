@@ -172,3 +172,7 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
   alinhar roteiro da sessão estratégica (Igor), roteiro dos 7 stories (Revisão), etiqueta Plano 2027 no Pipedrive (Fazendo).
 - **Decisão do Igor (08/12/2026): aula magna na segunda 21/12** (horário em aberto). Carrinho 12x 247 vai da meia-noite do dia 16
   até o fim da aula magna; perpétuo 12x 297 depois dela. Substitui a sugestão "sáb 19" e a opção "seg 21" fica escolhida.
+- **Decisão do Igor (08/12/2026): tudo pronto até quinta 10/12.** Prazo no Notion mudado para 10/12 em 12 cards: depoimentos,
+  entregáveis, páginas de vendas v1/v2/v3, página de obrigado, 4 anúncios (É hoje, Estamos ao vivo, remarketing aula magna,
+  perpétuo), pesquisa nos grupos e ANTECIPAÇÃO GRUPO (mensagens até a live). Número do Clailton nos grupos (Mac) segue 08/12;
+  cadência dos stories sem prazo.
