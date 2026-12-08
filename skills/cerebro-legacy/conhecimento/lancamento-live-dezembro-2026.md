@@ -205,3 +205,16 @@ Fonte: resumo automático do Plaud enviado pelo Igor (o Plaud escreve "Cláudio"
   internacional (não decidido).
 - Itens de ação: apresentar a oferta e adiantar o conteúdo da live na reunião de qua 09/12; Lucas faz a arte do PDF do passo a
   passo; o responsável pela plataforma fala com Paulo sobre checkout internacional e alternativa em caso de falha.
+
+## Páginas de vendas de referência para o Caminhe comigo (pesquisa de 08/12/2026, todas abertas e conferidas)
+- G4 (g4educacao.com agora redireciona para g4business.com): g4business.com/g4-skills (12x R$ 249,75, tabela de planos),
+  /g4-gestao-empresarial (garantia 7 dias "prático e aplicável"), /g4-mentoring (jornada de 12 meses antes do preço),
+  /g4-scale (faixa de números), /g4-club (prova pelo faturamento somado), /g4-gestao-e-estrategia (antes, durante, depois).
+- Mais parecida com a nossa: Mil Milionários da Febracis, aula grátis ao vivo e depois mentoria de 12 meses a 12x R$ 297,
+  lb.febracis.com/l/blackfriday-familia-vieira-vendas-v2-pv (oferta já encerrada, página no ar).
+- Manual de Donos (Rony Meisler), manualdedonos.com.br: 12x R$ 397, bônus com data de corte, garantia de 7 dias + 1 ano.
+- meuSucesso, meusucesso.com: "de 12x 289 por 12x 229" no topo e FAQ de cancelamento.
+- Outras: Método CIS (digital.febracis.com/l/metodo-cis-v1-c3-main/), Método 12 (metodo12.com.br, "janeiro com o plano
+  pronto"), Congresso RS (congressors.com.br, lote que vira), P.A.R. Wendell Carvalho (par.wendellcarvalho.com.br, antiga).
+- Padrão: parcela em destaque com âncora antes; garantia colada no preço; escassez com data concreta; ordem hero com prova >
+  dor > jornada de 12 meses > quem conduz > depoimentos com nome > o que inclui com valor > preço > garantia > FAQ > dois caminhos.
