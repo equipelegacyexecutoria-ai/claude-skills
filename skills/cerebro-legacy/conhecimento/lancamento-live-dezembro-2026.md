@@ -170,3 +170,5 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
 - Sem card ainda: mensagens do carrinho nos grupos, data/horário/link da aula magna, gravação da VSL da página v3.
 - Cards antigos ainda abertos no quadro com prazo vencido (02/12): página de captura (Lucas), artes dos estáticos e stories (Lucas),
   alinhar roteiro da sessão estratégica (Igor), roteiro dos 7 stories (Revisão), etiqueta Plano 2027 no Pipedrive (Fazendo).
+- **Decisão do Igor (08/12/2026): aula magna na segunda 21/12** (horário em aberto). Carrinho 12x 247 vai da meia-noite do dia 16
+  até o fim da aula magna; perpétuo 12x 297 depois dela. Substitui a sugestão "sáb 19" e a opção "seg 21" fica escolhida.
