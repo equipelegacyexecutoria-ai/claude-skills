@@ -176,3 +176,32 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
   entregáveis, páginas de vendas v1/v2/v3, página de obrigado, 4 anúncios (É hoje, Estamos ao vivo, remarketing aula magna,
   perpétuo), pesquisa nos grupos e ANTECIPAÇÃO GRUPO (mensagens até a live). Número do Clailton nos grupos (Mac) segue 08/12;
   cadência dos stories sem prazo.
+
+## Reunião de planejamento de 07/12/2026, 13h32 (resumo do Plaud, 1h12; lido em 08/12)
+Fonte: resumo automático do Plaud enviado pelo Igor (o Plaud escreve "Cláudio" onde é Clailton; o que está abaixo é resumo, não transcrição).
+- Captação no fim do dia 06/12: 2.142 cadastros (55% orgânico, 45% pago), 1.890 nos grupos (83%). Média de 343/dia, projeção de
+  5.600 cadastros e 4.900 nos grupos até 16/12. Tráfego 60% público aberto e 40% seguidores; público semelhante por engajamento
+  ainda não testado. Projeção citada: R$ 10 mil de verba e 4,5 mil cadastros (relação não ficou clara). Rodrigo vai variar as CTAs
+  (a repetição derrubou o alcance). Um vídeo só sai depois de corrigido; novas gravações de chamada em Rio Claro.
+- Ideia: usar a base de ~11 mil do Social para levar gente aos grupos e distribuir as entradas por vários grupos.
+- Aquecimento: não entregar o produto antes da oferta. Alternar formatos: 1 ou 2 áudios devocionais de amostra, histórias da vida do
+  Clailton, no máximo 2 depoimentos (citados Danilo, de Madri, ex-franqueado e diretor, e Gabriel Favila; o resto vai para a página),
+  diário de bordo, registros íntimos (ex.: trecho de reunião de família), uma mensagem matinal dele. Dizer que no grupo isso é grátis.
+  Alexandre talvez recupere contatos de ex-clientes para depoimento (ninguém confirmou).
+- Entregáveis do "Caminhe comigo" (plataforma, descritos pelo responsável): tela inicial com próximos encontros e áudio do dia; mapa
+  novo toda semana; agenda; 3 IAs temáticas (carreira/negócios, espiritualidade, família; divisão não ficou clara); IA treinada com o
+  conteúdo e as lives do Clailton (nome sugerido "IA do Clailton"); app separado do diário de bordo; áudios diários e live semanal;
+  na primeira entrada o produto pergunta as dores para direcionar o conteúdo. Vender como acompanhamento direto, não comunidade.
+- Live: o Clailton promete estratégia, não fórmula. Contar como chegou ao método, mostrar o que faz e dar o passo a passo; Igor quer
+  mostrar por que as pessoas abandonam metas e por que acompanhamento resolve (os percentuais citados eram exemplo, sem fonte);
+  material em Canva/canvas, sem sequência longa de slides; mostrar a plataforma antes do preço.
+- Oferta (em aberto na reunião): benefício exclusivo para quem compra na live (ideias: dia em janeiro para visitar as empresas e
+  conversar com o Clailton; preço garantido no ano seguinte para os primeiros, "fundadores" em português); imersão presencial
+  separada ou upsell (preocupação com custo e seleção); Igor alertou contra entrega demais.
+- Aula magna: a reunião falou em 22, 23 ou 29/12 sem fechar; depois disso o Igor decidiu seg 21/12 (ver acima).
+- Pesquisa nos grupos: quem responde ganha o PDF com o passo a passo da live (Igor: o PDF basta, sem resumo extra). Isso responde
+  o "benefício da pesquisa" que estava em aberto.
+- Operação da live: gente para tirar dúvida de pagamento e boleto ao vivo; checkout reserva se o principal cair; Stripe para compra
+  internacional (não decidido).
+- Itens de ação: apresentar a oferta e adiantar o conteúdo da live na reunião de qua 09/12; Lucas faz a arte do PDF do passo a
+  passo; o responsável pela plataforma fala com Paulo sobre checkout internacional e alternativa em caso de falha.
