@@ -161,3 +161,12 @@ Fonte: análise "Live Mapa 2027: análise da captação" (30/11 18h19 a 06/12 23
 - Tráfego: público aberto ([ADV]) 595, seguidores ([ENG]) 556, sem identificação 73.
 - Sinal: a bio caiu (129 em 03/12, 56 em 06/12, 36 em 07/12) e stories com link estão em zero desde 06/12; o boas-vindas segura o orgânico (101 em 06/12, 77 em 07/12). Domingo e segunda o tráfego passou o orgânico.
 - Slide 3 do deck de resultados atualizado com esses números: https://claude.ai/artifact/EVJcnPGS222F6iL9izdA2e#slide-3
+
+## Plano de execução do time por etapa (08/12/2026)
+- Apresentação para o time inteiro: https://claude.ai/artifact/4MNq73b72SKmsBQuaKDtwc (privada até o Igor compartilhar).
+- 5 etapas: 1 Antecipação (08 a 15/12, live grátis); 2 Live (qua 16, 19h, 12x 197 + Tour Legacy até a meia-noite);
+  3 Carrinho (da meia-noite do dia 16 até a aula magna, 12x 247); 4 Aula magna (aberta, sáb 19? data em aberto, 12x 247);
+  5 Perpétuo (depois da aula magna, 12x 297, página com VSL). Janeiro: começa a mentoria.
+- Sem card ainda: mensagens do carrinho nos grupos, data/horário/link da aula magna, gravação da VSL da página v3.
+- Cards antigos ainda abertos no quadro com prazo vencido (02/12): página de captura (Lucas), artes dos estáticos e stories (Lucas),
+  alinhar roteiro da sessão estratégica (Igor), roteiro dos 7 stories (Revisão), etiqueta Plano 2027 no Pipedrive (Fazendo).
