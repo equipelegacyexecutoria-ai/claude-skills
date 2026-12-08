@@ -240,3 +240,5 @@ app Vertuz = app do diário de bordo, encontro mensal = live semanal).
 - 08/12: informações da reunião de 07/12 colocadas nos cards existentes (entregáveis, depoimentos, pesquisa, página v1,
   ANTECIPAÇÃO GRUPO); Igor pediu para NÃO criar cards novos para roteiro da live, PDF, checkout, suporte, benefício e reunião 09/12.
   Descrição do card ADS remarketing corrigida para aula magna seg 21/12.
+- 08/12: as duas referências (Febracis Mil Milionários e Manual de Donos) e a estrutura das 11 dobras foram colocadas nos cards
+  das páginas de vendas v1, v2 e v3, cada um com o que muda na sua versão (prazo, preço, VSL no topo da v3).
