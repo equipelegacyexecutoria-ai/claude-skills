@@ -32,6 +32,10 @@ while i < min(int(FIM * 10), n):
             cortes.append((g0 + FOLGA, g1 - FOLGA))
         i = j
     i += 1
+# cortes manuais (ex.: pausa do expert com barulho de fundo): "cortar": [[ini, fim], ...] em aula.json
+for x, y in aula.get("cortar", []):
+    cortes = [(a0, a1) for a0, a1 in cortes if a1 < x or a0 > y] + [(x, y)]
+cortes.sort()
 
 itens, t = [], INI
 for x, y, k in sorted([(x, y, None) for x, y in cortes] + trocas, key=lambda z: z[0]):
