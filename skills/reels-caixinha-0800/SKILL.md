@@ -125,6 +125,27 @@ assim (15-16/10: O que entra e sai, Bolo, CTA Sessão, Salão, Levo trabalho, Sa
   `plano2.py` = recorta e escreve o `plano.txt`). A entrada/saída de cada cena é calculada igual ao `plano_td`
   (emenda a até 0,2 s vira a emenda; a até 1 s é engolida) e o `gerar.py` avisa se ficar entre 0,04 e 1 s de um corte
   ou encostar num trecho de quadro.
+- **Animação caprichada, não simples** (usuário, 09/12/2026, v3: "estão muito simples"): versão em
+  `C:\Render\_trabalho\_cx0812\v3\` (`base.py` com fundo vivo: brilhos que andam, partículas subindo, chão em
+  perspectiva, vinheta; câmera que entra com desfoque e aproxima devagar; `ilus3.py` com ícones com volume e brilho,
+  cartões de vidro, carimbos, anéis e faíscas no momento-chave; `gerar3.py` + `plano3.py`, saída em `motion3`).
+  Elementos grandes ocupando a área 270-980; ovo DENTRO da cesta (cesta em 2 camadas, frente por cima do ovo);
+  símbolo sem relação com a fala é reprovado ("esse símbolo não tem nada a ver"): cada ícone tem que ser lido na hora.
+- **Legenda nunca em cima da animação** (usuário, 09/12/2026): a animação fica em y 270-980 e o `plano3.py` grava
+  `T\legenda_baixa.txt` com as janelas das cenas; o `cx.py finalizar` desce a legenda dessas janelas para começar em
+  y 1030 (`LEG_TOPO_ANIM`). Cena que cairia sobre som sem fala longo (o sino do Produto) termina antes dele.
+- Voz no Adobe depois de mudar o corte: o MP3 antigo não serve. `_cx0812\exp_corte.py T saida.mp3` gera o áudio do corte
+  novo direto do `audio48k.wav`; o plano grátis do Adobe processa um arquivo por vez.
+
+**Corte SUAVE é o padrão da CX** (usuário, 09/12/2026, notas na Sala: "corte muito seco", "corte do nada no meio da
+explicação", "cortes somente onde ele fica muito tempo sem falar ou respirando"): o `cx.py montar` liga
+`CORTE_SUAVE=1` (pausa até 0,9 s fica inteira, maior vira 0,45 s; sem aparar/apertar; trechos colados no bruto viram
+um só; o vídeo termina com ~1,2 s do Lucas olhando). `--justo` volta ao corte apertado do Clailton.
+- Na decupagem, só tire conversa com a equipe, tomada errada e recomeço. Não corte frase pela metade (FIM/INICIO no
+  meio da explicação) nem som que ele faz de propósito (a "buzina" do "Todo mês dou desconto"; o sino de cliente
+  fechado da Legacy fica com a frase "mais um cliente com a vida transformada").
+- Corte refeito: os índices mudam. `v3\remap.py <T>` leva legenda/caixinha da versão anterior (`T\v2_bak`) para o
+  corte novo e lista as falas novas que precisam de legenda; o `gerar3.py` leva as cenas pelas palavras.
 
 ## Onde ajustar
 

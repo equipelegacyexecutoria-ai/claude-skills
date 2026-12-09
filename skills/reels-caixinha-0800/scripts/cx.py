@@ -47,6 +47,7 @@ sys.path.insert(0, str(ES))
 import es  # noqa: E402
 
 # ---- cores e medidas tiradas da referência (1080x1920; referencia/caixinha_ref.png) ----
+LEG_TOPO_ANIM = 1030.0             # topo da legenda quando há animação na tela (animação vai até ~990)
 AZUL = "03C6FA"                    # faixa da caixinha, texto da pergunta e destaque da legenda
 CABECALHO_PADRAO = "EXECUTORIA 0800"      # usuário 01/10/2026: sem "Aniversário Legacy" (aquela caixinha era especial)
 CX_W, CX_Y = 672, 210              # largura e topo da caixinha (centrada na horizontal)
@@ -326,6 +327,30 @@ def finalizar(T: Path, saida: Path, geral: bool) -> int:
                                              and any(j0 <= seg(ln.split(",")[1]) < j1 for j0, j1 in janelas))]
         (T / "legenda.ass").write_text("\n".join(fica), encoding="utf-8")
         print(f"sem legenda: {len(linhas) - len(fica)} eventos tirados em {janelas}")
+    # legenda_baixa.txt: "t0 t1" (segundos do vídeo) em que há animação na tela (y 250-990). A legenda dessas janelas
+    # desce para começar em LEG_TOPO_ANIM, sem encostar na animação (usuário, 09/12/2026: "legendas em cima das animações").
+    lb = T / "legenda_baixa.txt"
+    if lb.exists():
+        def seg2(s: str) -> float:
+            h, m, x = s.split(":")
+            return int(h) * 3600 + int(m) * 60 + float(x)
+        jan = [tuple(map(float, l.split()[:2])) for l in lb.read_text(encoding="utf-8").splitlines() if l.strip()]
+        linhas = (T / "legenda.ass").read_text(encoding="utf-8").split("\n")
+        pos = re.compile(r"\\pos\(([\d.]+),([\d.]+)\)")
+        for j0, j1 in jan:
+            idx = [k for k, ln in enumerate(linhas) if ln.startswith("Dialogue:") and ",Cap," in ln
+                   and seg2(ln.split(",")[2]) > j0 and seg2(ln.split(",")[1]) < j1]
+            ys = [float(m.group(2)) for k in idx for m in [pos.search(linhas[k])] if m]
+            if not ys:
+                continue
+            d = max(0.0, LEG_TOPO_ANIM - min(ys))
+            d = min(d, max(0.0, es.BASE_MAX - 120 - max(ys)))
+            if d <= 0:
+                continue
+            for k in idx:
+                linhas[k] = pos.sub(lambda m: "\\pos(" + f"{m.group(1)},{float(m.group(2)) + d:.1f})", linhas[k], count=1)
+            print(f"legenda abaixo da animação {j0:.2f}-{j1:.2f}: +{d:.0f}px")
+        (T / "legenda.ass").write_text("\n".join(linhas), encoding="utf-8")
     cx = ler_caixinha(T)
     if cx is None:
         print(f"FALTA a caixinha: escreva {T / 'caixinha.txt'} (PERGUNTA ... e @a-b)")
@@ -371,6 +396,12 @@ def main() -> None:
     if cmd == "preparar":
         a = [str(bruto_em_pe(Path(a[0]), Path(a[1])))] + a[1:]
     if cmd in ("preparar", "montar"):
+        # corte SUAVE é o padrão da CX (usuário, 09/12/2026): só sai silêncio longo; --justo volta ao corte apertado
+        if "--justo" in a:
+            a = [x for x in a if x != "--justo"]
+        else:
+            __import__("os").environ["CORTE_SUAVE"] = "1"
+            es.ENV["CORTE_SUAVE"] = "1"
         rc = etapa(ES / "es.py", [cmd] + a)
         if cmd == "montar" and rc == 0:
             print(f"\nPRÓXIMO (CX): {Path(a[0]) / 'legenda.txt'}, caixinha.txt e plano.txt (imagens)")

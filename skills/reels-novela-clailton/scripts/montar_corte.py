@@ -26,6 +26,7 @@ Uso: python montar_corte.py <trabalho> [--sem-whisper] [--manter-palavras] [--se
 from __future__ import annotations
 
 import math
+import os
 import sys
 import wave
 from pathlib import Path
@@ -50,6 +51,8 @@ RITMO = {"teto": PAUSA_MAX, "tipica": PAUSA_ALVO}   # medido em cada vídeo por 
 # proteções de borda (cauda, estende, quieto) continuam: o corte não come o fim da palavra.
 # --ritmo-natural volta à regra de 09/10 (pausa normal medida até 0,55-0,90 s fica inteira).
 RITMO_JUSTO = {"teto": 0.30, "tipica": 0.22}
+CORTE_SUAVE = {"teto": 0.90, "tipica": 0.45}
+FIM_SUAVE = 1.20   # no corte suave o vídeo termina com ~1 s do Lucas olhando (nota da Sala, 09/12/2026)   # --suave ou CORTE_SUAVE=1 (Executoria 0800, 09/12/2026)
 # Silêncios forçados (s do bruto) que a tela dividida mede pelo ALINHAMENTO das palavras (td.py montar ->
 # T/apertar.json): fôlego/ruído de boca colado na fala passa como voz pelo volume e a pausa ficava 0,6-0,8 s.
 SILENCIOS: list[tuple[float, float]] = []
@@ -401,7 +404,12 @@ def main() -> None:
     dec = ler_json(trabalho / "decupagem.json")
     from borda_voz import VozFina
     RITMO.update(medir_ritmo(VozFina(trabalho, tr["arquivo"]), dec, pal))
-    if "--ritmo-natural" not in sys.argv:   # justo é o padrão (TD 09/10, novela 11/10/2026); --ritmo-justo segue aceito
+    suave = "--suave" in sys.argv or __import__("os").environ.get("CORTE_SUAVE") == "1"
+    if suave:   # CORTE SUAVE (Executoria 0800, usuário 09/12/2026: "cortes somente onde ele fica muito tempo sem falar
+        # ou respirando"): pausa até 0,9 s fica inteira, maior vira 0,45 s; sem aparar e sem apertar; som sem palavra
+        # (buzina, risada) fica porque a energia dele conta como fala
+        RITMO.update(teto=CORTE_SUAVE["teto"], tipica=CORTE_SUAVE["tipica"])
+    elif "--ritmo-natural" not in sys.argv:   # justo é o padrão (TD 09/10, novela 11/10/2026); --ritmo-justo segue aceito
         RITMO.update(teto=min(RITMO["teto"], RITMO_JUSTO["teto"]), tipica=min(RITMO["tipica"], RITMO_JUSTO["tipica"]))
         if (trabalho / "apertar.json").exists():
             SILENCIOS[:] = [tuple(x) for x in ler_json(trabalho / "apertar.json")]
@@ -411,6 +419,17 @@ def main() -> None:
     x16, sr16 = ler_wav(trabalho / "audio16k.wav")
     en = Energia(x16, sr16)
     dur_src = float(tr["duracao"])
+
+    if suave:   # trechos colados no bruto viram um só: entre eles nada sai além de silêncio longo (> teto)
+        juntos = []
+        for tre in dec["trechos"]:
+            if (juntos and int(tre["de"]) == int(juntos[-1]["ate"]) + 1 and juntos[-1].get("ate_t") is None
+                    and tre.get("desde") is None and not tre.get("retoma")):
+                juntos[-1] = {**juntos[-1], "ate": tre["ate"],
+                              **{c: v for c, v in tre.items() if c in ("ate_t", "pausa_depois")}}
+            else:
+                juntos.append(dict(tre))
+        dec = {**dec, "trechos": juntos}
 
     # 1) cada trecho -> fala real -> sub-trechos (silêncio interno longo sai)
     pedacos = []   # (ini_fala, fim_fala, i0, i1, cauda)
@@ -457,7 +476,7 @@ def main() -> None:
         if retoma:   # PARTE: a fala retomada continua a MESMA frase ("Você | tem centenas"): emenda colada, sem pausa
             cab = RETOMA_CAB          # (06/11/2026, Pokémon: 0,17 s entre "Você" e "tem" soava como erro)
         if k == len(pedacos) - 1:
-            cauda = max(cauda, FIM_RESPIRO)  # a imagem segue ~0,45 s e corta seco para a CTA
+            cauda = max(cauda, FIM_SUAVE if suave else FIM_RESPIRO)  # a imagem segue ~0,45 s e corta seco para a CTA
         nucleo = [r for r in en.falas(a - 0.001, b + 0.001) if r[1] > a and r[0] < b]
         c_ini = nucleo[0][2] if nucleo else a
         c_fim = nucleo[-1][3] if nucleo else b
@@ -507,7 +526,7 @@ def main() -> None:
     # 2c) APARAR na borda exata da onda (48 kHz, 5 ms; borda_voz.py): toda pausa >= SIL_CORTE sai, dentro
     #     da frase ou na emenda; ficam só ~MARGEM_VOZ antes/depois da voz (usuário, 28/09/2026: "cortes
     #     certeiros, sem espacinho em branco — dá para deduzir que ele está lendo")
-    if "--sem-aparar" not in sys.argv:
+    if "--sem-aparar" not in sys.argv and not suave:
         segs = aparar(segs, trabalho, tr["arquivo"], avisos, pal)
 
     # 2d) SOBRAS de tomada errada achadas numa montagem anterior (sobras.json, tempos do bruto): o pedaço sai

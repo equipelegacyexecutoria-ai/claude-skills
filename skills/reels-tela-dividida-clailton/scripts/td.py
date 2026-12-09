@@ -191,7 +191,7 @@ def main() -> None:
             print(f"   [montar (corte + enquadramento juntos): {time.time() - t0:.0f}s]", flush=True)
             if rc or rc_enq:
                 sys.exit(1)
-            if passada > PASSADAS_APERTAR or not apertar(T):
+            if passada > PASSADAS_APERTAR or os.environ.get("CORTE_SUAVE") == "1" or not apertar(T):
                 break
         if tem_roteiro(T):
             etapa(NOVELA / "roteiro.py", [str(T)])
