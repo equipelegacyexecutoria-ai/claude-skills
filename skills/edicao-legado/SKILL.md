@@ -71,3 +71,10 @@ Avisar o usuário onde está a editada: ele já abriu o bruto achando que era a 
 - faster-whisper 1.2 + PyAV 19 quebra ao abrir arquivo: por isso o `preparar.py` passa o som como array.
 - Correlação de som entre (1) e (2) só funciona no trecho inicial (som igual); depois um tem só o expert e o outro só os alunos.
 - Um vídeo pode passar no slide sem som e o expert falando por cima (Boeing): ele não aparece no som do (2); achar pela imagem.
+- **Só veio o (1)** (T21 A2, 09/12/2026: o OBS gravou em `D:\CONEXÃO LEGACY -\AAAA-MM-DD HH-MM-SS.mp4`, sem Zoom):
+  criar `T/b2_16k.wav` e `T/b2_48k.wav` em silêncio (`ffmpeg -f lavfi -i anullsrc=r=16000:cl=mono -t <duração>` e
+  `r=48000:cl=stereo`) e passar o (1) nos dois argumentos do `preparar.py`. Alunos só ficam se o microfone do expert pegou.
+  Avisar o usuário. Nessa aula a sala era o escritório aberto: a aula começou aos 17 min (antes, só teste de OBS).
+- Pausa do expert com barulho de fundo deixa pedacinhos soltos: em `aula.json` usar `"cortar": [[ini, fim]]`.
+- Aula sem vídeo: a transcrição diz ("hoje é só atividade", "não vou ter vídeo") → `"videos": []`.
+- Se o whisper der "cublas64_12.dll not found", o `preparar.py` já põe as DLLs dos pacotes `nvidia-*` no caminho.
