@@ -23,6 +23,12 @@ print("sons ok", flush=True)
 
 # transcrição do expert (palavra a palavra)
 if not (T / "transcricao.json").exists():
+    import os, importlib.util   # GPU: as DLLs do CUDA (cublas/cudnn) vêm dos pacotes pip nvidia-*; pôr no caminho
+    for _n in ("nvidia.cublas", "nvidia.cudnn"):
+        _s = importlib.util.find_spec(_n)
+        for _d in (_s.submodule_search_locations if _s else []):
+            if (Path(_d) / "bin").is_dir():
+                os.add_dll_directory(str(Path(_d) / "bin")); os.environ["PATH"] = str(Path(_d) / "bin") + os.pathsep + os.environ["PATH"]
     from faster_whisper import WhisperModel
     try: model = WhisperModel("large-v3-turbo", device="cuda", compute_type="float16")
     except Exception: model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
