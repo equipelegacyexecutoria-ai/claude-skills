@@ -134,6 +134,14 @@ assim (15-16/10: O que entra e sai, Bolo, CTA Sessão, Salão, Levo trabalho, Sa
 - **Legenda nunca em cima da animação** (usuário, 09/12/2026): a animação fica em y 270-980 e o `plano3.py` grava
   `T\legenda_baixa.txt` com as janelas das cenas; o `cx.py finalizar` desce a legenda dessas janelas para começar em
   y 1030 (`LEG_TOPO_ANIM`). Cena que cairia sobre som sem fala longo (o sino do Produto) termina antes dele.
+  A tela de legenda desce INTEIRA (todas as linhas e os quadros de entrada): descer só parte encavalava as linhas
+  (v3, "o DOIS deu uma bugada"). `T\legenda_corta.txt` ("t0 t1" em segundos) tira a legenda de um trecho.
+- Trecho em preto e branco (Produto v4, o sino): depois do `finalizar`, `ffmpeg -vf "hue=s=0:enable='between(t,a,b)'"`
+  no SEMADOBE e só então o `juntar` do Adobe.
+- Mudou a decupagem depois da legenda pronta: o `montar` realinha as palavras e os índices mudam até longe do ponto
+  mexido; remapeie com `_cx0812\remap_idx.py T <palavras_corte antigo> legenda.txt caixinha.txt` e confira.
+- Emenda colada que comia palavra ("vamos l|á" no Vendedor): prefira manter a frase inteira (trecho corrido, sem corte)
+  a forçar o fim com `@t`, que deixa só 0,1 s de respiro e soa abrupto.
 - Voz no Adobe depois de mudar o corte: o MP3 antigo não serve. `_cx0812\exp_corte.py T saida.mp3` gera o áudio do corte
   novo direto do `audio48k.wav`; o plano grátis do Adobe processa um arquivo por vez.
 
