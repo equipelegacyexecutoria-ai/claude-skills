@@ -327,6 +327,31 @@ def finalizar(T: Path, saida: Path, geral: bool) -> int:
                                              and any(j0 <= seg(ln.split(",")[1]) < j1 for j0, j1 in janelas))]
         (T / "legenda.ass").write_text("\n".join(fica), encoding="utf-8")
         print(f"sem legenda: {len(linhas) - len(fica)} eventos tirados em {janelas}")
+    # legenda_corta.txt: "t0 t1" (segundos do vídeo) sem legenda nenhuma; a tela que vem de antes termina em t0
+    # (usuário, 09/12/2026, Produto v3: trecho do sino em preto e branco "e tire a legenda").
+    lc = T / "legenda_corta.txt"
+    if lc.exists():
+        def seg3(s: str) -> float:
+            h, m, x = s.split(":")
+            return int(h) * 3600 + int(m) * 60 + float(x)
+
+        def ts(v: float) -> str:
+            return f"{int(v // 3600)}:{int(v % 3600 // 60):02d}:{v % 60:05.2f}"
+        jc = [tuple(map(float, l.split()[:2])) for l in lc.read_text(encoding="utf-8").splitlines() if l.strip()]
+        linhas, novas = (T / "legenda.ass").read_text(encoding="utf-8").split("\n"), []
+        for ln in linhas:
+            if ln.startswith("Dialogue:") and ",Cap," in ln:
+                c = ln.split(",", 3)
+                a, b = seg3(c[1]), seg3(c[2])
+                j = next(((j0, j1) for j0, j1 in jc if a < j1 and b > j0), None)
+                if j:
+                    if a >= j[0]:
+                        continue
+                    c[2] = ts(j[0])
+                    ln = ",".join(c)
+            novas.append(ln)
+        (T / "legenda.ass").write_text("\n".join(novas), encoding="utf-8")
+        print(f"legenda cortada em {jc}")
     # legenda_baixa.txt: "t0 t1" (segundos do vídeo) em que há animação na tela (y 250-990). A legenda dessas janelas
     # desce para começar em LEG_TOPO_ANIM, sem encostar na animação (usuário, 09/12/2026: "legendas em cima das animações").
     lb = T / "legenda_baixa.txt"
@@ -337,9 +362,20 @@ def finalizar(T: Path, saida: Path, geral: bool) -> int:
         jan = [tuple(map(float, l.split()[:2])) for l in lb.read_text(encoding="utf-8").splitlines() if l.strip()]
         linhas = (T / "legenda.ass").read_text(encoding="utf-8").split("\n")
         pos = re.compile(r"\\pos\(([\d.]+),([\d.]+)\)")
-        for j0, j1 in jan:
-            idx = [k for k, ln in enumerate(linhas) if ln.startswith("Dialogue:") and ",Cap," in ln
-                   and seg2(ln.split(",")[2]) > j0 and seg2(ln.split(",")[1]) < j1]
+        # Desce a TELA inteira (todas as linhas e os quadros de entrada dela), nunca só parte: com a janela cortando
+        # a tela no meio, parte das linhas descia e parte não, e elas se encavalavam (usuário, 09/12/2026, v3:
+        # "o DOIS na legenda deu uma bugada", "ACONTECEREM ficou bugado"). Tela = eventos até o mesmo fim.
+        evs = [(k, seg2(ln.split(",")[1]), seg2(ln.split(",")[2])) for k, ln in enumerate(linhas)
+               if ln.startswith("Dialogue:") and ",Cap," in ln]
+        fins = sorted({e for _, s_, e in evs if e - s_ > 0.1})
+        telas = {}
+        for k, s_, e in evs:
+            telas.setdefault(next((f for f in fins if f > s_ + 1e-3), e), []).append((k, s_))
+        for E, ks in sorted(telas.items()):
+            S = min(s_ for _, s_ in ks)
+            if not any(S < j1 and E > j0 for j0, j1 in jan):
+                continue
+            idx = [k for k, _ in ks]
             ys = [float(m.group(2)) for k in idx for m in [pos.search(linhas[k])] if m]
             if not ys:
                 continue
@@ -349,7 +385,7 @@ def finalizar(T: Path, saida: Path, geral: bool) -> int:
                 continue
             for k in idx:
                 linhas[k] = pos.sub(lambda m: "\\pos(" + f"{m.group(1)},{float(m.group(2)) + d:.1f})", linhas[k], count=1)
-            print(f"legenda abaixo da animação {j0:.2f}-{j1:.2f}: +{d:.0f}px")
+            print(f"legenda abaixo da animação, tela {S:.2f}-{E:.2f}: +{d:.0f}px")
         (T / "legenda.ass").write_text("\n".join(linhas), encoding="utf-8")
     cx = ler_caixinha(T)
     if cx is None:
