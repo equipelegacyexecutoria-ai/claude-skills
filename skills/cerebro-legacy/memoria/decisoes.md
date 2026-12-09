@@ -81,3 +81,7 @@
 - **07/12/2026 — Aula magna da live 16/12 é aberta (corrige a entrada de 04/12).** Não copia a exclusividade da Vinci:
   vai para o grupo inteiro, apresenta o projeto aos novos alunos e cria desejo em quem ainda não comprou, com nova
   oportunidade de entrar no final. Data sugerida sáb 19/12, horário em aberto.
+- **09/12/2026 — Lançamento do Clailton (live 16/12): número de pessoas treinadas é "mais de 30 mil" (decisão do Igor).**
+  Vale para todas as peças da captação, no lugar dos "20 mil" do documento da narrativa e dos "25 mil" dos e-mails do
+  Allan. Na história da Catedral, usar a idade real: 18 anos (fala do próprio Clailton no reel #109). Aplicativo e
+  acompanhamento do ano ficam fora das peças de captação, como diz a narrativa.
