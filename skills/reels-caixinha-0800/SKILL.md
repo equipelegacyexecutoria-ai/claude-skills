@@ -110,6 +110,22 @@ assim (15-16/10: O que entra e sai, Bolo, CTA Sessão, Salão, Levo trabalho, Sa
 - Vídeo sem pergunta (CTA): `caixinha.txt` = `SEM CAIXINHA`.
 - Sala de Revisão perto de 256 MB: prévia com `--max-kbps 600` e tirar as prévias das versões antigas já trocadas.
 
+**Quando e o que animar (usuário, 09/12/2026, lote de 6 do 0800, v2):**
+- **Nunca animação enquanto o Lucas está no quadro/flip chart** ("na parte que ele mostra no quadro, não entra
+  animação"): ele já está ilustrando. Antes de planejar, faça a folha de 1 quadro a cada 1,5 s (mapeando o tempo
+  final para o bruto pelo `corte.json`) e anote os trechos de quadro.
+- Animação só nos trechos longos em que ele fica **só falando para a câmera**, para dar ritmo, e ilustrando a
+  explicação dele.
+- **Nada de lista/tópicos repetidos** ("estão ficando sempre as mesmas de lista"): cada cena é uma ideia visual do que
+  ele fala (presente com etiqueta de desconto, DRE com a linha do desconto crescendo mês a mês, balança "caro em
+  relação a quê?", barra de valor passando a linha do preço, área comercial em SDR × closer, leads frios, ovos numa
+  cesta e espalhados em 4, funil, jornada do cliente com o preço cedo demais, engrenagens financeiro × comercial...).
+- Código pronto no PC de render: `C:\Render\_trabalho\_cx0812\v2\` (`base.py` = cena por palavra + ajudantes GSAP,
+  `ilus.py` = uma função por ilustração, `gerar.py` = cenas de cada vídeo + checagem de quadro e de corte,
+  `plano2.py` = recorta e escreve o `plano.txt`). A entrada/saída de cada cena é calculada igual ao `plano_td`
+  (emenda a até 0,2 s vira a emenda; a até 1 s é engolida) e o `gerar.py` avisa se ficar entre 0,04 e 1 s de um corte
+  ou encostar num trecho de quadro.
+
 ## Onde ajustar
 
 | O quê | Onde |
