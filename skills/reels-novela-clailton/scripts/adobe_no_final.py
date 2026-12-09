@@ -9,6 +9,7 @@ de teclado) fica fora do Adobe: ele apagaria o teclado como ruído.
                                             junta com a cauda original da CTA e troca o áudio (imagem copiada)
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-CTA = 2.9          # duração da CTA digitada no fim (legenda_novela / render_final)
+CTA = float(os.environ.get("ADOBE_CTA", 2.9))  # duração da CTA no fim; vídeo sem CTA (CX): ADOBE_CTA=0
 LUFS = -16.0
 
 
@@ -65,9 +66,12 @@ def juntar(video, adobe, saida):
         ff("-i", t / "limpo.wav", "-af",
            f"volume={ganho:.2f}dB,alimiter=limit=0.832:attack=7:release=200:level=false:latency=true",
            "-ac", "2", "-ar", "48000", t / "fala.wav")
-        ff("-ss", f"{corte:.3f}", "-i", video, "-vn", "-ac", "2", "-ar", "48000", t / "cauda.wav")
-        ff("-i", t / "fala.wav", "-i", t / "cauda.wav", "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[a]",
-           "-map", "[a]", t / "audio.wav")
+        if CTA > 0.01:
+            ff("-ss", f"{corte:.3f}", "-i", video, "-vn", "-ac", "2", "-ar", "48000", t / "cauda.wav")
+            ff("-i", t / "fala.wav", "-i", t / "cauda.wav", "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[a]",
+               "-map", "[a]", t / "audio.wav")
+        else:
+            ff("-i", t / "fala.wav", "-af", "apad", "-t", f"{dur(video):.3f}", t / "audio.wav")
         ff("-i", video, "-i", t / "audio.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
            "-b:a", "320k", "-movflags", "+faststart", saida)
     print(json.dumps({"atraso_ms": round(k / 16, 1), "correlacao": round(corr, 3), "ganho_db": round(ganho, 1),
