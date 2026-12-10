@@ -566,7 +566,7 @@ def gerar(plano: dict, palavras: list[dict], rosto: list[dict] | None = None, co
 
 
 def main() -> None:
-    global Y_CENTRO, TOPO_MIN, BASE_MAX, COR_DESTAQUE, CTA_LINHAS, X_DESLOC
+    global Y_CENTRO, TOPO_MIN, BASE_MAX, COR_DESTAQUE, CTA_LINHAS, X_DESLOC, CTA_TOPOS, CTA_DUR
     ap = argparse.ArgumentParser()
     ap.add_argument("--cor-destaque", help="RRGGBB dos destaques (padrão branco)")
     ap.add_argument("--plano", required=True)
@@ -595,7 +595,15 @@ def main() -> None:
     if cta_txt.exists():
         linhas = [l.strip().upper() for l in cta_txt.read_text(encoding="utf-8").splitlines() if l.strip()]
         if linhas:
-            CTA_LINHAS = linhas[:2]
+            CTA_LINHAS = linhas[:3]
+    # 3 linhas (usuário, 10/12/2026: "FAÇA DE 2027 O MELHOR / ANO DA SUA VIDA / LINK NA BIO"): o bloco continua
+    # centrado no mesmo ponto das 2 linhas, com o mesmo espaçamento
+    if len(CTA_LINHAS) == 3:
+        CTA_TOPOS = [CTA_TOPOS[0] - 45.5, CTA_TOPOS[1] - 45.5, CTA_TOPOS[1] + 45.5]
+    # frase mais longa pede mais tempo de leitura: <trabalho>/cta_dur.txt com os segundos de tela preta
+    dur_txt = Path(a.plano).resolve().parent / "cta_dur.txt"
+    if dur_txt.exists() and dur_txt.read_text(encoding="utf-8").strip():
+        CTA_DUR = float(dur_txt.read_text(encoding="utf-8").strip())
     plano, palavras = carregar(Path(a.plano), Path(a.palavras))
     rosto = json.loads(Path(a.rosto).read_text(encoding="utf-8")) if a.rosto else None
     fim = None
