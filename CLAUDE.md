@@ -24,6 +24,13 @@ Regra do usuário (28/10/2026): toda edição com fala (reels, criativos, storie
 (podcast.adobe.com/pt/enhance) sem ele precisar pedir. Passo a passo: skill `reels-novela-clailton`, seção "Tratar o
 áudio no Adobe Podcast". Trilha de criativo tem que ser ouvida: ~12 dB abaixo da voz (a -19 dB ele achou que não tinha).
 
+## Texto para teleprompter (qualquer marca)
+
+Regra do usuário (10/12/2026): título do roteiro numa linha, linha em branco, a copy com uma frase por linha e
+**sem linha em branco dentro dela**, linha em branco antes do próximo título. Só pula linha entre título e copy.
+Texto igual ao roteiro, sem minutagem. Quando forem vários roteiros, além de mandar o arquivo, colocar o texto na área
+de transferência (`Set-Clipboard`), porque um bloco grande no chat é cortado no meio.
+
 ## Imagens de apoio (B-roll) em qualquer vídeo
 
 Regra do usuário (01/10/2026): nunca imagem com marca d'água (Freepik, banco com "PREVIEW") nem com texto em
