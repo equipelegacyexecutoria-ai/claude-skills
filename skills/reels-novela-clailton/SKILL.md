@@ -389,9 +389,11 @@ card falar em ruído/barulho externo/áudio estourado, ou `tratar_audio.py medir
    microfone/câmera".
 2. `P S\tratar_audio.py exportar T` → `T\adobe\<slug>.mp3` (mono, 320k, < 10 MB). **Copie o MP3 para a pasta da
    sessão** (ex.: `<pasta da conversa>\_adobe_envio\`): o envio pelo Chrome só aceita arquivos que a sessão lê.
-3. Chrome: perfil **"Legacy Executoria"** (equipelegacyexecutoria@gmail.com, `Profile 2` no PC de render; a extensão
-   do Claude foi instalada nele em 09/10/2026). Com dois Chromes conectados, `list_connected_browsers` e
-   `select_browser` no que abre o Adobe **logado** (canto superior direito com "Meus projetos" e o avatar).
+3. Chrome do PC de render: o navegador conectado chamado **"ELM-157"**, perfil **Legacy Educação** (avatar azul com
+   "A", favorito "Aprimorar fala da A..." na barra). Regra do usuário (10/12/2026): os "Browser 1", "Browser 2"... da
+   lista são de OUTROS PCs; abrir o Adobe neles foi reprovado ("você está abrindo no pc errado"). Se o "ELM-157" não
+   estiver em `list_connected_browsers`, chame `switch_browser` e peça ao usuário para clicar em Conectar nesse
+   Chrome. Conta grátis: um arquivo por vez (sem upload em massa). Confira na tela que está logado ("Meus projetos").
    Abrir: `podcast.adobe.com/pt/enhance` → `find` "file input" → `file_upload` com o MP3 (dá para mandar vários,
    um por chamada; processam juntos, ~30–60 s cada). Ajustes padrão: modelo v2, Fala 50%, Música 10%, Fundo 10%.
 4. Baixar **100% automático** (usuário, 09/10/2026: "automatize 100%"). O Chrome dessa conta abre "Salvar como" no

@@ -116,7 +116,9 @@ dúvidas antes; só execute quando ele pedir. Objetivo dele: produtividade, não
 **PC NOT-LIVE-LAIR = Igor** (21/10/2026): pedido feito neste PC é do Igor. Para usar o navegador dele (Claude in
 Chrome), use **sempre o Chrome logado com Igor Oliveira** (regra do Igor, 22/10/2026), que está logado na conta da
 empresa (canal Legacy Executoria Empresarial no YouTube; no site de Conversas aparece igor.oliveira@legacyeducacaocorp...).
-Nunca use o "ELM-157" (Chrome de outro PC, logado como joao.gaspar). Em 22/10 o certo foi o "Browser 1"; a aba
+Nunca use o "ELM-157" (Chrome de outro PC, logado como joao.gaspar). **No PC de render (hostname ELM-157) é o
+contrário** (Igor, 10/12/2026): lá o certo é o Chrome "ELM-157" (perfil Legacy Educação); os "Browser N" são de outros
+PCs. Se ele não aparecer conectado, `switch_browser` e o usuário clica em Conectar. Em 22/10 o certo foi o "Browser 1"; a aba
 sumia do grupo logo depois de criada, e funcionou abrindo com `navigate` sem tabId e seguindo direto. Confira o login
 na primeira página aberta. Nesse perfil, o site de Conversas está logado como petherson.bueno, e o Igor liberou ler
 assim (sempre com a marcação de "lida" bloqueada).
