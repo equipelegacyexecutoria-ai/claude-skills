@@ -66,6 +66,11 @@ Confira em `T\timeline.txt` (linha "planos do Clailton": A, F, Z) antes do rende
   O topo é medido na imagem (`td_comum.topo_cabeca`: onde a cor de pele acaba acima dos olhos, no 1º quadro,
   a cada 0,5 s e no fim do trecho). Estimar pela largura do rosto falhou quando ele se inclina ou olha para
   baixo. Menos de 1,10× → o trecho fica no aberto.
+- **14/12/2026 (código da TD, que esta skill usa):** aberto UM só no vídeo inteiro (câmera parada, sem recorte por
+  tomada), topo da cabeça abaixo de ~260 px no pior caso (área segura do Reels; `TOPO_CHEIA` 275), boca acima de
+  1500, fechado só se couber (senão aberto), `ZOOM_SEM_FOLGA` desligado. Notas do usuário: "CORTOU A CABEÇA DO
+  CLAILTON", "SOBE E DESCE A CADA CORTE", "RESPEITE A SAFE ZONE". Detalhes: skill reels-tela-dividida-clailton,
+  `referencia/licoes_revisao.md`, "Enquadramento do Clailton".
 - Conferência visual obrigatória: folha com 1º/meio/fim de cada fechado (cabeça) e `ondas.py` (cortes).
 
 **Portão:** o 1º vídeo de um lote é mostrado ao usuário antes dos outros (com `--geral`), com

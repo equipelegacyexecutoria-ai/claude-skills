@@ -7,13 +7,50 @@ virou regra (formato abaixo). Lição que já virou código (script/constante) f
 
 Formato: `- **Regra curta** (vídeo, data, nota original resumida) → o que fazer.`
 
+## Enquadramento do Clailton (lote de 7 TD, 14/12/2026) — vale para todos os vídeos
+
+Notas que se repetiram nos 7 reels: "CORTOU A CABEÇA DO CLAILTON" / "CABEÇA DO CLAILTON ESTÁ CORTADA" (quase sempre
+em 0,9–2,2 s, no gancho), "CLAILTON A CADA CORTE SUBINDO E DESCENDO, MANTENHA O MESMO ENQUADRAMENTO QUANDO ESTIVER
+EM SPLIT SCREEN", "ENQUADRAMENTO DO CLAILTON TÁ ESTRANHO, SOBE E DESCE A CADA CORTE", "O ENQUADRAMENTO TÁ MUDANDO
+DE LUGAR, SEM NECESSIDADE", "CLAILTON TÁ MUITO EM CIMA, RESPEITE A SAFE ZONE".
+
+- **Tela dividida = UM enquadramento no vídeo inteiro** → mesmo recorte, mesma escala e mesma altura toda vez que ele
+  aparece embaixo da imagem; nada de aberto/fechado nem zoom dentro da dividida. Causa antiga: o `enquadrar_td.py`
+  fazia um recorte por tomada pela mediana do rosto daquela tomada (ele se mexe ~400 px no bruto), então cada corte
+  trocava a altura e às vezes a escala. Código: `enquadramento_fixo()` no `enquadrar_td.py` (campo `fixo` no
+  `enquadramento_td.json`); `TD_ENQ_POR_TOMADA=1` volta ao antigo.
+- **Cabeça inteira abaixo da emenda na dividida** → o topo da cabeça no PIOR caso do vídeo (quando ele levanta a
+  cabeça) fica abaixo de EMENDA + COSTURA_ALT + 40 = 918 px (`DIVIDIDA_TOPO_MIN`). Antes a cabeça encostava na tarja
+  e no desfoque da costura (o rosto ia a 62% da altura sem olhar o topo da cabeça). Se o bruto não deixar a boca
+  acima de 1500 px junto com a cabeça inteira, a cabeça vence (aviso no enquadramento).
+- **Tela cheia: cabeça nunca cortada e topo abaixo de ~260 px** (cabeçalho do Reels até 250) → `TOPO_CHEIA` 275 px no
+  pior caso, boca acima de `BOCA_MAX` 1480 px. Também o aberto é UM só no vídeo inteiro. Bruto fechado (careca perto
+  do topo do bruto): o aberto encosta no topo do bruto e APROXIMA até a cabeça descer para 275 px (o "aberto" fica
+  com o rosto ~40% da largura). `ZOOM_SEM_FOLGA` (16/11/2026, cortava a careca a 1,25x) está **desligado** (0).
+- **Fechado só se couber** → `melhor_fechado()` no `plano_td.py`: topo da cabeça medido no quadro exato a cada
+  0,25 s do trecho (as amostras de 0,5 s deixaram passar 254 px), olhos na linha padrão; se nem 1,20x cabe, os olhos
+  podem descer até 50 px (`OLHO_TOL`); se nem 1,10x cabe, o trecho fica no aberto. Zoom animado também é achatado
+  (`zoom_animado_seguro`). **Com bruto fechado e ele mexendo a cabeça, o vídeo pode sair sem nenhum fechado**
+  (Quem Te Faz Perder a Calma e Cansado nas Férias, teste de 14/12/2026): o usuário pôs a cabeça inteira e a altura
+  estável acima do zoom ("se for preciso para ficar estável, diminua o zoom"). Não force `FECHADO` nesses vídeos.
+- **Olhos estáveis entre cortes em tela cheia** → causas que o código tinha: (1) aberto por tomada (corrigido com o
+  aberto fixo); (2) o fechado parado era posicionado pelos olhos do 1º quadro e ele descia ~200 px dentro do trecho,
+  então a volta para o aberto pulava (Quem, 40,3 s); agora a referência é a média dos olhos na entrada e na saída do
+  trecho (`OLHO_DERIVA_PULO`). 
+- **Conferência que reprova** → `scripts/enquadramento_qa.py` (roda no `td.py finalizar`): mede no MP4 a cada 0,33 s
+  o topo da cabeça; reprova tela cheia com cabeça cortada ou acima de 260 px, dividida com cabeça acima de 878 px
+  (emenda + desfoque) e dividida com mais de um recorte; avisa boca abaixo de 1500 e olhos que pulam > 120 px num
+  corte. Folha `qa/enquadramento.jpg` com os piores quadros (linhas em 250, na emenda e em 1500).
+- **Legenda com o aberto mais fechado** → com o rosto a ~40% da largura o queixo chega perto da legenda (y 1175).
+  Confira legenda × queixo na folha; se encostar, `leg_y` 1370 na `timeline.json` (ver "Não Assista", abaixo).
+
 ## Zoom (Clailton)
 
 - **Zoom entre os cortes SEMPRE, no vídeo inteiro** (Fim do Mundo, 16/11/2026; 6 notas "tem que estar com zoom",
-  "zoom entre cortes que nem já fizemos") → nas emendas o Clailton alterna aberto/fechado. Código: `ZOOM_SEM_FOLGA`
-  (td_comum.py): com bruto fechado (careca no topo do quadro) o fechado usa 1,25x e corta o alto da cabeça em vez de
-  desligar o zoom. Antes do render confira no `timeline.txt`: `fechado_do_clailton` perto de 0,4–0,5 e
-  `trocas_de_zoom` > 0. Se vier 0%, o zoom foi desligado: não entregue assim.
+  "zoom entre cortes que nem já fizemos") → nas emendas o Clailton alterna aberto/fechado, **desde que a cabeça caiba
+  inteira e abaixo de 260 px** (regra de 14/12/2026, acima, que vence esta). O `ZOOM_SEM_FOLGA` que cortava o alto da
+  careca com bruto fechado foi desligado em 14/12/2026. Antes do render confira no `timeline.txt`
+  `fechado_do_clailton` e `trocas_de_zoom`; se vier 0 por causa da cabeça (aviso "virou aberto"), está certo.
 - Frases de fecho, pergunta ao espectador, provocação e a frase final ("é passar a vida inteira...") pedem fechado:
   ponha `FECHADO @a-b` nelas se o automático não pegou.
 - Imagem tirada por nota ("retirar e deixar só o Clailton") → no lugar dela, `FECHADO` naquele trecho.
@@ -124,7 +161,7 @@ Formato: `- **Regra curta** (vídeo, data, nota original resumida) → o que faz
   depois dele pela energia do áudio (`audio_corte16k.wav`) e por faster-whisper com word_timestamps na janela; corrija
   `inicio`/`fim` em `palavras_corte.json`. "Aproximadamente" antes do número também ganha legenda própria.
 - **NUMERO em plano fechado cai na boca** ("texto na cara do Clailton") → `ABERTO` no trecho do NUMERO.
-- **Bruto fechado + fechado 1,25x corta a cabeça** ("enquadramento ruim" em 2 planos seguidos) → `ABERTO` nesses planos.
+- **Bruto fechado + fechado 1,25x corta a cabeça** ("enquadramento ruim" em 2 planos seguidos) → `ABERTO` nesses planos (desde 14/12/2026 o código já faz isso sozinho: `ZOOM_SEM_FOLGA` desligado).
 - **Corte do `apertar.json` comeu o fim da palavra** ("cortou antes dele terminar a frase": "um por cen-") → tire o
   silêncio forçado que começa antes do fim real da voz e remonte com `montar_corte.py --manter-palavras`.
 - B-roll trocado por nota: "tentam absurdamente" = skatista que tenta a manobra e cai; "para cedo demais" = a
