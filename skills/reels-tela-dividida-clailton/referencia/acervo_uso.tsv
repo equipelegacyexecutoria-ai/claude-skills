@@ -41,9 +41,6 @@ data	reel	codigo	t	item	fala
 2026-11-24	Reels_Clailton_NV_VMLM_O_Vendedor_Perigoso	OFF-09	791	b1	Tem muito vendedor perdendo vendas
 2026-11-24	Reels_Clailton_NV_VMLM_O_Vendedor_Perigoso	OFF-09	224	b4	mas continua falando. Ah, legal!
 2026-11-24	Reels_Clailton_NV_VMLM_O_Vendedor_Perigoso	OFF-09	234	b6	para o cliente discordar
-2026-12-14	Reels_Clailton_TD_Estatísticas_Da_Vida_Real - SEM MUSICA	ROC-02	1032	b08	tem a disciplina de cumprir.
-2026-12-14	Reels_Clailton_TD_Estatísticas_Da_Vida_Real - SEM MUSICA	OFF-01	83	b09	progresso com a exceção,
-2026-12-14	Reels_Clailton_TD_Estatísticas_Da_Vida_Real - SEM MUSICA	SUC-06	233	b10	elas se comparam com pessoas que fazem coisas melhores e maiores do que elas.
 2026-12-14	sem_musica	WOLF-01	0	b02	Vai caçar cliente, montar equipe,
 2026-12-14	sem_musica	PF-01	36	b04	E quando o cliente não pagar,
 2026-12-14	sem_musica	HA2-01	10	b06	porque você será rico.
@@ -53,3 +50,5 @@ data	reel	codigo	t	item	fala
 2026-12-14	sem_musica	CID-07	0	b09	é o governo.
 2026-12-14	sem_musica	BB-02	10	b10	O sócio do teu patrão que não trabalha.
 2026-12-14	sem_musica	JOK-01	6	b01	Amanhã mesmo, você se demite
+2026-12-14	Reels_Clailton_TD_Estatísticas_Da_Vida_Real - SEM MUSICA	OFF-01	83	b09	progresso com a exceção,
+2026-12-14	Reels_Clailton_TD_Estatísticas_Da_Vida_Real - SEM MUSICA	ROC-02	1032	b08	tem a disciplina de cumprir.
