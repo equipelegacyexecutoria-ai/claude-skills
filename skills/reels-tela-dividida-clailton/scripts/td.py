@@ -218,6 +218,8 @@ def main() -> None:
             sys.exit(1)
         rc = etapa(AQUI / "conferir_td.py", [str(T), str(saida)] + (["--geral"] if "--geral" in a else []))
         etapa(AQUI / "olhos_qa.py", [str(T), str(saida)])   # olhos na mesma altura nas trocas de zoom
+        # 14/12/2026: cabeça cortada, cabeça no cabeçalho do Reels (< 260 px) ou na emenda da dividida reprova
+        rc = etapa(AQUI / "enquadramento_qa.py", [str(T), str(saida)]) or rc
         try:                                                # cenas do acervo usadas (para não repetir)
             sys.path.insert(0, str(AQUI))
             import acervo_td

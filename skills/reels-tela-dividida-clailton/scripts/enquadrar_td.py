@@ -3,7 +3,9 @@
 - Rotação: o bruto da tela dividida vem em 4K com a câmera DEITADA e sem metadado de rotação.
   Testa as 4 rotações com o detector de rosto e fica com a que acha o rosto em pé.
 - Rosto (YuNet) a cada 0,5 s nos trechos do corte; mediana por segmento (tomada).
-- Recortes por segmento, sempre medidos no quadro girado:
+- Desde 14/12/2026 (padrão): UM aberto e UMA dividida para o vídeo inteiro (enquadramento_fixo: câmera parada,
+  cabeça inteira no pior caso, área segura do Reels). TD_ENQ_POR_TOMADA=1 volta ao recorte por tomada abaixo.
+- Recortes por segmento (antigo), sempre medidos no quadro girado:
     aberto   rosto = 30% da largura, centro do rosto em y = 30% da altura
     fechado  punch-in de 1,5x (1,25x se o bruto já vier fechado), rosto em y = 33%
     dividida plano aberto "descido": faixa 1080x(1920-EMENDA) com o rosto a 62% da altura do quadro
@@ -24,7 +26,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from td_comum import (DIVIDIDA_ROSTO_CY, EMENDA, FECHADO_FATOR, FECHADO_FATOR_MIN, H, MODELO_ROSTO,  # noqa: E402
+from td_comum import (BOCA_K, BOCA_MAX, DIVIDIDA_BOCA_MAX, DIVIDIDA_ROSTO_CY, DIVIDIDA_TOPO_MIN, EMENDA,  # noqa: E402
+                      ENQ_POR_TOMADA, FECHADO_FATOR, FECHADO_FATOR_MIN, H, MODELO_ROSTO, TOPO_CHEIA,
                       ROSTO_ABERTO, ROSTO_CY_ABERTO, ROSTO_MAX, UPSCALE_MAX, W,
                       gravar_json, ler_json, rect_zoom, topo_cabeca, transpose_filtro)
 
@@ -98,6 +101,67 @@ def recorte(cx: float, cy: float, fw: float, rw: int, rh: int, larg_rosto: float
     return [round(x, 1), round(y, 1), round(w, 1), round(h, 1)], fw / w
 
 
+def enquadramento_fixo(todos: np.ndarray, rw: int, rh: int, avisos: list[str]) -> dict:
+    """UM aberto e UMA dividida para o vídeo inteiro (usuário, 14/12/2026: "CLAILTON A CADA CORTE SUBINDO E
+    DESCENDO, MANTENHA O MESMO ENQUADRAMENTO"; "CORTOU A CABEÇA DO CLAILTON"; "RESPEITE A SAFE ZONE").
+    A câmera é parada: recortar pela mediana de cada tomada fazia o quadro pular a cada corte.
+    todos = amostras de 0,5 s [x, y, w, h, olhos x, olhos y, topo da cabeça] (px do bruto girado).
+    - aberto: rosto ROSTO_ABERTO da largura, centro do rosto em ROSTO_CY_ABERTO; o topo da cabeça no PIOR caso
+      (ponto mais alto que ele chega) fica abaixo de TOPO_CHEIA e a boca acima de BOCA_MAX. Bruto apertado
+      (cabeça perto do topo do bruto): o recorte encosta no topo do bruto e APROXIMA até a cabeça descer para
+      TOPO_CHEIA (aproximar a partir da borda de cima desce a cabeça no quadro);
+    - dividida: faixa 1080 x (1920-EMENDA); topo da cabeça no pior caso abaixo de DIVIDIDA_TOPO_MIN (emenda +
+      desfoque + folga); escala o mais perto possível da do aberto que deixe a boca acima de DIVIDIDA_BOCA_MAX."""
+    fw = todos[:, 2]
+    cx = float(np.median(todos[:, 0] + fw / 2))
+    cy = float(np.median(todos[:, 1] + todos[:, 3] / 2))
+    topo = float(np.min(todos[:, 6]))                         # pior caso: o ponto mais alto da cabeça no vídeo
+    boca = float(np.percentile(todos[:, 5] + BOCA_K * fw, 95))
+    fw_med = float(np.median(fw))
+
+    # ---- aberto
+    w_max = min(rw, rh * W / H)
+    w = min(max(fw_med / ROSTO_ABERTO, min(W / UPSCALE_MAX, w_max)), w_max)
+    w_min = W / UPSCALE_MAX
+    while True:
+        h = w * H / W
+        y_cab = topo - TOPO_CHEIA / H * h                     # y máximo para a cabeça caber com folga
+        y_boca = boca - BOCA_MAX / H * h                      # y mínimo para a boca não descer demais
+        y = min(cy - ROSTO_CY_ABERTO * h, y_cab)
+        y = max(y, min(y_boca, y_cab))                        # a cabeça inteira tem prioridade sobre a boca
+        y = min(max(y, 0.0), rh - h)
+        if y <= y_cab + 0.5 or w <= w_min + 0.5:
+            break
+        w = max(w_min, w * 0.98)                              # encostado no topo do bruto: aproxima 2% e tenta de novo
+    x = min(max(cx - w / 2, 0.0), rw - w)
+    ab = [round(x, 1), round(y, 1), round(w, 1), round(h, 1)]
+    topo_ab = (topo - y) / h * H
+    if topo_ab < TOPO_CHEIA - 1:
+        avisos.append(f"aberto: no pior caso o topo da cabeça fica em y={topo_ab:.0f} (área segura {TOPO_CHEIA:.0f}); "
+                      f"o bruto não tem espaço acima da cabeça")
+
+    # ---- dividida
+    alt = H - EMENDA
+    esc_max = min(rw / W, rh / alt)
+    esc = min(max(w / W, (boca - topo) / max(1.0, DIVIDIDA_BOCA_MAX - DIVIDIDA_TOPO_MIN)), esc_max)
+    dw, dh = W * esc, alt * esc
+    y_cab = topo - (DIVIDIDA_TOPO_MIN - EMENDA) * esc
+    cy_band = (DIVIDIDA_ROSTO_CY * H - EMENDA) / alt
+    dy = min(max(min(cy - cy_band * dh, y_cab), 0.0), rh - dh)
+    dx = min(max(cx - dw / 2, 0.0), rw - dw)
+    dv = [round(dx, 1), round(dy, 1), round(dw, 1), round(dh, 1)]
+    topo_dv = EMENDA + (topo - dy) / esc
+    boca_dv = EMENDA + (boca - dy) / esc
+    if topo_dv < DIVIDIDA_TOPO_MIN - 1:
+        avisos.append(f"dividida: no pior caso o topo da cabeça fica em y={topo_dv:.0f} (mínimo {DIVIDIDA_TOPO_MIN})")
+    if boca_dv > DIVIDIDA_BOCA_MAX + 1:
+        avisos.append(f"dividida: com a cabeça inteira a boca chega a y={boca_dv:.0f} quando ele se inclina")
+    print(f"enquadramento fixo: aberto {ab} (topo da cabeça no pior caso y={topo_ab:.0f}), "
+          f"dividida {dv} (topo y={topo_dv:.0f}, boca p95 y={boca_dv:.0f})", flush=True)
+    return {"aberto": ab, "dividida": dv, "topo_pior": round(topo, 1), "boca_p95": round(boca, 1),
+            "topo_aberto_px": round(topo_ab, 1), "topo_dividida_px": round(topo_dv, 1)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("trabalho")
@@ -136,13 +200,18 @@ def main() -> None:
     avisos = []
     saida = []
     alt_div = H - EMENDA
+    fixo = None if ENQ_POR_TOMADA else enquadramento_fixo(todos, rw, rh, avisos)
     for k, (s, r_) in enumerate(zip(segs, res)):
         fs_k = np.array([f for _, f in r_]) if r_ else np.array([g])
         if not r_:
             avisos.append(f"seg{k:02d}: rosto não achado, uso a mediana geral")
         fx, fy, fw, fh, ox, oy, _ = np.median(fs_k, axis=0)
         cx, cy = fx + fw / 2, fy + fh / 2
-        ab, la = recorte(cx, cy, fw, rw, rh, ROSTO_ABERTO, ROSTO_CY_ABERTO, W / H)
+        if fixo:                                             # 14/12/2026: o mesmo recorte em todas as tomadas
+            ab = fixo["aberto"]
+            la = fw / ab[2]
+        else:
+            ab, la = recorte(cx, cy, fw, rw, rh, ROSTO_ABERTO, ROSTO_CY_ABERTO, W / H)
         fator = FECHADO_FATOR if la <= ROSTO_ABERTO * 1.12 else FECHADO_FATOR_MIN
         fator = min(fator, ROSTO_MAX / la, ab[2] / (W / UPSCALE_MAX))
         # regra do usuário (28/09/2026, TD e edição simples): todo zoom mantém a altura dos olhos. O
@@ -150,11 +219,14 @@ def main() -> None:
         olhos = [round(float(ox), 1), round(float(oy), 1)]
         fe = [round(v, 1) for v in rect_zoom(ab, olhos, fator)]
         lf = la * fator
-        # dividida: mesma escala do aberto; a faixa de baixo mostra o rosto a 62% do quadro
-        esc_ab = ab[2] / W                                   # px do bruto por px do quadro
-        dw, dh = W * esc_ab, alt_div * esc_ab
-        cy_band = (DIVIDIDA_ROSTO_CY * H - EMENDA) / alt_div
-        dv = [min(max(cx - dw / 2, 0), rw - dw), min(max(cy - cy_band * dh, 0), rh - dh), dw, dh]
+        if fixo:
+            dv = fixo["dividida"]
+        else:
+            # dividida: mesma escala do aberto; a faixa de baixo mostra o rosto a 62% do quadro
+            esc_ab = ab[2] / W                                   # px do bruto por px do quadro
+            dw, dh = W * esc_ab, alt_div * esc_ab
+            cy_band = (DIVIDIDA_ROSTO_CY * H - EMENDA) / alt_div
+            dv = [min(max(cx - dw / 2, 0), rw - dw), min(max(cy - cy_band * dh, 0), rh - dh), dw, dh]
         if fe[2] < W / UPSCALE_MAX:
             avisos.append(f"seg{k:02d}: fechado ampliado {W / fe[2]:.2f}x")
         # olhos a cada 0,5 s (tempo do corte): o plano_td põe os olhos na mesma linha em cada troca de zoom
@@ -170,7 +242,8 @@ def main() -> None:
                       f"(padrão {ROSTO_ABERTO:.0%}); o fechado usa {FECHADO_FATOR_MIN}x")
     # queixo no quadro aberto (para a legenda não subir no rosto)
     gravar_json(T / "enquadramento_td.json", {"fonte": fonte, "rot": rot, "wh0": [w0, h0], "wh_rot": [rw, rh],
-                                              "rotacao_placar": placar, "segmentos": saida, "avisos": avisos})
+                                              "rotacao_placar": placar, "fixo": fixo, "segmentos": saida,
+                                              "avisos": avisos})
     print(f"ok: {len(saida)} segmentos; rosto no aberto ~{la_med:.0%} da largura")
     for av in avisos:
         print("  aviso:", av)

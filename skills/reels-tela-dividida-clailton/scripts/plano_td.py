@@ -38,8 +38,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from td_comum import (ABERTO_MAX, CORTE_VISIVEL, FECHADO_MAX, FPS, LEAD, LEG_MAX_CHARS, LEG_MAX_PALAVRAS,  # noqa: E402
-                      CABECA_FOLGA, CABECA_K, PLANO_MIN, ZOOM_MIN, ZOOM_SEM_FOLGA,
-                      ZOOM_SUAVE, ZOOM_SUAVE_INTERVALO, ZOOM_SUAVE_RAMPA, gravar_json, ler_json, suave)
+                      BOCA_K, BOCA_MAX, CABECA_FOLGA, CABECA_K, OLHO_TOL, PLANO_MIN, TOPO_CHEIA, ZOOM_BOM, ZOOM_MIN,
+                      ZOOM_SEM_FOLGA, ZOOM_SUAVE, ZOOM_SUAVE_INTERVALO, ZOOM_SUAVE_RAMPA, gravar_json, ler_json,
+                      rect_zoom, suave)
 from td_comum import H as H_SAIDA, W as W_SAIDA  # noqa: E402
 
 TIPOS = {"foto", "filme", "video", "ia", "print", "arquivo"}
@@ -57,7 +58,9 @@ PUNCH_MAX_PALAVRAS = 6
 PUNCH_MIN, PUNCH_MAX = 0.6, 2.8      # s: fechado em frase curta de fecho
 FECHADO_MAX_FRACAO = 0.40
 PAUSA_FRASE = 0.15
-OLHO_DERIVA = 150     # px da saída: olhos que se afastam disso da linha DENTRO do fechado -> recorte pela mediana
+OLHO_DERIVA = 150     # px da saída: (antigo, 22/10/2026) olhos que se afastam disso DENTRO do fechado
+OLHO_DERIVA_PULO = 60 # px da saída: olhos que andam mais que isso no fechado -> referência = média entrada/saída
+TOPO_PASSO = 0.25     # s: medida do topo da cabeça no quadro exato dentro de cada fechado
 # tempo mínimo na tela (pedido do usuário, 27/09/2026: "pareceu que piscou"). Exceção só marcada no plano.
 # 09/10/2026: "cada cena deve ficar pelo menos 1-2 segundos, salvo exceções" -> 1,2 s; lasca até 1 s.
 MIN_IMAGEM = 1.2      # s: nenhuma imagem/cena fica menos que isso
@@ -618,9 +621,12 @@ class Olhos:
         self.cache = ler_json(self.arq) if self.arq.exists() else {}
         self.det = None
 
-    def __call__(self, k: int, t: float) -> tuple[float, float]:
+    def quadro(self, k: int, t: float) -> int:
         s = self.segs[k]
-        f = s["frame_in"] + max(0, min(s["frames"] - 3, int(round((t - s["dst_in"]) * FPS))))
+        return s["frame_in"] + max(0, min(s["frames"] - 3, int(round((t - s["dst_in"]) * FPS))))
+
+    def __call__(self, k: int, t: float) -> tuple[float, float]:
+        f = self.quadro(k, t)
         if str(f) not in self.cache:
             self.cache[str(f)] = self.medir(f)
         v = self.cache[str(f)]
@@ -629,9 +635,7 @@ class Olhos:
     def topo(self, k: int, t: float) -> float | None:
         """Topo REAL da cabeça (px do bruto) no quadro exato (td_comum.topo_cabeca)."""
         self(k, t)
-        s = self.segs[k]
-        f = s["frame_in"] + max(0, min(s["frames"] - 3, int(round((t - s["dst_in"]) * FPS))))
-        v = self.cache.get(str(f))
+        v = self.cache.get(str(self.quadro(k, t)))
         return v[3] if v and len(v) > 3 else None
 
     def medir(self, f: int):
@@ -678,6 +682,10 @@ def olhos_na_linha(planos: list[dict], enq: dict, medir=None) -> tuple[list[str]
       cabeça): o zoom do trecho é diminuído até o topo da cabeça (olhos - CABECA_K x largura do rosto,
       no ponto mais alto que ele chega no trecho) caber com CABECA_FOLGA; se nem ZOOM_MIN couber, o trecho
       fica no aberto padrão;
+    - 14/12/2026 ("CORTOU A CABEÇA", "RESPEITE A SAFE ZONE", "SOBE E DESCE A CADA CORTE"): topo da cabeça
+      medido no quadro exato a cada TOPO_PASSO s, abaixo de TOPO_CHEIA (275 px); boca acima de BOCA_MAX;
+      olhos de referência = média da entrada e da saída do trecho; olhos descem no máximo OLHO_TOL; sem
+      ZOOM_SEM_FOLGA (melhor_fechado). O zoom animado também respeita a cabeça (zoom_animado_seguro);
     - zoom animado: amplia em volta de (centro do aberto, olhos no início da rampa).
     Devolve (avisos, linha padrão em px da saída)."""
     segs = enq["segmentos"]
@@ -717,54 +725,129 @@ def olhos_na_linha(planos: list[dict], enq: dict, medir=None) -> tuple[list[str]
         s0 = segs[p0["seg"]]
         ab = s0["aberto"]
         _, ey = medir(p0["seg"], p0["f0"] / FPS)       # olhos no 1º quadro depois do corte
-        # ele se inclina DENTRO do trecho (22/10/2026, "6 maiores medos" 0:55: começou alto e desceu ~190 px; o
-        # usuário: "o enquadramento ficou errado, use o mesmo padrão"): se a mediana dos olhos no trecho fica
-        # longe da do 1º quadro, o recorte (parado) usa a mediana — fica certo na maior parte do trecho
-        amostras = sorted(a[2] for p in tr for a in segs[p["seg"]].get("olhos_t", [])
-                          if p["f0"] / FPS - 0.1 <= a[0] <= p["f1"] / FPS)
-        if len(amostras) >= 3:
-            med = amostras[len(amostras) // 2]
-            h0 = ab[3] / (p0.get("fator") or ab[2] / s0["fechado"][2])
-            if (med - ey) / h0 * H_SAIDA > OLHO_DERIVA:   # só quando ele DESCE (sobra espaço acima da cabeça)
-                avisos.append(f"olhos: fechado em {p0['f0'] / FPS:.2f}s posicionado pela mediana do trecho "
-                              f"(ele desce {(med - ey) / h0 * H_SAIDA:.0f}px depois do corte)")
-                ey = med
-        # ponto mais alto da cabeça no trecho: topo REAL medido na imagem (pele) no 1º quadro, a cada 0,5 s e
-        # no fim do trecho — a estimativa pela largura do rosto errou com ele inclinado (v4: "Pensa comigo",
-        # "O estado atual"); sem medida, olhos - CABECA_K x largura do rosto
-        tops = [medir.topo(p0["seg"], p0["f0"] / FPS) if hasattr(medir, "topo") else None,
-                medir.topo(tr[-1]["seg"], (tr[-1]["f1"] - 3) / FPS) if hasattr(medir, "topo") else None]
+        # 14/12/2026 ("A CADA CORTE SUBINDO E DESCENDO"): ele se inclina DENTRO do trecho (Quem Te Faz Perder a
+        # Calma, 34,6-40,3 s: desceu ~220 px e o corte de volta ao aberto pulou isso). O recorte é parado, então o
+        # pulo da entrada e o da saída são divididos: os olhos de referência são a média do 1º e do último quadro.
+        # (Substitui a regra de 22/10/2026, que só olhava a mediana quando ele descia.)
+        _, ey_fim = medir(tr[-1]["seg"], (tr[-1]["f1"] - 3) / FPS)
+        h0 = ab[3] / (p0.get("fator") or ab[2] / s0["fechado"][2])
+        if abs(ey_fim - ey) / h0 * H_SAIDA > OLHO_DERIVA_PULO:
+            avisos.append(f"olhos: fechado em {p0['f0'] / FPS:.2f}s pela média da entrada e da saída (ele "
+                          f"{'desce' if ey_fim > ey else 'sobe'} {abs(ey_fim - ey) / h0 * H_SAIDA:.0f}px no trecho)")
+            ey = (ey + ey_fim) / 2
+        # ponto mais alto da cabeça e mais baixo da boca no trecho: medidos no quadro exato (pele) a cada
+        # TOPO_PASSO s e no fim (as amostras de 0,5 s do enquadramento deixaram passar a cabeça a 254 px)
+        tops, bocas = [], []
         for p in tr:
             for a in segs[p["seg"]].get("olhos_t", []):
                 if p["f0"] / FPS - 0.1 <= a[0] <= p["f1"] / FPS:
                     tops.append(a[4] if len(a) > 4 else a[2] - CABECA_K * segs[p["seg"]]["rosto"][2])
+                    bocas.append(a[2] + BOCA_K * a[3])
+            if hasattr(medir, "topo"):
+                n_am = max(2, int((p["f1"] - p["f0"]) / FPS / TOPO_PASSO) + 1)
+                for j in range(n_am):
+                    t = (p["f0"] + (p["f1"] - 3 - p["f0"]) * j / (n_am - 1)) / FPS
+                    tops.append(medir.topo(p["seg"], t))
+                    v = medir.cache.get(str(medir.quadro(p["seg"], t)))
+                    if v and len(v) > 2:
+                        bocas.append(v[1] + BOCA_K * v[2])
         tops = [x for x in tops if x is not None]
         topo = min(tops) if tops else ey - CABECA_K * s0["rosto"][2]
-        fator = p0.get("fator") or ab[2] / s0["fechado"][2]
-        den = linha / H_SAIDA - CABECA_FOLGA
-        if ey - topo > 0 and den > 0:
-            fator = min(fator, ab[3] * den / (ey - topo))
-        if fator < ZOOM_MIN and ZOOM_SEM_FOLGA >= ZOOM_MIN:
-            avisos.append(f"cabeça: fechado em {p0['f0'] / FPS:.2f}s com {ZOOM_SEM_FOLGA:.2f}x (bruto fechado: "
-                          f"corta o alto da cabeça; sem cortar só caberia {fator:.2f}x)")
-            fator = min(p0.get("fator") or ab[2] / s0["fechado"][2], ZOOM_SEM_FOLGA)
-        if fator < ZOOM_MIN:
+        boca = max(bocas) if bocas else ey + BOCA_K * s0["rosto"][2]
+        f_pedido = p0.get("fator") or ab[2] / s0["fechado"][2]
+        # 14/12/2026 ("CORTOU A CABEÇA", "MUITO EM CIMA, RESPEITE A SAFE ZONE", "SOBE E DESCE A CADA CORTE"):
+        # o topo da cabeça no pior caso do trecho fica abaixo de TOPO_CHEIA e a boca acima de BOCA_MAX. Os olhos
+        # ficam na linha padrão; só se nem ZOOM_BOM couber, descem até OLHO_TOL px. Sem ZOOM_SEM_FOLGA: se nem
+        # ZOOM_MIN couber, o trecho fica no aberto (a cabeça inteira vem antes do zoom).
+        fator, e_olho, y = melhor_fechado(ab, ey, topo, boca, f_pedido, linha, rh)
+        if fator is None:
             for p in tr:
                 p["zoom"] = "aberto"
-            avisos.append(f"cabeça: fechado em {p0['f0'] / FPS:.2f}s virou aberto (com os olhos na linha, só "
-                          f"{fator:.2f}x cabem sem cortar a cabeça)")
+            avisos.append(f"cabeça: fechado em {p0['f0'] / FPS:.2f}s virou aberto (nem {ZOOM_MIN:.2f}x cabe com a "
+                          f"cabeça abaixo de {TOPO_CHEIA:.0f}px)")
             continue
+        if fator < f_pedido - 0.01:
+            avisos.append(f"cabeça: fechado em {p0['f0'] / FPS:.2f}s reduzido para {fator:.2f}x (pedido {f_pedido:.2f}x)"
+                          + (f", olhos {e_olho - linha:.0f}px abaixo da linha" if e_olho > linha + 1 else ""))
         w, h = ab[2] / fator, ab[3] / fator
-        y = min(max(ey - linha / H_SAIDA * h, 0.0), rh - h)
         x = min(max(ab[0] + ab[2] / 2 - w / 2, 0.0), rw - w)
         rect = [round(x, 1), round(y, 1), round(w, 1), round(h, 1)]
         for p in tr:
             p["rect"] = rect
         erro = abs((ey - y) / h * H_SAIDA - linha)
-        if erro > 40:
+        if erro > OLHO_TOL + 5:
             avisos.append(f"olhos: fechado em {p0['f0'] / FPS:.2f}s fica {erro:.0f}px fora da linha padrão "
                           f"(o bruto não deixa subir/descer mais)")
+    avisos += zoom_animado_seguro(vis, segs, medir)
     return avisos, round(linha, 1)
+
+
+def cabe(y: float, h: float, topo: float, boca: float, top_min: float = TOPO_CHEIA, boca_max: float = BOCA_MAX) -> bool:
+    """Recorte de altura h a partir de y (px do bruto) mostra a cabeça inteira abaixo de top_min e a boca acima
+    de boca_max (px da saída)?"""
+    return (topo - y) / h * H_SAIDA >= top_min - 0.5 and (boca - y) / h * H_SAIDA <= boca_max + 0.5
+
+
+def melhor_fechado(ab: list[float], ey: float, topo: float, boca: float, f_pedido: float, linha: float, rh: float):
+    """Fechado sobre o aberto ab: (fator, altura dos olhos na saída, y do recorte) ou (None, ...) se nem ZOOM_MIN
+    cabe. Ordem de preferência: olhos na linha com o zoom pedido (ou até ZOOM_BOM); olhos descendo até OLHO_TOL
+    com ZOOM_BOM; olhos na linha com zoom menor (até ZOOM_MIN); olhos descendo com zoom menor."""
+    passos_e = [linha + d for d in range(0, int(OLHO_TOL) + 1, 10)]
+
+    def fmax(e: float, f_lo: float) -> tuple[float | None, float]:
+        f = f_pedido
+        while f >= f_lo - 1e-6:
+            h = ab[3] / f
+            y = min(max(ey - e / H_SAIDA * h, 0.0), rh - h)
+            if cabe(y, h, topo, boca):
+                return f, y
+            f -= 0.01
+        return None, 0.0
+
+    for f_lo in (min(f_pedido, ZOOM_BOM), ZOOM_MIN):
+        for e in passos_e:
+            f, y = fmax(e, f_lo)
+            if f is not None:
+                return f, e, y
+    return None, linha, 0.0
+
+
+def zoom_animado_seguro(vis: list[dict], segs: list[dict], medir) -> list[str]:
+    """Zoom animado (keyframes) ancorado nos olhos: no ponto mais fechado, o topo da cabeça (pior caso do plano)
+    fica abaixo de TOPO_CHEIA e a boca acima de BOCA_MAX. Se não cabe, a curva é achatada; abaixo de 1,04x some."""
+    avisos = []
+    for p in vis:
+        if not p.get("escala") or not p.get("ancora"):
+            continue
+        s = segs[p["seg"]]
+        ab = s["aberto"]
+        ax, ay = p["ancora"]
+        am = [a for a in s.get("olhos_t", []) if p["f0"] / FPS - 0.1 <= a[0] <= p["f1"] / FPS]
+        tops = [a[4] for a in am if len(a) > 4]
+        if hasattr(medir, "topo"):
+            tops += [x for x in (medir.topo(p["seg"], p["f0"] / FPS), medir.topo(p["seg"], (p["f1"] - 3) / FPS)) if x]
+        topo = min(tops) if tops else ay - CABECA_K * s["rosto"][2]
+        boca = max([a[2] + BOCA_K * a[3] for a in am] or [ay + BOCA_K * s["rosto"][2]])
+        smax = max(p["escala"])
+        ok = 1.0
+        sv = 1.0
+        while sv <= smax + 1e-6:
+            r = rect_zoom(ab, [ax, ay], sv)
+            if not cabe(r[1], r[3], topo, boca):
+                break
+            ok = sv
+            sv += 0.01
+        if ok >= smax - 1e-6:
+            continue
+        if ok < 1.04:
+            p.pop("escala")
+            p.pop("ancora")
+            avisos.append(f"cabeça: zoom animado em {p['f0'] / FPS:.2f}s tirado (a cabeça subiria para o cabeçalho)")
+        else:
+            k = (ok - 1.0) / (smax - 1.0)
+            p["escala"] = [round(1.0 + (v - 1.0) * k, 4) for v in p["escala"]]
+            avisos.append(f"cabeça: zoom animado em {p['f0'] / FPS:.2f}s reduzido para {ok:.2f}x")
+    return avisos
 
 
 def limpar_zoom(zoom, forcado, seg_f0, F_FALA, minimo: int = 6) -> None:

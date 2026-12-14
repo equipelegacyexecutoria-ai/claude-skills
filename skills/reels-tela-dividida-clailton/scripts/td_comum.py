@@ -33,7 +33,18 @@ FECHADO_FATOR_MIN = 1.25     # quando o bruto já vem fechado demais
 ROSTO_MAX = 0.62             # rosto nunca maior que isso
 # o fechado NÃO recentra o rosto: é o aberto ampliado em volta do ponto entre os olhos (rect_zoom),
 # que fica na mesma altura (regra do usuário, 28/09/2026: "todo zoom mantém a altura dos olhos")
-DIVIDIDA_ROSTO_CY = 0.62     # na tela dividida o rosto desce para ~62% da altura do quadro
+DIVIDIDA_ROSTO_CY = 0.62     # na tela dividida o rosto desce para ~62% da altura do quadro (se a cabeça couber)
+# ---------------- área segura e cabeça inteira (usuário, 14/12/2026: "CORTOU A CABEÇA DO CLAILTON", "CLAILTON TÁ
+# MUITO EM CIMA, RESPEITE A SAFE ZONE", "A CADA CORTE SUBINDO E DESCENDO, MANTENHA O MESMO ENQUADRAMENTO") ----
+# Câmera parada = UM aberto e UMA dividida para o vídeo inteiro (enquadrar_td.py); o recorte não segue mais a
+# mediana de cada tomada. Todos os limites valem no PIOR caso do vídeo (quando ele levanta a cabeça).
+TOPO_CHEIA = 275.0           # px: topo da cabeça em tela cheia nunca acima disso (cabeçalho do Reels até 250)
+BOCA_MAX = 1480.0            # px: boca em tela cheia nunca abaixo disso (nome/legenda do Instagram abaixo de 1500)
+BOCA_K = 0.50                # boca ~ olhos + 0,5 x largura do rosto (YuNet)
+DIVIDIDA_TOPO_MIN = EMENDA + COSTURA_ALT + 40   # px: topo da cabeça na dividida abaixo da emenda + desfoque + folga
+DIVIDIDA_BOCA_MAX = 1500.0   # px: boca na dividida (se o bruto deixar; a cabeça inteira tem prioridade)
+OLHO_TOL = 50.0              # px: o fechado pode pôr os olhos até isso ABAIXO da linha padrão para caber a cabeça
+ENQ_POR_TOMADA = os.environ.get("TD_ENQ_POR_TOMADA") == "1"     # 1 = volta ao recorte por tomada (antigo)
 UPSCALE_MAX = float(os.environ.get("TD_UPSCALE_MAX", "1.40"))  # recorte nunca ampliado mais que isso (qualidade); a caixinha 0800 (bruto 1080p de celular) usa 1.7
 
 # ---------------- imagem ----------------
@@ -74,13 +85,13 @@ FECHADO_MAX = 4.0            # s: fechado mais longo que isso volta ao aberto na
 ABERTO_MAX = 7.0             # s: aberto mais longo que isso fecha na 1ª emenda boa
 CORTE_VISIVEL = 0.35         # s de pulo no bruto: só corte assim (ou troca de trecho) pode trocar o zoom
 CABECA_K = 0.85              # topo da cabeça ~ olhos - 0,85 x largura do rosto NO MOMENTO (YuNet; medido: 0,71-0,76)
-CABECA_FOLGA = 0.03          # fração da altura: folga mínima acima da cabeça no fechado
+CABECA_FOLGA = TOPO_CHEIA / H  # fração da altura: topo da cabeça no fechado (era 0,03 = 58 px: cabeça no cabeçalho)
 ZOOM_MIN = 1.10              # fechado menor que isso não vale o corte: o trecho fica no aberto
-# 16/11/2026 (Fim do Mundo, notas "zoom entre os cortes sempre", 6 pontos): com bruto já fechado (careca encostando
-# no topo) a regra da cabeça desligava TODOS os zooms (fechado_do_clailton 0%). O usuário quer o zoom nas emendas
-# mesmo assim: quando a cabeça não cabe, o fechado usa ZOOM_SEM_FOLGA com os olhos na linha (corta só o alto da
-# careca, como num close de cinema). 0 = volta ao comportamento antigo (trecho fica aberto).
-ZOOM_SEM_FOLGA = 1.25
+ZOOM_BOM = 1.20              # fechado que já basta: antes de descer os olhos (OLHO_TOL), aceita reduzir até aqui
+# 16/11/2026 ("zoom entre os cortes sempre") o ZOOM_SEM_FOLGA 1,25x cortava o alto da careca com bruto fechado.
+# DESLIGADO em 14/12/2026 ("CORTOU A CABEÇA DO CLAILTON", 7 reels): a cabeça inteira vem antes do zoom. Com bruto
+# fechado o enquadrar_td aproxima o aberto a partir do topo do bruto, o que abre espaço para um fechado menor.
+ZOOM_SEM_FOLGA = 0.0
 
 # ---------------- transições ----------------
 FLASH_ANTES = [1.35, 1.6, 1.75]   # ganho de brilho nos 3 quadros antes do corte (saída da abertura)
