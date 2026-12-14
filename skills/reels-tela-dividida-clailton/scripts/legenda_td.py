@@ -154,6 +154,18 @@ def main() -> None:
     fim = F_FALA / FPS
     total = fim
     if tl["cta"]:
+        # CTA própria do card (lote TD 14/12/2026): <T>/cta.txt com 1 a 3 linhas e <T>/cta_dur.txt com os segundos,
+        # igual à novela (legenda_novela.py lê os mesmos arquivos)
+        cta_txt = T / "cta.txt"
+        if cta_txt.exists():
+            linhas = [l.strip().upper() for l in cta_txt.read_text(encoding="utf-8").splitlines() if l.strip()]
+            if linhas:
+                LN.CTA_LINHAS = linhas[:3]
+                if len(LN.CTA_LINHAS) == 3:
+                    LN.CTA_TOPOS = [LN.CTA_TOPOS[0] - 45.5, LN.CTA_TOPOS[1] - 45.5, LN.CTA_TOPOS[1] + 45.5]
+        dur_txt = T / "cta_dur.txt"
+        if dur_txt.exists() and dur_txt.read_text(encoding="utf-8").strip():
+            LN.CTA_DUR = float(dur_txt.read_text(encoding="utf-8").strip())
         ev += LN.eventos_cta(fim)
         total = fim + LN.CTA_DUR
     (T / "legenda.ass").write_text(LN.HEADER + "\n".join(ev) + "\n", encoding="utf-8")
