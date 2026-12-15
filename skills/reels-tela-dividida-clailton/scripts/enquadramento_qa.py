@@ -26,7 +26,8 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from td_comum import BOCA_K, COSTURA_ALT, EMENDA, H, MODELO_ROSTO, W, topo_cabeca  # noqa: E402
 
-TOPO_QA = 260.0            # px: tela cheia, topo da cabeça acima disso reprova
+TOPO_QA = 200.0            # px: tela cheia, topo da cabeça acima disso reprova (15/12/2026: o aberto mira 250 no 5º percentil)
+TOPO_AVISO = 250.0         # px: entre 200 e 250 só avisa (pico breve no cabeçalho)
 BOCA_QA = 1500.0           # px: boca abaixo disso só avisa
 DIV_TOPO_QA = EMENDA + COSTURA_ALT   # px: dividida, topo da cabeça acima disso (na tarja/desfoque) reprova
 PULO_OLHOS = 120.0         # px: olhos que pulam mais que isso entre planos de tela cheia (aviso)
@@ -91,6 +92,8 @@ def main() -> None:
                     ruins.append((999, t, img, "tela cheia: CABEÇA CORTADA no topo"))
                 elif topo < TOPO_QA:
                     ruins.append((TOPO_QA - topo, t, img, f"tela cheia: cabeça em y={topo:.0f} (área segura {TOPO_QA:.0f})"))
+                elif topo < TOPO_AVISO:
+                    avisos.append(f"{t:.2f}s: tela cheia: cabeça em y={topo:.0f} (acima de {TOPO_AVISO:.0f}, pico breve)")
                 if boca > BOCA_QA:
                     avisos.append(f"{t:.2f}s: boca em y={boca:.0f} (abaixo de {BOCA_QA:.0f}, sob a legenda do Instagram)")
         if ey_pl and not dividida:

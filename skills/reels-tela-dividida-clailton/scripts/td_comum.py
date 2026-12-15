@@ -24,7 +24,7 @@ W, H = 1080, 1920
 
 # ---------------- quadro (medido) ----------------
 EMENDA = 768                 # tela dividida: imagem em y 0..EMENDA (medido 32-50%, mediana ~40%)
-COSTURA_ALT = 110             # tela dividida: faixa (px para cima e para baixo da emenda) com degradê de desfoque
+COSTURA_ALT = 70              # tela dividida (era 110 até 14/12/2026; menor = Clailton mais alto na dividida): faixa (px para cima e para baixo da emenda) com degradê de desfoque
 COSTURA_BLUR = 28.0           # entre o B-roll e o Clailton, sem linha seca (pedido do usuário, 26/10/2026); 0 desliga
 ROSTO_ABERTO = float(os.environ.get("TD_ROSTO_ABERTO", "0.30"))  # largura do rosto / largura do quadro no plano aberto (caixinha 0800: 0.34)
 ROSTO_CY_ABERTO = float(os.environ.get("TD_ROSTO_CY", "0.30"))  # centro do rosto (fração da altura) no aberto; mais baixo com TD_ROSTO_CY (área segura do Reels, 22/10/2026)
@@ -38,10 +38,12 @@ DIVIDIDA_ROSTO_CY = 0.62     # na tela dividida o rosto desce para ~62% da altur
 # MUITO EM CIMA, RESPEITE A SAFE ZONE", "A CADA CORTE SUBINDO E DESCENDO, MANTENHA O MESMO ENQUADRAMENTO") ----
 # Câmera parada = UM aberto e UMA dividida para o vídeo inteiro (enquadrar_td.py); o recorte não segue mais a
 # mediana de cada tomada. Todos os limites valem no PIOR caso do vídeo (quando ele levanta a cabeça).
-TOPO_CHEIA = 275.0           # px: topo da cabeça em tela cheia nunca acima disso (cabeçalho do Reels até 250)
+TOPO_CHEIA = 250.0           # px: topo da cabeça em tela cheia (5% mais alto do vídeo) na linha do cabeçalho do Reels.
+#   Era 275 no pior caso absoluto: o aberto ficava 1,5x e a cabeça baixa ("ZOOM DESNECESSÁRIO, CABEÇA MUITO PRA BAIXO",
+#   Casal Maduro v2, 15/12/2026). Agora mede o 5º percentil do topo: só picos breves passam de 250.
 BOCA_MAX = 1480.0            # px: boca em tela cheia nunca abaixo disso (nome/legenda do Instagram abaixo de 1500)
 BOCA_K = 0.50                # boca ~ olhos + 0,5 x largura do rosto (YuNet)
-DIVIDIDA_TOPO_MIN = EMENDA + COSTURA_ALT + 40   # px: topo da cabeça na dividida abaixo da emenda + desfoque + folga
+DIVIDIDA_TOPO_MIN = EMENDA + COSTURA_ALT + 10   # px (era +40 com costura 110; "ROSTO UM POUCO MAIS PARA CIMA", 15/12/2026): topo da cabeça na dividida abaixo da emenda + desfoque + folga
 DIVIDIDA_BOCA_MAX = 1500.0   # px: boca na dividida (se o bruto deixar; a cabeça inteira tem prioridade)
 OLHO_TOL = 50.0              # px: o fechado pode pôr os olhos até isso ABAIXO da linha padrão para caber a cabeça
 ENQ_POR_TOMADA = os.environ.get("TD_ENQ_POR_TOMADA") == "1"     # 1 = volta ao recorte por tomada (antigo)

@@ -115,7 +115,8 @@ def enquadramento_fixo(todos: np.ndarray, rw: int, rh: int, avisos: list[str]) -
     fw = todos[:, 2]
     cx = float(np.median(todos[:, 0] + fw / 2))
     cy = float(np.median(todos[:, 1] + todos[:, 3] / 2))
-    topo = float(np.min(todos[:, 6]))                         # pior caso: o ponto mais alto da cabeça no vídeo
+    topo = float(np.min(todos[:, 6]))                         # pior caso: o ponto mais alto da cabeça no vídeo (dividida)
+    topo_cheia = float(np.percentile(todos[:, 6], 5))         # tela cheia: 5º percentil (picos breves podem subir um pouco)
     boca = float(np.percentile(todos[:, 5] + BOCA_K * fw, 95))
     fw_med = float(np.median(fw))
 
@@ -125,7 +126,7 @@ def enquadramento_fixo(todos: np.ndarray, rw: int, rh: int, avisos: list[str]) -
     w_min = W / UPSCALE_MAX
     while True:
         h = w * H / W
-        y_cab = topo - TOPO_CHEIA / H * h                     # y máximo para a cabeça caber com folga
+        y_cab = topo_cheia - TOPO_CHEIA / H * h               # y máximo para a cabeça caber com folga
         y_boca = boca - BOCA_MAX / H * h                      # y mínimo para a boca não descer demais
         y = min(cy - ROSTO_CY_ABERTO * h, y_cab)
         y = max(y, min(y_boca, y_cab))                        # a cabeça inteira tem prioridade sobre a boca
