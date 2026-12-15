@@ -44,6 +44,12 @@ Conferir cada item ANTES de entregar a v1:
    combina com a fala (ex.: "silêncio" com o dedo na boca); só nesse momento. Conferir a lista de pausas do corte.
 7. **Adobe Podcast: Fala 0%, Música 0%, Fundo 0%** (com o Enhance ligado). Tratamento aplicado sem deixar a voz
    robótica/artificial. Nunca 100% nem os antigos 50/10/10.
+8. **Cabeça inteira:** o Clailton nunca tem a cabeça cortada pela legenda nem pelo B-roll que fica acima dele (tela
+   dividida: a imagem de cima não pode descer sobre a cabeça; topo da cabeça sempre visível).
+9. **Nenhum texto sobre o rosto:** legenda, CTA, aviso ou qualquer texto nunca cobre o rosto do Clailton, nem a boca nem
+   o queixo. Se nesse trecho o texto ficaria em cima dele, desça todos os textos do trecho para uma posição fixa mais
+   abaixo no vídeo (só nesses casos; respeitando a área segura do Instagram). Vale também para o B-roll: o texto não
+   cobre o rosto das pessoas/assuntos que aparecem na imagem. Conferir numa folha de quadros (um a cada ~2 s) antes de entregar.
 
 **Portão:** o primeiro vídeo de um lote é sempre mostrado ao usuário para validar e lapidar
 ANTES de editar os outros. Regra global do usuário: testar a legenda no trecho de fundo mais
