@@ -282,9 +282,10 @@ Correções depois de pronto:
 - **POUCO B-ROLL NOS NV (regra do usuário, 15/12/2026, substitui a de 16/11 abaixo sobre "a maioria deve ter"):**
   "OS VIDEOS EM NV USE POUCOS B-ROLLS, SOMENTE QUANDO FOR NECESSÁRIO, QUANDO CITAR UMA PERSONALIDADE HISTORICA OU
   RELEVANTE. OU PRA ILUSTRAR ALGO QUE PRECISA, COMO O VIDEO QUE ELE FALA DA COCA COLA E DA PEPSI. FORA ISSO, NAO É
-  NECESSÁRIO." Padrão do NV = Clailton na tela o tempo todo (com o zoom nos cortes). B-roll só quando: (a) ele cita uma
-  pessoa histórica/relevante (Platão, Steve Jobs...), mostrar essa pessoa; (b) a fala depende de ver a coisa (exemplo
-  concreto como Coca x Pepsi lado a lado). Frase genérica/emocional ("pagar as contas", "abraço demorado", "o corpo
+  NECESSÁRIO." Padrão do NV = Clailton na tela o tempo todo (com o zoom nos cortes). B-roll SÓ quando ele cita (complemento do
+  usuário, 15/12/2026: "lembre-se disso, é importante"): **livro** (capa/o livro), **personalidade** (a pessoa: Platão,
+  Steve Jobs...), **cena de filme/série** (a cena citada), **evento** ou **evento histórico** (imagem real do fato),
+  ou quando a fala depende de ver a coisa (exemplo concreto como Coca x Pepsi lado a lado). Só o trecho da citação. Frase genérica/emocional ("pagar as contas", "abraço demorado", "o corpo
   mudou") NÃO leva imagem. Em 15/12 os NV Todo Dia Igual e A Fase Mais Perigosa saíram com 15–19 B-rolls e foram
   refeitos sem nenhum. O processo abaixo vale só para esses casos necessários.
 - **Processo de B-roll (usuário, 16/11/2026: "a grande maioria dos reels NV devem começar a ter brolls" e
