@@ -96,3 +96,13 @@ Mensagem do Clailton para quem foi indicado por um empresário que fez sessão e
 - Aprovado: "deixa eu te contar uma coisa", "E quanto custa isso para você? Nada." no lugar de "sem custo nenhum", "tua empresa", "tá?" no fim.
 - Correção do Igor: "a gente" repetido várias vezes (e lido como "agente") ficou esquisito. Quando o sujeito é o time que atende, usar "um especialista do nosso time" / "o especialista" e, quando é o Clailton oferecendo, "eu". Máximo um "a gente" numa mensagem curta.
 - Segunda correção: não pôr fala entre aspas na boca de quem indicou ("E no final ele falou: ...") e falar da indicação logo depois de o Clailton se apresentar ("Você não me conhece ainda, mas um empresário indicou você."). Nesse caso a mudança de ordem foi pedida pelo Igor.
+
+---
+
+## Reel de carrinho aberto "Caminhe comigo em 2027" (aprovado em 15/12/2026)
+
+Roteiro de teleprompter, gravado logo depois da live de lançamento.
+- Aprovado: "Deixa eu te contar uma coisa: vontade sozinha não tira nada do papel." + eco "Não tira.", "teu celular", "as tuas dúvidas", "Mas preste atenção:" antes do prazo, "Toca no link da bio e garante a tua vaga agora, tá?".
+- Igor mandou tirar a objeção encenada "Ah, Clailton, mas eu posso entrar depois? / Pode." Em peça de venda com prazo, não encenar a objeção de deixar para depois.
+- Igor mandou tirar o preço do reel (12x 197 / 297): falar só o prazo ("vale só até hoje, à meia-noite") e "Depois disso, o preço vai aumentar."
+- Membro fundador: dizer só "com vantagens exclusivas", sem detalhar a renovação pelo mesmo valor.
