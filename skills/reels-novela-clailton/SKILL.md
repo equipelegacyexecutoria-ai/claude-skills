@@ -56,6 +56,13 @@ Conferir cada item ANTES de entregar a v1:
 11. **Revisão obrigatória antes de subir em qualquer lugar** (Sala, Drive, Notion, Frame.io): assistir/conferir o vídeo
     final contra TODOS os itens desta lista (folha de quadros a cada ~2 s, trocas de B-roll quadro a quadro, lista de
     pausas, volume voz × música por trecho). Achou erro: corrige antes. O objetivo é não precisar de v2 por erro nosso.
+12. **Texto na tela no tempo da fala:** cada palavra/tela de legenda aparece exatamente quando é dita (nem antes, nem
+    depois) e sai quando a fala dela termina; a duração vem da fala, não de um tempo fixo. **Nenhuma palavra dita fica
+    sem aparecer** (comparar a legenda com a transcrição do vídeo final, palavra por palavra). Conferir sempre ao finalizar.
+13. **B-roll entra e sai no começo/fim de uma palavra**, nunca no meio dela.
+14. **Corte colado na palavra:** cada corte acontece logo que a palavra termina e o trecho seguinte começa logo no início
+    da próxima palavra. Nada de sobra de silêncio antes do corte (nem ~1 s, nem um pedacinho), que deixa o corte estranho.
+    Conferir as emendas na onda/transcrição do vídeo final.
 
 **Portão:** o primeiro vídeo de um lote é sempre mostrado ao usuário para validar e lapidar
 ANTES de editar os outros. Regra global do usuário: testar a legenda no trecho de fundo mais
