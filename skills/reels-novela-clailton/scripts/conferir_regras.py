@@ -64,8 +64,9 @@ def norm(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", t)
 
 
-def ff_audio(p: Path, sr: int = 16000) -> np.ndarray:
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+def ff_audio(p: Path, sr: int = 16000, af: str | None = None) -> np.ndarray:
+    filtro = ["-af", af] if af else []
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), *filtro, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                        capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32)
 
@@ -283,7 +284,9 @@ def main():
     # ---------- 10: música x voz ----------
     if voz and voz.exists() and not sem_musica:
         sr = 8000
-        f, v = ff_audio(final, sr), ff_audio(voz, sr)
+        # filtro parecido com o ouvido (tira o grave, que pesa no RMS mas não "tapa" a voz)
+        ouvido = "highpass=f=150,highpass=f=150,treble=g=4:f=1500"
+        f, v = ff_audio(final, sr, ouvido), ff_audio(voz, sr, ouvido)
         n = min(len(f), len(v))
         f, v = f[:n], v[:n]
         melhor = max(range(-80, 81, 1), key=lambda lag: float(np.dot(f[max(lag, 0):n + min(lag, 0)], v[max(-lag, 0):n - max(lag, 0)])))
