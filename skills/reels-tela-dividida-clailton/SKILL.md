@@ -73,6 +73,15 @@ Conferir cada item ANTES de entregar a v1:
     da próxima palavra. Nada de sobra de silêncio antes do corte (nem ~1 s, nem um pedacinho), que deixa o corte estranho.
     Conferir as emendas na onda/transcrição do vídeo final.
 
+**Conferência automática (obrigatória antes de subir; usuário 15/12/2026):**
+`"$P" ~/.claude/skills/reels-novela-clailton/scripts/conferir_regras.py <T> "<final.mp4>" --voz "<sem_musica.mp4>"`
+confere sozinha as regras 1–14 no vídeo PRONTO (olhos entre planos, cabeça cortada, piscada entre B-rolls, B-roll
+repetido ou no meio da palavra, silêncios pelo som da voz, sobra nos cortes, Adobe, texto sobre rosto do Clailton e das
+pessoas do B-roll, música x voz por segundo, legenda atrasada/adiantada e palavra dita que falta na legenda) e gera
+`T/qa/regras.txt` + `folha_regras_NN.jpg` (quadro a cada 2 s, rostos em verde, texto no rosto em vermelho).
+Código 3 = REPROVADA: corrige e roda de novo; nunca sobe reprovado. Exceção combinada com o usuário vai em
+`T/silencios_ok.txt` (silêncio com gesto) ou `T/regras_ok.txt`. Os itens "CONFERIR" (sentido do B-roll) são olhados por você.
+
 **Portão:** o 1º vídeo de um lote é mostrado ao usuário antes dos outros (com `--geral`), incluindo
 `qa/fundo_mais_claro.png` (regra global: legenda testada no fundo mais claro).
 
