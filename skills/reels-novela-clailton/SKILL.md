@@ -279,6 +279,14 @@ Correções depois de pronto:
   o início da animação (corte até 0,6 s antes). O `compor.py` da CTA Motion Legacy (`_cta_legacy`) também pega corte **colado** no flash (até
   +1 quadro): no Preço v2 o corte caiu 0,004 s antes da animação e 1 quadro do plano seguinte apareceu (nota de 16/11/2026). Com `-` no lugar da música ele só monta o composto; mixe depois com
   `mixar_alto.py <composto> <musica> <saida> <ini> 10 cta <inicio da animação>`.
+- **POUCO B-ROLL NOS NV (regra do usuário, 15/12/2026, substitui a de 16/11 abaixo sobre "a maioria deve ter"):**
+  "OS VIDEOS EM NV USE POUCOS B-ROLLS, SOMENTE QUANDO FOR NECESSÁRIO, QUANDO CITAR UMA PERSONALIDADE HISTORICA OU
+  RELEVANTE. OU PRA ILUSTRAR ALGO QUE PRECISA, COMO O VIDEO QUE ELE FALA DA COCA COLA E DA PEPSI. FORA ISSO, NAO É
+  NECESSÁRIO." Padrão do NV = Clailton na tela o tempo todo (com o zoom nos cortes). B-roll só quando: (a) ele cita uma
+  pessoa histórica/relevante (Platão, Steve Jobs...), mostrar essa pessoa; (b) a fala depende de ver a coisa (exemplo
+  concreto como Coca x Pepsi lado a lado). Frase genérica/emocional ("pagar as contas", "abraço demorado", "o corpo
+  mudou") NÃO leva imagem. Em 15/12 os NV Todo Dia Igual e A Fase Mais Perigosa saíram com 15–19 B-rolls e foram
+  refeitos sem nenhum. O processo abaixo vale só para esses casos necessários.
 - **Processo de B-roll (usuário, 16/11/2026: "a grande maioria dos reels NV devem começar a ter brolls" e
   diminuir as correções; 27% das notas da Sala eram de imagem).** Entrega direto a v1 completa na Sala (sem etapa de
   aprovação de imagens antes: ele preferiu anotar o vídeo todo de uma vez). Antes de escolher, leia
