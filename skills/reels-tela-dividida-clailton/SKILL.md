@@ -33,6 +33,27 @@ código, e registre lá) ANTES de entregar. O objetivo é cada vídeo novo chega
 | Pasta | `Reels Editados/<nome> - EDITADO.mp4` na raiz do projeto; trabalho em `_trabalho/<slug>/` |
 | Premiere (opcional) | `Reels Editados/<nome> - PREMIERE/` (XML + mídia + legenda_alpha.mov + legenda.srt) |
 
+## Regras do usuário de 15/12/2026 (valem para TD, NV e ES; ler antes de editar)
+
+Palavras dele: "acabamos tendo que pedir mais uma variação e gastar mais tokens para corrigir um erro que VOCÊ cometeu".
+Conferir cada item ANTES de entregar a v1:
+1. **Enquadramento não sobe nem desce a cada corte** (mais comum na TD): a altura do Clailton (olhos/cabeça) fica igual
+   em todos os planos do mesmo tipo (aberto com aberto, dividida com dividida). Nada de recorte novo por segmento que
+   desloque a cabeça. Conferir numa folha com o 1º quadro de cada plano lado a lado.
+2. **Respiro de tela: o bruto já vem enquadrado na distância certa.** Não aproximar demais: zoom/crop só o necessário
+   (o fechado do zoom nos cortes é leve) e nunca a ponto de cortar o Clailton quando ele se mexe (mãos, cabeça, ombros),
+   principalmente na TD. Na dúvida, mais aberto.
+3. **Nenhum quadro do Clailton entre dois B-rolls** ("aparece por 1 milissegundo"): B-rolls seguidos encostam no
+   quadro exato; buraco menor que ~1 s entre eles vira emenda direta. Conferir quadro a quadro nas trocas.
+4. **B-roll com sentido e sem repetir** (TD): cada imagem mostra o que está sendo dito naquela frase; nenhum B-roll
+   (nem a mesma cena/fonte) se repete no vídeo, salvo se o roteiro pedir e couber no contexto.
+5. **NV enxuto:** B-roll só quando ele cita figura/personalidade relevante, livro, marca/empresa grande, fato histórico,
+   filme/série/novela/notícia, ou conta uma historinha/fábula. Fora isso, só o Clailton (ver "POUCO B-ROLL NOS NV").
+6. **Sem respiros e silêncios** (nem longos, nem médios): cortar. Única exceção: silêncio que acompanha um gesto que
+   combina com a fala (ex.: "silêncio" com o dedo na boca); só nesse momento. Conferir a lista de pausas do corte.
+7. **Adobe Podcast: Fala 0%, Música 0%, Fundo 0%** (com o Enhance ligado). Tratamento aplicado sem deixar a voz
+   robótica/artificial. Nunca 100% nem os antigos 50/10/10.
+
 **Portão:** o 1º vídeo de um lote é mostrado ao usuário antes dos outros (com `--geral`), incluindo
 `qa/fundo_mais_claro.png` (regra global: legenda testada no fundo mais claro).
 

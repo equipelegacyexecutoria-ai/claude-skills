@@ -24,6 +24,27 @@ referência: `referencia/telas-referencia.jpg`. Legendas de exemplo no formato c
 | Pasta | `Reels Editados/` na raiz do projeto, `<nome do bruto> - EDITADO.mp4` |
 | Trabalho | `_trabalho/<slug>/` na raiz do projeto (transcrição, decupagem, legenda, QA) |
 
+## Regras do usuário de 15/12/2026 (valem para TD, NV e ES; ler antes de editar)
+
+Palavras dele: "acabamos tendo que pedir mais uma variação e gastar mais tokens para corrigir um erro que VOCÊ cometeu".
+Conferir cada item ANTES de entregar a v1:
+1. **Enquadramento não sobe nem desce a cada corte** (mais comum na TD): a altura do Clailton (olhos/cabeça) fica igual
+   em todos os planos do mesmo tipo (aberto com aberto, dividida com dividida). Nada de recorte novo por segmento que
+   desloque a cabeça. Conferir numa folha com o 1º quadro de cada plano lado a lado.
+2. **Respiro de tela: o bruto já vem enquadrado na distância certa.** Não aproximar demais: zoom/crop só o necessário
+   (o fechado do zoom nos cortes é leve) e nunca a ponto de cortar o Clailton quando ele se mexe (mãos, cabeça, ombros),
+   principalmente na TD. Na dúvida, mais aberto.
+3. **Nenhum quadro do Clailton entre dois B-rolls** ("aparece por 1 milissegundo"): B-rolls seguidos encostam no
+   quadro exato; buraco menor que ~1 s entre eles vira emenda direta. Conferir quadro a quadro nas trocas.
+4. **B-roll com sentido e sem repetir** (TD): cada imagem mostra o que está sendo dito naquela frase; nenhum B-roll
+   (nem a mesma cena/fonte) se repete no vídeo, salvo se o roteiro pedir e couber no contexto.
+5. **NV enxuto:** B-roll só quando ele cita figura/personalidade relevante, livro, marca/empresa grande, fato histórico,
+   filme/série/novela/notícia, ou conta uma historinha/fábula. Fora isso, só o Clailton (ver "POUCO B-ROLL NOS NV").
+6. **Sem respiros e silêncios** (nem longos, nem médios): cortar. Única exceção: silêncio que acompanha um gesto que
+   combina com a fala (ex.: "silêncio" com o dedo na boca); só nesse momento. Conferir a lista de pausas do corte.
+7. **Adobe Podcast: Fala 0%, Música 0%, Fundo 0%** (com o Enhance ligado). Tratamento aplicado sem deixar a voz
+   robótica/artificial. Nunca 100% nem os antigos 50/10/10.
+
 **Portão:** o primeiro vídeo de um lote é sempre mostrado ao usuário para validar e lapidar
 ANTES de editar os outros. Regra global do usuário: testar a legenda no trecho de fundo mais
 claro e mostrar antes de gerar em lote (`qa/fundo_mais_claro.png` sai da conferência).
@@ -285,6 +306,7 @@ Correções depois de pronto:
   NECESSÁRIO." Padrão do NV = Clailton na tela o tempo todo (com o zoom nos cortes). B-roll SÓ quando ele cita (complemento do
   usuário, 15/12/2026: "lembre-se disso, é importante"): **livro** (capa/o livro), **personalidade** (a pessoa: Platão,
   Steve Jobs...), **cena de filme/série** (a cena citada), **evento** ou **evento histórico** (imagem real do fato),
+  marca/empresa grande ou relevante, filme/série/**novela**/**notícia**, **historinha/fábula** contada (ilustrar a história),
   ou quando a fala depende de ver a coisa (exemplo concreto como Coca x Pepsi lado a lado). Só o trecho da citação. Frase genérica/emocional ("pagar as contas", "abraço demorado", "o corpo
   mudou") NÃO leva imagem. Em 15/12 os NV Todo Dia Igual e A Fase Mais Perigosa saíram com 15–19 B-rolls e foram
   refeitos sem nenhum. O processo abaixo vale só para esses casos necessários.
@@ -404,14 +426,14 @@ card falar em ruído/barulho externo/áudio estourado, ou `tratar_audio.py medir
    estiver em `list_connected_browsers`, chame `switch_browser` e peça ao usuário para clicar em Conectar nesse
    Chrome. Conta grátis: um arquivo por vez (sem upload em massa). Confira na tela que está logado ("Meus projetos").
    Abrir: `podcast.adobe.com/pt/enhance` → `find` "file input" → `file_upload` com o MP3 (dá para mandar vários,
-   um por chamada; processam juntos, ~30–60 s cada). Ajustes padrão: modelo v2, Fala 50%, Música 10%, Fundo 10%.
+   um por chamada; processam juntos, ~30–60 s cada). Ajustes padrão (usuário, 15/12/2026): modelo v2, **Fala 0%, Música 0%, Fundo 0%** (a voz não fica robótica; antes era 50/10/10).
 4. Baixar **100% automático** (usuário, 09/10/2026: "automatize 100%"). O Chrome dessa conta abre "Salvar como" no
    fim de cada download; a extensão não alcança essa janela, então ANTES de baixar deixe rodando em segundo plano:
    `powershell -NoProfile -ExecutionPolicy Bypass -File S\salvar_downloads.ps1 -Esperar 120`
    Ele acha só as janelas "Salvar como" **do Chrome** (o Premiere da equipe também abre "Salvar como": nunca mexe
    nela), põe no campo do nome do arquivo (Edit id 1001 dentro do ComboBox — NÃO o "Nome" da lista de arquivos, que
    renomeia arquivo) `C:\Render\adobe_baixados\<nome que o Adobe sugeriu>` e aperta Salvar. Depois, no Adobe: clicar
-   no arquivo na lista → **Baixar**, um por vez (~8 s entre eles). Sai `<slug>-esv2-50p-bg-10p-music-10p.mp3`
+   no arquivo na lista → **Baixar**, um por vez (~8 s entre eles). Sai `<slug>-esv2-....mp3` (o nome traz os ajustes; com 0/0/0 muda o sufixo)
    (MP3 mono **64 kbps**, o único formato que o Adobe dá; vai até 16 kHz, suficiente para voz). Testado com 3
    downloads seguidos sem ninguém tocar no PC.
 5. `P S\tratar_audio.py alinhar T` (acha sozinho `<slug>-esv2*.mp3` em `C:\Render\adobe_baixados`) →
