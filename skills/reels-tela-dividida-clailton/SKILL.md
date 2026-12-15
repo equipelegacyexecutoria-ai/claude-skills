@@ -59,6 +59,12 @@ Conferir cada item ANTES de entregar a v1:
    o queixo. Se nesse trecho o texto ficaria em cima dele, desça todos os textos do trecho para uma posição fixa mais
    abaixo no vídeo (só nesses casos; respeitando a área segura do Instagram). Vale também para o B-roll: o texto não
    cobre o rosto das pessoas/assuntos que aparecem na imagem. Conferir numa folha de quadros (um a cada ~2 s) antes de entregar.
+10. **Música sempre abaixo da voz:** audível, mas nunca no mesmo volume da fala do Clailton, em nenhum trecho
+    (trecho em que a música cresce: nivelar a trilha com `reels-novela-clailton/scripts/nivelar_musica.py`, para ficar ~10 dB abaixo da voz o vídeo
+    todo). Voz baixa: subir a voz (ganho até -0,1 dBTP), nunca deixar a música competir.
+11. **Revisão obrigatória antes de subir em qualquer lugar** (Sala, Drive, Notion, Frame.io): assistir/conferir o vídeo
+    final contra TODOS os itens desta lista (folha de quadros a cada ~2 s, trocas de B-roll quadro a quadro, lista de
+    pausas, volume voz × música por trecho). Achou erro: corrige antes. O objetivo é não precisar de v2 por erro nosso.
 
 **Portão:** o 1º vídeo de um lote é mostrado ao usuário antes dos outros (com `--geral`), incluindo
 `qa/fundo_mais_claro.png` (regra global: legenda testada no fundo mais claro).
