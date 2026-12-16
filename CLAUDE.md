@@ -62,6 +62,9 @@ indicada no card/Drive) e agendar esse, nunca uma cópia local ou versão gerada
 baixada antes de subir na mLabs.
 Regra do usuário (07/12/2026): **nunca agendar nem reagendar** (mLabs ou qualquer outro lugar) sem ele pedir.
 Quando o agendamento existente estiver com outra versão, só avisar; não oferecer a troca como próximo passo.
+Regra do usuário (16/12/2026): **agendou, fecha o card** sem ele pedir. No fim do corpo do card, criar a seção
+"## Agendamento" com data/hora, perfil, colab, versão e o link "Ver agendamento na mLabs" de cada rede. Depois,
+mudar ANDAMENTO para **Publicado**. MATERIAL FINALIZADO fica como está, só com Sala e Drive.
 
 ## Motion/anúncio com virada: duas músicas
 
