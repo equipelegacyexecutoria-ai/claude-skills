@@ -73,7 +73,9 @@ Referências (ler só quando precisar):
    corrigidos): o fim do degradê (top+height) tem que ficar 10 a 20 px **abaixo** do fim da foto
    (top+height). Degradê terminando bem depois da foto (ex.: foto em 925, degradê em 1025) ou
    foto passando do fim do degradê deixa uma linha horizontal onde a foto acaba. Conserto: mover
-   só o degradê (`move`, mesmo left). Antes de entregar, conferir no `document` de cada página
+   só o degradê (`move`, mesmo left). Isso vale para o degradê `MAFvW5ALujQ` (girado 180°). O
+   `MAFuE1lvpvY` (sem rotação) já fica preto a ~75% da altura: aí o ponto preto dele é que tem que
+   cair 10 a 20 px antes do fim da foto (foto em 925 → topo ~265 com altura 813). Antes de entregar, conferir no `document` de cada página
    fim da foto x fim do degradê e, depois do commit, no PNG exportado: nas bordas sem texto o
    brilho tem que descer até 0 sem salto maior que ~2,5 (escala 0–255) entre duas linhas.
 9. **Imagem pela natureza do card** (`imagens.md`): notícia/entidade real → foto real;
