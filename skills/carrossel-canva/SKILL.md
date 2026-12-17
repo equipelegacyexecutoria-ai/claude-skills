@@ -200,7 +200,9 @@ imagens, mandar os links, um por card) e perguntar se pode salvar. Com o ok:
 
 **7. Card do Notion (quando o carrossel tem card)** — sem o usuário pedir:
 1. `export-design` em PNG (todas as páginas) e cada link em `notion-create-attachment`
-   (`source_url`, `filename` 1.png, 2.png…).
+   (`source_url`, `filename` 1.png, 2.png…). Vários carrosséis seguidos (17/12/2026): o `create-attachment`
+   bate no limite de uso do Notion depois de ~3 chamadas; aí baixar os PNGs e subir como os CTAs
+   (`create-file-upload` + `curl`), que não tem esse limite.
 2. CTAs fixos (regra 13): `notion-create-file-upload` com `filename` N+1.jpg e N+2.jpg e o POST
    pelo `curl` **de dentro da pasta** (o caminho do usuário tem espaço e o `-F file=@` com caminho
    completo falha com "Failed to open/read"):
