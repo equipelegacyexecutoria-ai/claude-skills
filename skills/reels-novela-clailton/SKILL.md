@@ -230,6 +230,10 @@ decupagem (~5 min) e legenda (~5 min). `T = <projeto>\_trabalho\<slug>`.
      parado o plano inteiro e trocando no quadro da emenda; da CTA em motion em diante fica aberto
      (`motion_cta/motion.json` ou `--ate <s>`). Grava `crops_segmento` no enquadramento.json e refaz o queixo
      (`rosto_corte.json`) com o recorte de cada trecho; o `finalizar` refaz sozinho se o corte mudar numa correção.
+     **Zoom centralizado (usuário, 17/12/2026, 5 Perguntas):** "os cortes ficam mudando de um lado para o outro. no máximo
+     zoom in e zoom out ... não pode mudar para lateral ou cima e baixo". Use `zoom_cortes.py T --centro`: um único
+     recorte fechado para o vídeo todo, no centro do aberto (na altura, o mais perto do centro sem cortar a cabeça); o
+     aberto/fechado só aproxima e afasta. Quando o rosto do Clailton se mexe muito entre tomadas, prefira `--centro`.
      Confira a lista de planos que ele imprime e uma folha com o quadro antes/depois de cada troca. Testado no
      "Empresário que montou uma ONG" v4: 6 fechados de 1,18–1,22x em 69 s, conferência aprovada.
      Isso é exceção à regra "nunca cortar em cima nem embaixo": só nos NV_CTA (ou quando o card pedir zoom).
