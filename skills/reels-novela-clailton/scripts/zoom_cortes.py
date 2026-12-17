@@ -52,6 +52,10 @@ def main():
     ap.add_argument("--zoom", type=float, default=1.22)
     ap.add_argument("--ate", type=float, default=None)
     ap.add_argument("--desligar", action="store_true")
+    # --centro (nota do usuário, 17/12/2026, 5 Perguntas): "os cortes ficam mudando de um lado para o outro. no máximo
+    # zoom in e zoom out ... não pode mudar para lateral ou cima e baixo, deve ser um zoom centralizado" -> um único
+    # recorte fechado para o vídeo todo, no centro do aberto (na altura, o mais perto do centro sem cortar a cabeça)
+    ap.add_argument("--centro", action="store_true")
     a = ap.parse_args()
     T = Path(a.trabalho)
     corte = ler_json(T / "corte.json")
@@ -110,6 +114,17 @@ def main():
 
     crops = dict(por_seg_base)
     plano_txt, estado = [], "A"
+    fixo = None
+    if a.centro:
+        topo_g = float(np.min(faces[:, 1] - TOPO * faces[:, 3]))
+        z = a.zoom
+        chz = par(SH / z if ch == SH else ch / z)
+        cwz = par(chz * 1.25)
+        xz = min(max(x0 + cw / 2 - cwz / 2, 0), SW - cwz)
+        yz = y0 + (ch - chz) / 2
+        yz = min(yz, topo_g - FOLGA_TOPO * chz)
+        yz = min(max(yz, y0), SH - chz)
+        fixo = (cwz, chz, int(round(xz)), int(round(yz)), z, 0.0)
     for i, p in enumerate(planos):
         ini, dur = p[0][1], sum(d for _, _, d in p)
         if brolls and coberto(ini, ini + dur):
@@ -126,6 +141,12 @@ def main():
             plano_txt.append(f"{ini:6.2f}s +{dur:4.1f}s  A")
             continue
         fs = np.array([f for _, f, kk in amostras if f and kk in ks])
+        if fixo:
+            cwz, chz, xz, yz, z, desce = fixo
+            for k in ks:
+                crops[str(k)] = [cwz, chz, xz, yz]
+            plano_txt.append(f"{ini:6.2f}s +{dur:4.1f}s  F {z:.2f}x  centro  segs {ks[0]}-{ks[-1]}")
+            continue
         if len(fs) == 0:
             plano_txt.append(f"{ini:6.2f}s +{dur:4.1f}s  A (sem rosto)")
             estado = "A"
@@ -170,7 +191,7 @@ def main():
         plano_txt.append(f"{ini:6.2f}s +{dur:4.1f}s  F {z:.2f}x  olhos +{desce * 100:.1f}%  segs {ks[0]}-{ks[-1]}")
 
     enq["crops_segmento"] = crops
-    enq["zoom_cortes"] = {"zoom": a.zoom, "ate": a.ate, "desligar": a.desligar, "planos": plano_txt}
+    enq["zoom_cortes"] = {"zoom": a.zoom, "ate": a.ate, "desligar": a.desligar, "centro": a.centro, "planos": plano_txt}
     gravar_json(enq_p, enq)
     # queixo com o recorte de cada trecho (a legenda fica abaixo dele)
     queixos = []

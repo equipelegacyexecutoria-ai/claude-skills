@@ -86,6 +86,8 @@ def main() -> None:
                 args += ["--ate", str(zc["ate"])]
             if zc.get("desligar"):
                 args.append("--desligar")
+            if zc.get("centro"):
+                args.append("--centro")
             if etapa("zoom_cortes.py", args):
                 sys.exit(1)
         if not rosto.exists() or rosto.stat().st_mtime < corte.stat().st_mtime:
