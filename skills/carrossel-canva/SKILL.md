@@ -92,6 +92,12 @@ Referências (ler só quando precisar):
    gratuita" (Clailton e Allan apontando). As duas ficam em `assets/cta-fixos/`
    (`cta-1-presente-1porcento.jpg`, `cta-2-sessao-estrategica.jpg`, 1080×1440). Não entram no
    design do Canva: só como imagens no card. Passo a passo no passo 7 abaixo.
+   **Usar sempre os arquivos que estão hoje nessa pasta**, nunca uma cópia antiga baixada de card.
+   Versão atual do `cta-2` (17/12/2026, pedido do Igor): print do perfil com **296 mil seguidores**
+   (antes 103 mil). Quando o número mudar de novo, editar só os dígitos montando o número novo com os
+   dígitos que já existem no próprio print (ex.: o "1.626" de posts; o 9 é o 6 girado 180°), nunca
+   digitar com fonte do Windows (o Igor reprovou: "parece fake"). Depois trocar o arquivo aqui e, se
+   pedirem, o `N+2.jpg` dos cards do Notion que já têm o CTA anexado.
 
 ## Central de Carrosséis (PC de render, regra do usuário, 13/10/2026)
 
