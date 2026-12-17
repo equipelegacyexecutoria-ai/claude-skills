@@ -65,6 +65,9 @@ Quando o agendamento existente estiver com outra versão, só avisar; não ofere
 Regra do usuário (16/12/2026): **agendou, fecha o card** sem ele pedir. No fim do corpo do card, criar a seção
 "## Agendamento" com data/hora, perfil, colab, versão e o link "Ver agendamento na mLabs" de cada rede. Depois,
 mudar ANDAMENTO para **Publicado**. MATERIAL FINALIZADO fica como está, só com Sala e Drive.
+Confirmado como padrão (17/12/2026): vale para **todo** card (carrossel, reels, estático, story) e também para
+reagendamento. Agendou e pôs os links no card, muda para Publicado na mesma hora, sem perguntar.
+Pedido de "retirar e agendar de novo": se não houver agendamento na mLabs, avisar e agendar a versão atual do card.
 
 ## Motion/anúncio com virada: duas músicas
 
