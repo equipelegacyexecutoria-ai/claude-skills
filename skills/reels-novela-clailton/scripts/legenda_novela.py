@@ -329,10 +329,40 @@ def vao_entre(cima: Linha, baixo: Linha) -> float:
     return precisa
 
 
+ESCALA_MIN = 0.80                      # tela que não cabe entre o queixo e o fim da imagem encolhe até aqui
+
+
 def layout_bloco(b: Bloco, queixo: float | None) -> list[str]:
+    """Tela inteira DENTRO da imagem (17/12/2026: "textos saindo da caixa do vídeo" — telas com y=1340 desciam
+    até 1478, na barra preta) e fora do rosto: se não cabe entre o queixo e BASE_MAX, a tela encolhe por igual."""
+    avisos = _layout_bloco(b, queixo, 1.0)
+    if b.sob_ancora or queixo is None or not b.linhas:
+        return avisos
+    topo = b.linhas[0].cap_top
+    base = b.linhas[-1].cap_top + b.linhas[-1].cap
+    livre = BASE_MAX - (queixo + 12)
+    if topo < queixo + 12 - 0.5 and livre > 0:
+        esc = max(ESCALA_MIN, min(1.0, livre / max(base - topo, 1)))
+        while True:                       # os vãos (acento) não encolhem: desce aos poucos até caber
+            avisos = _layout_bloco(b, queixo, esc)
+            topo = b.linhas[0].cap_top
+            if topo >= queixo + 12 - 0.5 or esc <= ESCALA_MIN:
+                break
+            esc = max(ESCALA_MIN, esc - 0.02)
+        if topo < queixo + 12 - 0.5:
+            avisos.append(f"bloco {b.idx+1}: mesmo com a letra a {esc:.0%} encosta no queixo ({topo:.0f} < {queixo+12:.0f})")
+        else:
+            avisos.append(f"bloco {b.idx+1}: letra a {esc:.0%} para caber entre o queixo e o fim da imagem")
+    return avisos
+
+
+def _layout_bloco(b: Bloco, queixo: float | None, escala: float = 1.0) -> list[str]:
     avisos = []
     for ln in b.linhas:
         avisos += ln.dimensionar()
+        if escala < 1.0:
+            ln.fs *= escala
+            ln.track *= escala
     n = len(b.linhas)
 
     # 1) horizontal (o vão vertical depende de onde cada letra caiu)
@@ -403,8 +433,10 @@ def layout_bloco(b: Bloco, queixo: float | None) -> list[str]:
     alt = sum(ln.cap for ln in b.linhas) + sum(vaos)
     if b.sob_ancora:
         topo = Y_ANCORA + F.cap_px(F.fs_para_cap(CAP_ANCORA)) + GAP + 6
-    elif getattr(b, "y", None):               # y=NNNN na tela: posição escolhida à mão (só área segura 250-1500)
-        topo = min(max(b.y - alt / 2, 250.0), 1500.0 - alt)
+    elif getattr(b, "y", None):               # y=NNNN na tela: posição escolhida à mão, sem sair da imagem (BASE_MAX)
+        topo = min(max(b.y - alt / 2, 250.0), min(1500.0, BASE_MAX) - alt)
+        if queixo is not None and topo < queixo + 12:
+            topo = min(queixo + 12, min(1500.0, BASE_MAX) - alt)
     else:
         topo = Y_CENTRO - alt / 2
         topo = max(topo, TOPO_MIN)
