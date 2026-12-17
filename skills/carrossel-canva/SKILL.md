@@ -85,6 +85,13 @@ Referências (ler só quando precisar):
    descem para a linha de baixo, junto da palavra seguinte. Vale para corpo, título e CTA. O
    `medir.py` já devolve o texto pronto em `corpo.pars` (detalhe em `copy.md` §2b): usar esse texto
    no `find_and_replace_text` e conferir cada fim de linha na miniatura antes de mostrar.
+13. **CTAs fixos sempre no card do Notion** (regra do Igor, 17/12/2026): todo carrossel do perfil
+   LEGACY (inclui tela dividida, e qualquer copy que diga "CTAs fixos") vai para o card com as
+   páginas do Canva **mais as 2 imagens fixas de CTA no fim**, nesta ordem: (1) "Se você faz parte
+   do 1% que chegou até aqui…" e (2) "Clique no link da bio e agende uma sessão estratégica
+   gratuita" (Clailton e Allan apontando). As duas ficam em `assets/cta-fixos/`
+   (`cta-1-presente-1porcento.jpg`, `cta-2-sessao-estrategica.jpg`, 1080×1440). Não entram no
+   design do Canva: só como imagens no card. Passo a passo no passo 7 abaixo.
 
 ## Central de Carrosséis (PC de render, regra do usuário, 13/10/2026)
 
@@ -190,6 +197,19 @@ imagens, mandar os links, um por card) e perguntar se pode salvar. Com o ok:
   (o crédito vai só ali, nunca no card);
 - "trocar foto": só as vagas sem imagem boa (CLAILTON: nenhuma), com a melhor opção achada;
 - ajustes feitos para caber (ex.: "card 5 com o corpo em 36 px") e os `aviso` do script.
+
+**7. Card do Notion (quando o carrossel tem card)** — sem o usuário pedir:
+1. `export-design` em PNG (todas as páginas) e cada link em `notion-create-attachment`
+   (`source_url`, `filename` 1.png, 2.png…).
+2. CTAs fixos (regra 13): `notion-create-file-upload` com `filename` N+1.jpg e N+2.jpg e o POST
+   pelo `curl` **de dentro da pasta** (o caminho do usuário tem espaço e o `-F file=@` com caminho
+   completo falha com "Failed to open/read"):
+   `cd "$HOME/.claude/skills/carrossel-canva/assets/cta-fixos" && curl -sS -X POST "<upload_url>" -H "authorization: <token>" -F "file=@cta-1-presente-1porcento.jpg;filename=9.jpg;type=image/jpeg"`.
+   Conferir `"status":"uploaded"` antes de usar o id.
+3. `notion-update-page` › `MATERIAL FINALIZADO` = link de edição do Canva + as páginas na ordem +
+   os 2 CTAs no fim (se o campo já tiver arquivos, repetir as referências `notion-file-block://`
+   que o `fetch` mostra, senão eles somem). ANDAMENTO: `Aprovação`, ou o que o usuário mandar.
+4. Reler o card (`query-data-sources` rows) e conferir que a contagem de arquivos = páginas + 2.
 
 Ajustes depois do commit ("troca a foto do card 4", "usa foto real no card 3"):
 `read-design open_transaction` + `edit-design` nas páginas citadas, prévia, commit.
