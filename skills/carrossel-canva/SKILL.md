@@ -69,6 +69,13 @@ Referências (ler só quando precisar):
    `position_element` falhar no filho, mover o grupo.
 8. **Texto sempre legível, qualquer que seja o tamanho**: fonte, posição do texto, do degradê e da
    foto saem do `medir.py` para o texto real de cada card. Texto que sobe leva o degradê junto.
+   **Degradê sem faixa dura** (reprovado pelo Igor em 17/12/2026, 9 carrosséis tiveram de ser
+   corrigidos): o fim do degradê (top+height) tem que ficar 10 a 20 px **abaixo** do fim da foto
+   (top+height). Degradê terminando bem depois da foto (ex.: foto em 925, degradê em 1025) ou
+   foto passando do fim do degradê deixa uma linha horizontal onde a foto acaba. Conserto: mover
+   só o degradê (`move`, mesmo left). Antes de entregar, conferir no `document` de cada página
+   fim da foto x fim do degradê e, depois do commit, no PNG exportado: nas bordas sem texto o
+   brilho tem que descer até 0 sem salto maior que ~2,5 (escala 0–255) entre duas linhas.
 9. **Imagem pela natureza do card** (`imagens.md`): notícia/entidade real → foto real;
    situação humana comum → banco Freepik (sem IA); ideia abstrata → IA. Pessoa real só com
    identidade confirmada. Escolher olhando (folha ou miniaturas), nunca pelo 1º resultado.
