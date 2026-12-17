@@ -184,3 +184,8 @@ DE LUGAR, SEM NECESSIDADE", "CLAILTON TÁ MUITO EM CIMA, RESPEITE A SAFE ZONE".
   estender o segmento até a voz cair (< −40 dB).
 - **Música "quase não dá pra ouvir e não é constante"** (Solas Slowed, com quedas) → medir a faixa no trecho usado
   (ebur128 de 3 s: variação p10-p90 ≤ 3 dB e sem queda > 3 dB) antes de escolher.
+
+## Vídeo horizontal nunca com fundo desfocado (usuário, 17/12/2026, O ChatGPT Levou 2 Meses)
+"não faça isso de colocar o vídeo e fundo desfocado com o mesmo vídeo, se o vídeo não for vertical, divida a tela como
+os outros b-rolls." B-roll horizontal (16:9) vai na faixa de cima da tela dividida (`dividida` no plano); tela cheia só
+para vídeo que é vertical de verdade. Nunca o próprio vídeo ampliado e desfocado atrás dele.
