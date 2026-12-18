@@ -307,7 +307,7 @@ apontou no tempo do episódio: `"$P" scripts/achar.py <trabalho> --ep "<arquivo>
   O Adobe tira a música da intro: remixe a `musica_abertura` do plano por cima da voz tratada (mesmo sidechain do
   render) e deixe a vinheta com o som original. Não use o compressor do `AUDIO_PRE` depois do Adobe (sobe o fundo
   5 dB); só passa-alta, ganho até −14 LUFS e `alimiter` com `latency=true` (sem isso o som atrasa 4 ms).
-  **Use Fala 100%, Música 0%, Fundo 0%** (pedido do usuário em 21/10/2026, "precisa dar uma tratada mais forte", depois de "ainda ficou bem chiado" na v2 a 50%): a 50%
+  **Regra atual (usuário, 18/12/2026): tudo em 0% (Fala 0%, Música 0%, Fundo 0%)**, para qualquer vídeo. Histórico: em 21/10 usou-se Fala 100%, Música 0%, Fundo 0% (pedido do usuário em 21/10/2026, "precisa dar uma tratada mais forte", depois de "ainda ficou bem chiado" na v2 a 50%): a 50%
   o Adobe mistura metade do original e traz junto o chiado, deixando os "s" 6 dB mais ardidos que o próprio original
   (5–12 kHz sobre 300–3000 Hz, p95: v1 +14, 50% +20, 100% +2 dB). A 100% a correlação com o original cai para ~0,77
   (atraso continua 0) e o limitador tira ~0,6 dB (compense no alvo). Os ajustes do Adobe valem por arquivo e às vezes

@@ -21,7 +21,7 @@ Padrão aprovado — "sombra v3", duas camadas discretas, sem contorno duro e se
 ## Voz de qualquer vídeo: tratar no Adobe Podcast
 
 Regra do usuário (28/10/2026): toda edição com fala (reels, criativos, stories, cortes) passa a voz no Adobe Podcast
-(podcast.adobe.com/pt/enhance) sem ele precisar pedir. Passo a passo: skill `reels-novela-clailton`, seção "Tratar o
+(podcast.adobe.com/pt/enhance) sem ele precisar pedir. Ajuste sempre **tudo em 0%** (Fala 0%, Música 0%, Fundo 0%; regra de 18/12/2026). Passo a passo: skill `reels-novela-clailton`, seção "Tratar o
 áudio no Adobe Podcast". Trilha de criativo tem que ser ouvida: ~12 dB abaixo da voz (a -19 dB ele achou que não tinha).
 
 ## Texto para teleprompter (qualquer marca)

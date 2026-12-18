@@ -48,7 +48,8 @@ Conferir cada item ANTES de entregar a v1:
    dividida: a imagem de cima não pode descer sobre a cabeça; topo da cabeça sempre visível).
 9. **Nenhum texto sobre o rosto:** legenda, CTA, aviso ou qualquer texto nunca cobre o rosto do Clailton, nem a boca nem
    o queixo. Se nesse trecho o texto ficaria em cima dele, desça todos os textos do trecho para uma posição fixa mais
-   abaixo no vídeo (só nesses casos; respeitando a área segura do Instagram). Vale também para o B-roll: o texto não
+   abaixo no vídeo (só nesses casos; respeitando a área segura do Instagram). **No NV, "mais abaixo" continua DENTRO da
+   imagem** (regra 15). Vale também para o B-roll: o texto não
    cobre o rosto das pessoas/assuntos que aparecem na imagem. Conferir numa folha de quadros (um a cada ~2 s) antes de entregar.
 10. **Música sempre abaixo da voz:** audível, mas nunca no mesmo volume da fala do Clailton, em nenhum trecho
     (trecho em que a música cresce: nivelar a trilha com `reels-novela-clailton/scripts/nivelar_musica.py`, para ficar ~10 dB abaixo da voz o vídeo
@@ -63,6 +64,14 @@ Conferir cada item ANTES de entregar a v1:
 14. **Corte colado na palavra:** cada corte acontece logo que a palavra termina e o trecho seguinte começa logo no início
     da próxima palavra. Nada de sobra de silêncio antes do corte (nem ~1 s, nem um pedacinho), que deixa o corte estranho.
     Conferir as emendas na onda/transcrição do vídeo final.
+
+15. **(usuário, 18/12/2026) Texto nunca sai do quadro do vídeo para a parte preta.** No NV a imagem é a faixa 1080×864
+    (y 528 a 1392 em 1920): toda tela de legenda fica inteira dentro dela (topo ≥ ~548, base ≤ ~1372 com sombra). A saída
+    antiga "posição fixa mais baixa" (y 1320-1480) caía na barra preta e foi reprovada. Texto que bateria no rosto vai
+    para a área livre da imagem (abaixo do queixo se couber, lateral oposta ao rosto), letra menor ou telas mais curtas.
+    Só a tela da CTA final (toda preta) fica fora dessa regra. Mesmas palavras dele: "nenhum texto pode tapar a cara de
+    nenhuma pessoa no video" e "as músicas não podem ficar muito altas para não competirem com a voz do Clailton"
+    (música 14 dB abaixo no mínimo; abaixar onde chegar a menos de 10 dB da voz).
 
 **Conferência automática (obrigatória antes de subir; usuário 15/12/2026):**
 `"$P" ~/.claude/skills/reels-novela-clailton/scripts/conferir_regras.py <T> "<final.mp4>" --voz "<sem_musica.mp4>"`
@@ -458,7 +467,7 @@ card falar em ruído/barulho externo/áudio estourado, ou `tratar_audio.py medir
    estiver em `list_connected_browsers`, chame `switch_browser` e peça ao usuário para clicar em Conectar nesse
    Chrome. Conta grátis: um arquivo por vez (sem upload em massa). Confira na tela que está logado ("Meus projetos").
    Abrir: `podcast.adobe.com/pt/enhance` → `find` "file input" → `file_upload` com o MP3 (dá para mandar vários,
-   um por chamada; processam juntos, ~30–60 s cada). Ajustes padrão (usuário, 15/12/2026): modelo v2, **Fala 0%, Música 0%, Fundo 0%** (a voz não fica robótica; antes era 50/10/10).
+   um por chamada; processam juntos, ~30–60 s cada). Ajustes padrão (usuário, 15/12/2026): modelo v2, **Fala 0%, Música 0%, Fundo 0%** (a voz não fica robótica; antes era 50/10/10). Regra repetida pelo usuário em 18/12/2026: "tratamento de áudio no Adobe Podcast é tudo em 0%". Como pôr: clicar no arquivo da lista, clicar em cada barra (Fala, Música, Fundo) e apertar a tecla End (vai a 0%; Home leva a 100%); conferir os três "0%" na tela antes de Baixar. Vale para qualquer vídeo de qualquer skill.
 4. Baixar **100% automático** (usuário, 09/10/2026: "automatize 100%"). O Chrome dessa conta abre "Salvar como" no
    fim de cada download; a extensão não alcança essa janela, então ANTES de baixar deixe rodando em segundo plano:
    `powershell -NoProfile -ExecutionPolicy Bypass -File S\salvar_downloads.ps1 -Esperar 120`
