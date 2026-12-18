@@ -106,3 +106,16 @@ Roteiro de teleprompter, gravado logo depois da live de lançamento.
 - Igor mandou tirar a objeção encenada "Ah, Clailton, mas eu posso entrar depois? / Pode." Em peça de venda com prazo, não encenar a objeção de deixar para depois.
 - Igor mandou tirar o preço do reel (12x 197 / 297): falar só o prazo ("vale só até hoje, à meia-noite") e "Depois disso, o preço vai aumentar."
 - Membro fundador: dizer só "com vantagens exclusivas", sem detalhar a renovação pelo mesmo valor.
+
+---
+
+## Stories da aula inaugural do Caminhe Comigo, 18 a 21/12 (aprovado em 18/12/2026)
+
+Sequência de stories levando para a aula inaugural (segunda, 19h), aberta só nessa vez para quem não comprou. CTA: responder o story com VISIONÁRIO.
+- Igor achou a primeira versão "muito ruim": só logística (dia, hora, caderno). Pediu que **todo story toque na dor e na promessa**, como o de sábado ("Quantas vezes você começou o ano prometendo que dessa vez ia ser diferente, e em março estava tudo igual? Quantas?").
+- Quem não comprou não sabe o que é "visionário": explicar que a aula é só para quem entrou e que o Clailton abre uma exceção.
+- Variar a dor de um dia para o outro (sábado: promessa que morre em março; segunda de manhã: "Daqui a um ano, em dezembro de 2027, você vai olhar para trás. E vai se perguntar: o que mudou de verdade?").
+- Reprovado: "A maioria das metas nasce e morre no mesmo lugar: na lista que a gente faz em janeiro. Pega a lista que você fez para 2026. Quantas saíram do papel?" (achou ruim).
+- Aprovado para domingo: **recado aos alunos** ("Visionários, como vocês estão? Passando aqui para lembrar que amanhã... vou mostrar, passo a passo, como vai ser todo o nosso acompanhamento... a estrutura... o suporte...") e, no meio, o aviso para quem não é aluno: "Essa é a única aula que eu vou deixar aberta para todo mundo participar."
+- Vetado: abrir com "Salve" ("nada de salve"). "E aí" também evitado.
+- Correção de palavra: "a única exceção que eu vou abrir" (não "sessão").
