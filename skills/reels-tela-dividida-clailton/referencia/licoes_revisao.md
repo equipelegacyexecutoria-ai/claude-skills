@@ -189,3 +189,9 @@ DE LUGAR, SEM NECESSIDADE", "CLAILTON TÁ MUITO EM CIMA, RESPEITE A SAFE ZONE".
 "não faça isso de colocar o vídeo e fundo desfocado com o mesmo vídeo, se o vídeo não for vertical, divida a tela como
 os outros b-rolls." B-roll horizontal (16:9) vai na faixa de cima da tela dividida (`dividida` no plano); tela cheia só
 para vídeo que é vertical de verdade. Nunca o próprio vídeo ampliado e desfocado atrás dele.
+
+## 21/12/2026 (Como Fazer Você Odiar O Que Funciona, v2 -> v3)
+- "Muito tempo mostrando apenas o Clailton": nenhum trecho só com ele passa de ~5 s; alterne B-roll em tela cheia
+  (vídeo vertical), tela dividida (horizontal) e Clailton no vídeo todo. Na v3: só Clailton 32% do tempo (era 62%).
+- "Cortou o final de 'produtos'": confira o fim de cada trecho na onda do som; o "s" final e a sílaba fraca ficam abaixo
+  do limite do corte. Estenda até a soltura (na v3 mais 4 finais estavam comidos: barato, pessoas, sociais, Cadillac).
