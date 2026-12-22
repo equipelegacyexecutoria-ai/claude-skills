@@ -429,6 +429,11 @@ da copy no documento "2. JÁ GRAVADOS", `1iQPGvM9Ntgwa0Bqws3UyZQPZJi-pzOI5p5WcZ0
   teclado até o fim do vídeo e só some num fade-out de 1,5 s no final (antes acabava junto com a fala e a CTA ficava muda).
   O `mixar_alto.py` já faz sempre (`ate_fim = True`, `FADE_FIM`); a versão anterior ficou em `mixar_alto_antes_cta_com_musica.py`.
   Confira: nos 2,9 s da CTA a música tem que estar presente (~-23 dB), não silêncio.
+- **REGRA FIXA (usuário, 22/12/2026: "coloque como padrão a cta final não cortar a música")**: em TD, NV, ES e qualquer reel
+  com música, a música NUNCA para quando entra a CTA final. A mesma faixa segue no mesmo volume, por baixo do teclado, até o
+  último quadro, com fade-out só no 1,5 s final. "CTA muda, só com a digitação" (feito de 15 a 17/12/2026) está proibido.
+  Confira antes de entregar: nível do som de 0,5 em 0,5 s nos últimos 4 s; trecho abaixo de -60 dB antes do fade = reprovado.
+  Vídeo já pronto com a CTA muda: `scripts/musica_na_cta.py` desta skill continua a mesma faixa sem reeditar.
 - **Onde a música entra** (notas de 06/11/2026 em 5 reels: "música com mais energia", "começo muito parado", "aqui tem
   que vir a virada", "não quero essa parte da música"). Antes de mixar, meça a faixa (energia a cada 0,25–4 s,
   `librosa` para batidas e viradas) e decida o `inicio_musica` de propósito, nunca 0 por padrão:

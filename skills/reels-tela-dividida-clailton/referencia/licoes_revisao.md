@@ -122,6 +122,13 @@ DE LUGAR, SEM NECESSIDADE", "CLAILTON TÁ MUITO EM CIMA, RESPEITE A SAFE ZONE".
 
 ## Som e final
 
+- **REGRA FIXA (usuário, 22/12/2026): a CTA final nunca corta a música**, em TD, NV e ES. A faixa segue até o último quadro com
+  fade só no 1,5 s final. Vídeo pronto com CTA muda: `reels-novela-clailton/scripts/musica_na_cta.py`.
+- **Fim sem congelar** (22/12/2026, Cansado v4: "o final ficou esquisito e cortou travado"): nunca segurar quadro parado antes
+  da CTA. Use a continuação real do bruto depois da última palavra e escureça em ~7 quadros para a tela preta.
+- **B-roll de frase poética** (22/12/2026, Cansado v4): a cena tem de encenar a frase com uma pessoa vivendo aquilo (homem sob a
+  fachada que cai em "beijado pela catástrofe", homem dançando sozinho em "dançado com o coração partido"); paisagem genérica foi
+  reprovada. Objeto citado aparece literal: "poema com manchas de café" = papel escrito, já manchado, com texto em português.
 - **TD sai COM música já na v1** (16/11/2026: "quero que você já coloque a música") → trilha da biblioteca Spotclai,
   `C:/Render/_trabalho/_trilhas/escolher_ini.py` para a virada cair no "mas" forte, `trilha.py` (voz até -0,1 dBTP,
   música 10 dB abaixo, continua na CTA).

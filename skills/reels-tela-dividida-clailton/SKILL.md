@@ -35,6 +35,7 @@ código, e registre lá) ANTES de entregar. O objetivo é cada vídeo novo chega
 
 ## Regras do usuário de 15/12/2026 (valem para TD, NV e ES; ler antes de editar)
 
+- **Música até o fim (22/12/2026, regra fixa):** havendo música, a CTA final nunca a corta; ela segue até o último quadro, com fade só no 1,5 s final. Nunca congelar quadro antes da CTA.
 Palavras dele: "acabamos tendo que pedir mais uma variação e gastar mais tokens para corrigir um erro que VOCÊ cometeu".
 Conferir cada item ANTES de entregar a v1:
 1. **Enquadramento não sobe nem desce a cada corte** (mais comum na TD): a altura do Clailton (olhos/cabeça) fica igual

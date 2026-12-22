@@ -75,6 +75,12 @@ Confirmado como padrão (17/12/2026): vale para **todo** card (carrossel, reels,
 reagendamento. Agendou e pôs os links no card, muda para Publicado na mesma hora, sem perguntar.
 Pedido de "retirar e agendar de novo": se não houver agendamento na mLabs, avisar e agendar a versão atual do card.
 
+## Reels do Clailton: música até o fim e 1 TD + 1 NV por dia
+
+Regras do usuário (22/12/2026):
+- A CTA final **nunca corta a música**: ela segue por baixo da CTA até o último quadro, com fade só no 1,5 s final.
+- Calendário de publicação: **um TD e um NV por dia** (TD 9h, NV 18h), nunca dois do mesmo formato no mesmo dia.
+
 ## Motion/anúncio com virada: duas músicas
 
 Em vídeo com virada de clima (problema → solução), usar duas trilhas: uma sombria/tensa antes da
