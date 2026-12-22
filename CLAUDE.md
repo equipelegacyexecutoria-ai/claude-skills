@@ -1,5 +1,11 @@
 # Preferências pessoais (valem em qualquer projeto)
 
+## Pensar sempre para viralizar
+
+Regra do usuário (22/12/2026, ao pedir a montagem do estático dos 149 produtos): "sempre pense de forma a viralizar".
+Em toda peça (estático, carrossel, reel, capa, legenda), escolher a ideia que faz a pessoa parar, se reconhecer e
+compartilhar, em vez da solução mais óbvia. Não autoriza mudar copy aprovada nem inventar dado.
+
 ## Legendas queimadas em vídeo: sempre com sombra
 
 Em **qualquer** edição de vídeo com legenda (cortes, reels, anúncios, qualquer ferramenta:
