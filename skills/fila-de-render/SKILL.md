@@ -162,7 +162,7 @@ trabalho em `C:\Render\_trabalho\<slug>\`), seguindo o modo rápido dela, com es
 
 **Calendário: 1 TD + 1 NV por dia (regra do usuário, 22/12/2026: "eu quero um td e um nv por dia, não dois td no mesmo dia").**
 Nos reels do Clailton, TD às 9h e NV às 18h, nunca dois do mesmo formato no mesmo dia. Só vale quando ele pedir para montar ou
-ajustar o calendário (a data de publicação continua sem ser preenchida por conta própria). Faltou um formato: avise quantos faltam.
+ajustar o calendário (a data de publicação continua sem ser preenchida por conta própria). Faltou um formato: avise quantos faltam. Exceção aprovada (22/12/2026): de 01 a 09/01/2027 fica só NV, dois por dia.
 
 **Regra do usuário (11/10/2026):** a revisão é na **Sala de Revisão** (skill `sala-de-revisao`), não no Drive.
 O usuário clica no link do card, assiste em qualquer PC ou celular e deixa as notas presas no tempo do vídeo.
