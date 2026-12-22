@@ -4,6 +4,8 @@
 Uso: python musica_na_cta.py <video.mp4> <musica.mp3|m4a> <saida.mp4> [--imagem <video com CTA nova>]
 A música tem de ser a mesma gravação do vídeo (correlação >= 0,8; senão, para). O ponto e o ganho são medidos no
 canal lateral (L-R), onde a voz não aparece; o fade antigo é medido e completado; fade novo de 1,5 s no fim.
+Erro "matmul"/ponto negativo ou "a faixa acaba antes": por silêncio na frente da música (ffmpeg -af adelay=15000:all=1) e rodar
+de novo. Usar a faixa NIVELADA do vídeo (trilha_*_nivelada.wav), senão a música sobe durante a fala (Todo Dia Igual, 22/12/2026).
 """
 import argparse, subprocess, sys
 import numpy as np, soundfile as sf
