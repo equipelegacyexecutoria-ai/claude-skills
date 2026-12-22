@@ -175,3 +175,15 @@ Quando a tela começa antes do B-roll, faça o B-roll entrar na emenda antes da 
   da faixa, a legenda daquele bloco sobe para o topo da faixa (wrapper de `layout_bloco`, ex.:
   `C:\Render\_trabalho\Reels_Clailton_NV_Bem_Vindo_Ao_Jogo_Da_Vida\v2_live\leg_v2.py`).
 - 02/12/2026, Desistir Rápido é um Superpoder v1 [00:52.4]: "esse B-roll aparece tempo demais e parece estático" (casal olhando o celular, Pexels 7424451, 3,7 s) → cena parada e longa reprova mesmo sendo literal: até ~2,5 s e com ação visível (trocado por Encontros e Desencontros, Charlotte entediada enquanto falam sem parar em volta dela).
+
+## Nostalgia em NV de memória/família (A Cadeira Vazia v3, 22/12/2026)
+Pedido do usuário: "coloque vídeos e imagens de nostalgia para enfeitar" num NV que evoca mesa, cadeira e foto. É exceção,
+por pedido, à regra "NV só com citação". Ainda sem aprovação dele quando isto foi escrito.
+- Filme caseiro de verdade: archive.org (`collection:home_movies AND christmas`; ALCF_Kemp_8291 = mesa posta com velas e
+  cadeira vazia, HMStLouisAreaFami97470 = avô à mesa, avó, abraços, precisa clarear gamma ~1,8). Baixe só o trecho:
+  `ffmpeg -ss N -i URL -t 18 -c copy -f mpegts`. Recuse cópia com código de tempo queimado (prévia de banco).
+- "Fotografia": quadro do filme numa foto de papel com borda branca sobre a toalha desfocada; na frase "alguém que
+  sorria" a foto ganha vida e a câmera entra nela. Script: `C:\Render\_trabalho\_cadeira_broll\prints.py`.
+- "A mesma mesa, a mesma cadeira" pede o MESMO plano de volta, mais fechado: ali repetir é de propósito.
+- `legenda_novela.py` precisa rodar antes do `render_final.py` quando muda legenda.txt ou cta.txt (o render só lê o .ass).
+- Só a imagem mudou: render novo + `-map 1:a -c copy` da versão aprovada mantém voz, música e teclado idênticos.
