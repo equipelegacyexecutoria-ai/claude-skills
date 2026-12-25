@@ -202,3 +202,15 @@ para vídeo que é vertical de verdade. Nunca o próprio vídeo ampliado e desfo
   (vídeo vertical), tela dividida (horizontal) e Clailton no vídeo todo. Na v3: só Clailton 32% do tempo (era 62%).
 - "Cortou o final de 'produtos'": confira o fim de cada trecho na onda do som; o "s" final e a sílaba fraca ficam abaixo
   do limite do corte. Estenda até a soltura (na v3 mais 4 finais estavam comidos: barato, pessoas, sociais, Cadillac).
+
+## 25/12/2026 (A Pirâmide de Maslow, v4 -> v5)
+- "Deixe somente o vídeo do cara andando sozinho na rua de noite": "chegar em casa são e salvo numa rua deserta" é UMA
+  cena só (PES-11 do acervo, tela cheia, sem corte). Não picar a mesma frase em duas imagens.
+- "Uma imagem melhor para representar a caridade": caridade = cena de doação que se entende na hora, com rosto (homem
+  sorrindo que põe dinheiro no copo da menina, comercial Unsung Hero), nunca close só de mãos.
+- "Desenquadrou o rosto do Clailton": em tela cheia, medir a cabeça no trecho INTEIRO (ele inclina para o lado) e
+  escolher o x do recorte para o movimento todo caber, mantendo escala e altura.
+- "Vídeo épico de alguém chegando no topo": topo/auge = subida até o pico (voo FPV) + pessoa no cume (Pexels 31176031).
+- CTA ditada por ele na nota entra como ele escreveu, só com a ortografia certa.
+- Correção sem o projeto original (PC de render desligado): refazer só os trechos por cima da versão pronta, com o
+  áudio copiado, e comparar quadro a quadro para provar que o resto não mudou.
