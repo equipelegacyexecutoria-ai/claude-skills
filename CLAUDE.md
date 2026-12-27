@@ -201,3 +201,11 @@ e sincronizam sozinhos (ao abrir a conversa e ao fim de cada resposta).
   copy completa). Detalhes na skill `carrossel-canva`, seção "Central de Carrosséis".
 - Estilo: o nome da task manda (NV/Novela, TD, ES). O briefing (IDEIA, corpo, comentários) é lido sempre
   e manda nos detalhes; só decide o estilo quando o nome não tem NV/TD/ES.
+
+## Curadoria do Clailton: público x horário
+
+Regra passada pelo Igor (26/12/2026, print do chefe reclamando da curadoria): nos reels do Clailton, o horário das **18h é
+do público geral** (vida, família, morte, saúde emocional). Copy para empresário não entra às 18h nem na semana entre Natal
+e Ano Novo: vai depois de 4/1, de preferência às 9h. Antes de agendar, ler o roteiro e conferir para quem ele fala.
+E copy que conta cenas do dia a dia ou fala de morte ("Você Vai Morrer") leva imagens ligadas a cada frase e trilha
+emocionante, mesmo sendo NV.
