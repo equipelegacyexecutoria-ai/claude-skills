@@ -108,6 +108,12 @@ Referências (ler só quando precisar):
    digitar com fonte do Windows (o Igor reprovou: "parece fake"). Depois trocar o arquivo aqui e, se
    pedirem, o `N+2.jpg` dos cards do Notion que já têm o CTA anexado.
 
+14. **Poucas fotos de pessoas genéricas** (Igor, 28/12/2026, carrossel do Simples reprovado: "várias imagens genéricas de
+   pessoas aleatórias... uma ou outra não tem problema"): no máximo uma ou duas por carrossel. O resto mostra o assunto:
+   órgão, documento, dinheiro, calculadora, loja (Agência Brasil tem foto real, com crédito só na entrega).
+   **Logo da Legacy sempre sem fundo** (mesma data; saiu com quadrado azul e foi reprovada). Na capa com número
+   gigante, a vírgula não encosta na linha de baixo (parece acento).
+
 ## Central de Carrosséis (PC de render, regra do usuário, 13/10/2026)
 
 Os carrosséis são feitos na conversa **"Central de Carrosséis"** do PC de render (ELM-157, modo
