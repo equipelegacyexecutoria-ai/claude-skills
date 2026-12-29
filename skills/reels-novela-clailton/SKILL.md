@@ -382,6 +382,9 @@ Correções depois de pronto:
   **Imagem e corte da decupagem** (usuário, 05/11/2026, Louis Vuitton v2): a imagem/vídeo de apoio **entra e sai junto com um corte** da decupagem (no quadro exato da emenda) **ou longe de corte** (≥ 1 s de qualquer emenda). Imagem que sai 0,1–1 s antes ou depois de um corte dá a sensação de pulo duplo ("saiu um segundo antes do corte, ficou estranho"). Tempos das emendas: soma dos `frames` dos `segmentos` do `corte.json` ÷ 29,97. Antes do render, confira cada `inicio`/`fim` contra essa lista e encoste no corte quando estiver perto. Duas imagens seguidas não podem deixar aparecer nem 1 quadro do Clailton entre elas ("piscada"): o `render_final.py` já casa a janela com a grade de quadros e repete o último quadro do clipe.
 - **Áudio estourado / com ruído**: seção "Tratar o áudio no Adobe Podcast".
 - **Cor puxada (verde, amarela...)**: `P S\balanco_branco.py T "<vídeo editado>"` mede a parede branca e grava `T\cor.txt` (ganhos R/G/B até o branco quente dos aprovados); o render aplica sozinho. Apague `cor.txt` para voltar.
+- **Vídeo que termina com PERGUNTA: a CTA é só "ME CONTA / NOS COMENTÁRIOS"** (Igor, 29/12/2026: "já tá aqui a pergunta e
+  que é um gancho perfeito para a gente jogar para os comentários"). Vale para NV e TD e tem prioridade sobre a regra de
+  baixo (22/12), que continua para os vídeos que terminam sem pergunta. Exceção: CTA que ele escolher para o vídeo.
 - **CTA escrita não repete a última frase dele** (usuário, 22/12/2026: "pense se está só repetindo o que ele fala no final
   ou está mesmo agregando em algo"; vale para NV e TD): antes do render, comparar o `cta.txt` com as últimas palavras do
   corte. Se for a mesma pergunta, trocar por uma ação ligada ao tema: mandar para alguém específico ("MANDE PARA QUEM SÓ VÊ /
