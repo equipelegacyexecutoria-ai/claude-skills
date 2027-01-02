@@ -187,3 +187,18 @@ por pedido, à regra "NV só com citação". Ainda sem aprovação dele quando i
 - "A mesma mesa, a mesma cadeira" pede o MESMO plano de volta, mais fechado: ali repetir é de propósito.
 - `legenda_novela.py` precisa rodar antes do `render_final.py` quando muda legenda.txt ou cta.txt (o render só lê o .ass).
 - Só a imagem mudou: render novo + `-map 1:a -c copy` da versão aprovada mantém voz, música e teclado idênticos.
+
+## Repertório brasileiro e cara de fita antiga (Eu Sou O Tempo v1 reprovada, 02/01/2027)
+Nota do Igor: "não gostei das imagens... estereótipos gringos, pessoas gringas... uma mulher com um chapéu de cozinheira, que aqui
+no Brasil ninguém usa"; pediu "retrospectiva mais retrô", "repertório brasileiro", "pegada daqueles vídeos do Natal".
+- Copy de tempo, família, infância, pais, domingo: **nada de banco gringo (Pexels)**. Usar filme caseiro brasileiro de verdade
+  (super 8 dos anos 60/70, VHS dos 80): YouTube, buscar "super 8 família anos 70", "filme caseiro 1979", "VHS 1988 rua",
+  "comercial antigo Telesp orelhão", "trem Fepasa 1987". Cena com coisa nossa: Fusca, orelhão, garrafa de vidro na mesa, TV de tubo,
+  operário de bicicleta, criança na calçada, avó na varanda, portão de casa.
+- Archive.org quase não tem filme caseiro brasileiro. YouTube: baixar 2 por vez; "sign in"/403 = pular, sem login.
+- Recortar a moldura preta do filme, tela cheia, corrigir parte do roxo, `estilo_td.Estilo(1.25)` + leve tremida.
+  Foto parada de close (rosto que cairia embaixo da legenda) vira foto de papel com borda branca sobre fundo desfocado.
+- Objeto citado como personagem ("eu sou o TEMPO"): cortar para ele NA palavra, mesmo antes dos 2 s, com o som dele
+  (relógio de pêndulo + tique-taque real, 1ª batida na palavra, pêndulo no mesmo compasso).
+- São filmes de família de terceiros, sem licença livre: avisar na entrega e evitar close de criança.
+- v2 ainda sem aprovação quando isto foi escrito.
